@@ -837,6 +837,23 @@
   </div>
 </div>
 
+<!-- British Airways deal (Joe, 2026-11-29): every BA ticket from the US, to London or anywhere BA flies, business or premium economy,
+     main BA gateways, trips back by Jan 31. Main banner from Dec 1 to Jan 24 (replaces the Christmas banner); the Santa voucher
+     becomes its second line in December. The button opens the short email + phone form. -->
+<div class="tg" id="baBanner" hidden role="region" aria-label="British Airways offer">
+  <button class="tg-x" type="button" aria-label="Close offer">&times;</button>
+  <div class="tg-in">
+    <span class="tg-leaf" aria-hidden="true">✈️</span>
+    <div>
+      <div class="tg-eyebrow">Best deal right now</div>
+      <h2>British Airways to <b>London</b> &amp; beyond</h2>
+      <p>Business class &amp; premium economy · from New York, Boston, Washington, Chicago, Miami, LA, San Francisco &amp; more · Europe, Middle East, Africa, India &amp; Asia via London · trips back by Jan 31</p>
+      <p class="tg-pe" data-santa>🎅 Plus a <b>$150 Santa voucher</b> on any business or first class trip · code <span class="tg-code">SANTA150</span> · book by Dec 31 <button type="button" class="tg-pe-go" data-open-quote data-santa-go>Use it &rarr;</button></p>
+    </div>
+    <button class="tg-go" type="button">Get my BA fare &rarr;</button>
+  </div>
+</div>
+
 <header>
   <div class="wrap">
     <nav>
@@ -1339,7 +1356,10 @@
     const hdr = document.querySelector('header');
     const banners = [
       { el: document.getElementById('tgBanner'), on: today <= '2026-11-30', key: 'tg' },
-      { el: document.getElementById('xmasBanner'), on: today >= '2026-12-01' && today <= '2026-12-31', key: 'xmas' }
+      // Joe, 2026-11-29: the British Airways deal (any BA destination, trips back by Jan 31) is the main banner from Dec 1;
+      // SANTA150 is its second line in December. To bring back the Christmas banner, put the xmas line back first.
+      { el: document.getElementById('baBanner'), on: today >= '2026-12-01' && today <= '2027-01-24', key: 'ba' },
+      { el: document.getElementById('xmasBanner'), on: false, key: 'xmas' }
     ];
     const b = banners.find(x => x.on);
     if (!b) return;
@@ -1360,10 +1380,24 @@
     addEventListener('resize', place); addEventListener('scroll', place, { passive: true });
     const go = tg.querySelector('.tg-go');
     const addCode = () => setTimeout(() => { if (form.notes && !form.notes.value.includes(go.dataset.code)) form.notes.value = (go.dataset.codeNote + ' ' + form.notes.value).trim(); }, 400);
-    if (b.key === 'tg') {
+    // Santa voucher line inside the BA banner: December only; its button opens the quote with the code in the notes.
+    tg.querySelectorAll('[data-santa]').forEach(el => { el.hidden = today > '2026-12-31'; });
+    const santa = tg.querySelector('[data-santa-go]');
+    if (santa) santa.addEventListener('click', () => { track('xmas_click'); setTimeout(() => { if (form.notes && !form.notes.value.includes('SANTA150')) form.notes.value = ('Santa voucher SANTA150. ' + form.notes.value).trim(); }, 400); });
+    if (b.key === 'tg' || b.key === 'ba') {
       // BA promo: a short form with email + phone only (Joe, 2026-11-26), sent to email (Web3Forms) and Telegram (worker).
+      // From Dec 1 the same form serves the British Airways deal (any BA destination, trips back by Jan 31; Joe, 2026-11-29).
       const lead = document.getElementById('baLead'), lf = document.getElementById('baLeadForm'), lmsg = lf.querySelector('.balead-msg'), lbtn = lf.querySelector('.balead-go');
-      const openLead = () => { track('tg_click'); lead.hidden = false; document.body.classList.add('modal-open'); setTimeout(() => lf.email.focus(), 50); };
+      const isBa = b.key === 'ba', santaOn = today <= '2026-12-31';
+      const btnText = isBa ? 'Get my BA fare →' : 'Claim my $500 off →';
+      if (isBa) {
+        lead.querySelector('.balead-tag').textContent = '✈️ British Airways · trips back by Jan 31';
+        document.getElementById('baLeadTitle').innerHTML = 'British Airways to <b>London</b> &amp; beyond';
+        lead.querySelector('.balead-sub').innerHTML = 'Business class &amp; premium economy from the US · London, Europe, Middle East, Africa, India &amp; Asia · trips back by Jan 31.<br>Leave your email and phone, and Joe will send you the fare today.';
+        lbtn.textContent = btnText;
+        lead.querySelector('.balead-ok').innerHTML = '<b>Thank you!</b><br>Joe will contact you shortly with your British Airways fare.' + (santaOn ? ' Your Santa voucher <b>SANTA150</b> is saved with your request.' : '');
+      }
+      const openLead = () => { track(b.key + '_click'); lead.hidden = false; document.body.classList.add('modal-open'); setTimeout(() => lf.email.focus(), 50); };
       const closeLead = () => { lead.hidden = true; document.body.classList.remove('modal-open'); };
       go.addEventListener('click', openLead);
       lead.addEventListener('click', e => { if (e.target === lead || e.target.closest('.balead-x')) closeLead(); });
@@ -1377,19 +1411,24 @@
         lmsg.textContent = ''; lbtn.disabled = true; lbtn.textContent = 'Sending…';
         const d = new Date(), p2 = n => String(n).padStart(2, '0');
         const ref = 'BA-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
-        const fields = { reference: ref, from: 'Any US city', to: 'London / Dublin / Europe (BA promo)', trip: 'Round trip', travelers: '?', cabin: 'Business',
-          depart: 'Flexible, back by Jan 31', name: 'BA promo lead', email, phone, promo: 'THANKS500 ($500 off BA business, book by Nov 30)',
-          notes: '🦃 THANKS500 $500 off British Airways business · left only email + phone: call or email them with the fare' };
+        const fields = isBa
+          ? { reference: ref, from: 'Any US city (BA gateway)', to: 'London or anywhere BA flies (BA deal)', trip: 'Round trip', travelers: '?', cabin: 'Business or premium economy',
+              depart: 'Flexible, back by Jan 31', name: 'BA deal lead', email, phone, promo: santaOn ? 'SANTA150 ($150 Santa voucher, book by Dec 31)' : '',
+              notes: '✈️ British Airways deal (website banner) · left only email + phone: call or email them with the fare' }
+          : { reference: ref, from: 'Any US city', to: 'London / Dublin / Europe (BA promo)', trip: 'Round trip', travelers: '?', cabin: 'Business',
+              depart: 'Flexible, back by Jan 31', name: 'BA promo lead', email, phone, promo: 'THANKS500 ($500 off BA business, book by Nov 30)',
+              notes: '🦃 THANKS500 $500 off British Airways business · left only email + phone: call or email them with the fare' };
+        const subject = isBa ? `BA deal lead ${ref} · ${phone}` : `BA promo lead ${ref} · THANKS500 · ${phone}`;
         try {
           const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject: `BA promo lead ${ref} · THANKS500 · ${phone}`, from_name: 'joecooper.travel', replyto: email }, fields)) });
+            body: JSON.stringify(Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject, from_name: 'joecooper.travel', replyto: email }, fields)) });
           const j = await r.json(); if (!j.success) throw new Error('web3forms');
           fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields), keepalive: true }).catch(() => {});
-          track('tg_lead_sent'); flushEv();
+          track(b.key + '_lead_sent'); flushEv();
           lf.classList.add('sent');
         } catch {
           lmsg.textContent = 'Something went wrong. Please call (630) 566-5249 or email sales@joecooper.travel.';
-        } finally { lbtn.disabled = false; lbtn.textContent = 'Claim my $500 off →'; }
+        } finally { lbtn.disabled = false; lbtn.textContent = btnText; }
       });
     } else {
       go.addEventListener('click', () => { track(b.key + '_click'); addCode(); });   // the code travels with the request, so Joe sees it in Telegram
@@ -1399,7 +1438,9 @@
     mini = document.createElement('div');
     mini.className = 'tg-mini' + (b.key === 'xmas' ? ' xmas' : '');
     mini.setAttribute('role', 'region'); mini.setAttribute('aria-label', tg.getAttribute('aria-label'));
-    mini.innerHTML = b.key === 'xmas'
+    mini.innerHTML = b.key === 'ba'
+      ? '<span>✈️ <b>British Airways</b><span class="hide-sm"> to London &amp; beyond</span> · back by Jan 31</span><button class="go" type="button">Get my fare &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>'
+      : b.key === 'xmas'
       ? '<span>🎅 <b>$150 Santa voucher</b><span class="hide-sm"> on business class</span> · <span class="tg-code">SANTA150</span></span><button class="go" type="button">Use it &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>'
       : '<span>🦃 <b>$500 OFF</b> British Airways<span class="hide-sm"> business class</span> · <span class="tg-code">THANKS500</span></span><button class="go" type="button">Get my fare &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>';
     document.body.appendChild(mini);
