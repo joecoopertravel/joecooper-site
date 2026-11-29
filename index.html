@@ -777,7 +777,7 @@
   .balead h3 b{font:700 40px/1 Oswald,sans-serif;color:#a8461a;vertical-align:-4px;margin-right:4px}
   .balead-sub{font-size:14px;color:#5d6675;margin:0 0 16px;line-height:1.5}
   .balead label{display:block;font-size:13px;font-weight:600;color:#0b1726;margin-bottom:12px}
-  .balead input[type=email],.balead input[type=tel]{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #d5dbe4;border-radius:8px;font:16px Inter,sans-serif;color:#18202c}
+  .balead input[type=email],.balead input[type=tel],.balead input[name=trip]{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #d5dbe4;border-radius:8px;font:16px Inter,sans-serif;color:#18202c}
   .balead input:focus{outline:none;border-color:#d4a853}
   .balead-go{width:100%;border:0;cursor:pointer;margin-top:4px;padding:14px;border-radius:8px;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#0b1726;font:700 16px Inter,sans-serif}
   .balead-go:disabled{opacity:.6;cursor:default}
@@ -813,10 +813,12 @@
     <button class="balead-x" type="button" aria-label="Close">&times;</button>
     <div class="balead-tag">🦃 Thanksgiving · code THANKS500</div>
     <h3 id="baLeadTitle"><b>$500</b> off British Airways business class</h3>
-    <p class="balead-sub">London, Dublin &amp; Europe from the US · trips back by Jan 31 · book by Nov 30.<br>Leave your email and phone, and Joe will send you the fare today.</p>
+    <p class="balead-sub">London, Dublin &amp; Europe from the US · trips back by Jan 31 · book by Nov 30.<br>Tell Joe your trip and email, and he'll send you the fare today.</p>
     <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <!-- Joe, 2026-11-29: "flight details and email is most important, make it easier": trip + email required, phone optional -->
+    <label>Your trip<input type="text" name="trip" required autocomplete="off" maxlength="200" placeholder="e.g. Chicago to London, Dec 20 – Jan 3, 2 people"></label>
     <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
-    <label>Phone<input type="tel" name="phone" required autocomplete="tel" placeholder="(555) 123-4567"></label>
+    <label>Phone <span style="font-weight:400;opacity:.7">(optional)</span><input type="tel" name="phone" autocomplete="tel" placeholder="(555) 123-4567"></label>
     <button class="balead-go" type="submit">Claim my $500 off &rarr;</button>
     <p class="balead-msg" aria-live="polite"></p>
     <div class="balead-ok"><b>Thank you!</b><br>Joe will contact you shortly with your British Airways fare. Your code <b>THANKS500</b> is saved with your request.</div>
@@ -1393,7 +1395,14 @@
       if (isBa) {
         lead.querySelector('.balead-tag').textContent = '✈️ British Airways · trips back by Jan 31';
         document.getElementById('baLeadTitle').innerHTML = 'British Airways to <b>London</b> &amp; beyond';
-        lead.querySelector('.balead-sub').innerHTML = 'Business class &amp; premium economy from the US · London, Europe, Middle East, Africa, India &amp; Asia · trips back by Jan 31.<br>Leave your email and phone, and Joe will send you the fare today.';
+        lead.querySelector('.balead-sub').innerHTML = 'Business class &amp; premium economy from the US · London, Europe, Middle East, Africa, India &amp; Asia · trips back by Jan 31.<br>Tell Joe your trip and email, and he\'ll send you the fare today.';
+        // December: Christmas look for the BA banner (Joe, 2026-11-29 "ok, plus christmas").
+        if (santaOn) {
+          tg.classList.add('xmas');
+          tg.querySelector('.tg-leaf').textContent = '🎄';
+          tg.querySelector('.tg-eyebrow').textContent = 'Merry Christmas · best deal right now';
+          lead.querySelector('.balead-tag').textContent = '🎄 British Airways · trips back by Jan 31';
+        }
         lbtn.textContent = btnText;
         lead.querySelector('.balead-ok').innerHTML = '<b>Thank you!</b><br>Joe will contact you shortly with your British Airways fare.' + (santaOn ? ' Your Santa voucher <b>SANTA150</b> is saved with your request.' : '');
       }
@@ -1404,21 +1413,22 @@
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lead.hidden) closeLead(); });
       lf.addEventListener('submit', async e => {
         e.preventDefault();
-        const email = lf.email.value.trim(), phone = lf.phone.value.trim();
+        const email = lf.email.value.trim(), phone = lf.phone.value.trim(), trip = lf.trip.value.trim();
+        if (trip.length < 3) { lmsg.textContent = 'Please tell Joe where and when you\'d like to fly.'; lf.trip.focus(); return; }
         if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) { lmsg.textContent = 'Please enter a valid email.'; lf.email.focus(); return; }
-        if (phone.replace(/\D/g, '').length < 7) { lmsg.textContent = 'Please enter your phone number.'; lf.phone.focus(); return; }
+        if (phone && phone.replace(/\D/g, '').length < 7) { lmsg.textContent = 'Please check your phone number, or leave it empty.'; lf.phone.focus(); return; }
         if (lf.website.value) { lf.classList.add('sent'); return; }   // bot
         lmsg.textContent = ''; lbtn.disabled = true; lbtn.textContent = 'Sending…';
         const d = new Date(), p2 = n => String(n).padStart(2, '0');
         const ref = 'BA-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
         const fields = isBa
           ? { reference: ref, from: 'Any US city (BA gateway)', to: 'London or anywhere BA flies (BA deal)', trip: 'Round trip', travelers: '?', cabin: 'Business or premium economy',
-              depart: 'Flexible, back by Jan 31', name: 'BA deal lead', email, phone, promo: santaOn ? 'SANTA150 ($150 Santa voucher, book by Dec 31)' : '',
-              notes: '✈️ British Airways deal (website banner) · left only email + phone: call or email them with the fare' }
+              depart: 'Flexible, back by Jan 31', name: 'BA deal lead', email, phone: phone || '(not given)', promo: santaOn ? 'SANTA150 ($150 Santa voucher, book by Dec 31)' : '',
+              notes: `✈️ TRIP: ${trip} · British Airways deal (website banner, short form): email them the fare${phone ? ' or call' : ''}` }
           : { reference: ref, from: 'Any US city', to: 'London / Dublin / Europe (BA promo)', trip: 'Round trip', travelers: '?', cabin: 'Business',
-              depart: 'Flexible, back by Jan 31', name: 'BA promo lead', email, phone, promo: 'THANKS500 ($500 off BA business, book by Nov 30)',
-              notes: '🦃 THANKS500 $500 off British Airways business · left only email + phone: call or email them with the fare' };
-        const subject = isBa ? `BA deal lead ${ref} · ${phone}` : `BA promo lead ${ref} · THANKS500 · ${phone}`;
+              depart: 'Flexible, back by Jan 31', name: 'BA promo lead', email, phone: phone || '(not given)', promo: 'THANKS500 ($500 off BA business, book by Nov 30)',
+              notes: `✈️ TRIP: ${trip} · 🦃 THANKS500 $500 off British Airways business (short form): email them the fare${phone ? ' or call' : ''}` };
+        const subject = (isBa ? `BA deal lead ${ref}` : `BA promo lead ${ref} · THANKS500`) + ` · ${trip.slice(0, 60)}`;
         try {
           const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify(Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject, from_name: 'joecooper.travel', replyto: email }, fields)) });
@@ -1436,7 +1446,7 @@
 
     // Slim bar that stays on top of the screen while scrolling, once the big banner is out of view.
     mini = document.createElement('div');
-    mini.className = 'tg-mini' + (b.key === 'xmas' ? ' xmas' : '');
+    mini.className = 'tg-mini' + (b.key === 'xmas' || tg.classList.contains('xmas') ? ' xmas' : '');
     mini.setAttribute('role', 'region'); mini.setAttribute('aria-label', tg.getAttribute('aria-label'));
     mini.innerHTML = b.key === 'ba'
       ? '<span>✈️ <b>British Airways</b><span class="hide-sm"> to London &amp; beyond</span> · back by Jan 31</span><button class="go" type="button">Get my fare &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>'
