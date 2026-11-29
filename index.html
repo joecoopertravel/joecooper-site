@@ -662,6 +662,29 @@
   /* fare alerts: a light way to stay in touch for visitors who aren't ready to ask for a quote */
   .alerts{padding-top:40px}
   .alerts[hidden]{display:none}
+  /* Winter Europe deals (Joe, 2026-11-30): replaces the fare alerts section until Jan 24 */
+  .wdeals{padding-top:40px}
+  .wdeals[hidden]{display:none}
+  .wd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;text-align:left}
+  .wd-card{background:#0f1c2e;border:1px solid rgba(212,168,83,.25);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 14px 34px rgba(0,0,0,.28);transition:transform .25s,border-color .25s}
+  .wd-card:hover{transform:translateY(-4px);border-color:rgba(212,168,83,.6)}
+  .wd-ph{position:relative;aspect-ratio:64/42;background:#13243a;overflow:hidden}
+  .wd-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+  .wd-card:hover .wd-ph img{transform:scale(1.05)}
+  .wd-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,12,22,.85) 0%,rgba(5,12,22,.15) 45%,transparent 70%)}
+  .wd-ph h3{position:absolute;left:18px;bottom:12px;z-index:1;margin:0;font:600 30px/1 "Cormorant Garamond",Georgia,serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .wd-ph h3::before{content:"❄ ";font-size:16px;color:#d6e6ff;vertical-align:4px}
+  .wd-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .wd-price{margin:0;display:flex;align-items:baseline;gap:12px}
+  .wd-price s{color:#8696a8;font-size:17px}
+  .wd-price b{font:700 32px/1.1 Oswald,sans-serif;color:var(--gold-2);letter-spacing:.01em}
+  .wd-ask b{font-size:24px}
+  .wd-save{margin:0 0 12px;font-size:13.5px;font-weight:600;color:#7fd6a4}
+  .wd-go{margin-top:auto;width:100%;justify-content:center}
+  .wd-credit{margin-top:18px;font-size:11.5px;color:#6f7f92}
+  @media(max-width:900px){.wd-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.wd-grid{grid-template-columns:1fr;gap:16px}.wd-price b{font-size:28px}}
   .about[hidden],.nav-links a[hidden]{display:none}
   .alert-card{max-width:880px;margin:0 auto;padding:44px clamp(20px,4vw,52px);border:1px solid rgba(212,168,83,.32);border-radius:10px;
               background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));text-align:center}
@@ -1119,6 +1142,26 @@
 </section>
 
 <!-- ================= FARE ALERTS ================= -->
+<!-- Winter Europe deals (Joe, 2026-11-30: "instead of not ready to book get fare alert, same size ... pictures of winter european city like
+     london 3456 instead of 4789, rome 2316 instead of 3911, stockholm 4167 instead of 5324 and few more"). Replaces the fare alerts section
+     until Jan 24 (BA promo: trips back by Jan 31). Paris/Prague/Vienna: no prices yet (Joe to send). Photos: Unsplash (free licence). -->
+<section id="winterDeals" class="center wdeals" hidden aria-label="Winter Europe fares">
+  <div class="wrap">
+    <div class="eyebrow reveal">Winter in Europe</div>
+    <h2 class="reveal">Santa's prices to <em>Europe</em></h2>
+    <p class="lead reveal">British Airways business class &amp; premium economy from the US · trips back by Jan 31 · example fares, per person</p>
+    <div class="wd-grid">
+      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1514729797186-944d57303199?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="London at Christmas: Regent Street lights and a red double-decker bus" width="640" height="420" loading="lazy" decoding="async"><h3>London</h3></div><div class="wd-body"><p class="wd-price"><s>$4,789</s><b>$3,456</b></p><p class="wd-save">You save $1,333</p><button type="button" class="btn btn-gold wd-go" data-city="London">Get this fare &rarr;</button></div></article>
+      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1664472466424-13b3affac3ec?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="The Colosseum in Rome covered in snow" width="640" height="420" loading="lazy" decoding="async"><h3>Rome</h3></div><div class="wd-body"><p class="wd-price"><s>$3,911</s><b>$2,316</b></p><p class="wd-save">You save $1,595</p><button type="button" class="btn btn-gold wd-go" data-city="Rome">Get this fare &rarr;</button></div></article>
+      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1633458444285-0e49e6e4fd49?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Stockholm waterfront in the snow at dusk" width="640" height="420" loading="lazy" decoding="async"><h3>Stockholm</h3></div><div class="wd-body"><p class="wd-price"><s>$5,324</s><b>$4,167</b></p><p class="wd-save">You save $1,157</p><button type="button" class="btn btn-gold wd-go" data-city="Stockholm">Get this fare &rarr;</button></div></article>
+      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Pont Alexandre III in Paris at dusk" width="640" height="420" loading="lazy" decoding="async"><h3>Paris</h3></div><div class="wd-body"><p class="wd-price wd-ask"><b>Santa's price</b></p><p class="wd-save">Ask Joe for today's fare</p><button type="button" class="btn btn-gold wd-go" data-city="Paris">Get Santa's price &rarr;</button></div></article>
+      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1785239578729-2360fa790cc0?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Prague Old Town Christmas market" width="640" height="420" loading="lazy" decoding="async"><h3>Prague</h3></div><div class="wd-body"><p class="wd-price wd-ask"><b>Santa's price</b></p><p class="wd-save">Ask Joe for today's fare</p><button type="button" class="btn btn-gold wd-go" data-city="Prague">Get Santa's price &rarr;</button></div></article>
+      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1733991354048-26f6b5eb7e81?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Vienna Christmas market at the City Hall" width="640" height="420" loading="lazy" decoding="async"><h3>Vienna</h3></div><div class="wd-body"><p class="wd-price wd-ask"><b>Santa's price</b></p><p class="wd-save">Ask Joe for today's fare</p><button type="button" class="btn btn-gold wd-go" data-city="Vienna">Get Santa's price &rarr;</button></div></article>
+    </div>
+    <p class="wd-credit">Photos: Unsplash</p>
+  </div>
+</section>
+
 <section id="alerts" class="alerts">
   <div class="wrap">
     <div class="alert-card reveal" id="alertCard">
@@ -1371,12 +1414,12 @@
     if (nudged || document.getElementById('alertCard').classList.contains('sent')) return;
     nudged = true;
     const f = form.from.value.trim(), to = form.to.value.trim();
-    const sd = document.getElementById('santaDeal');
+    const sd = document.getElementById('winterDeals');
     if (sd && !sd.hidden) {
-      // Until Dec 31 the corner pop-up points to Santa's British Airways gift instead of fare alerts (Joe, 2026-11-30).
-      nudge.querySelector('.n-head strong').textContent = '🎅 Santa\'s gift';
-      document.getElementById('nudgeText').textContent = 'British Airways to Europe: $4,723.12 → $3,456.62 with Joe.';
-      document.getElementById('nudgeGo').textContent = 'See the gift';
+      // While the winter city deals replace fare alerts, the corner pop-up points to them (Joe, 2026-11-30).
+      nudge.querySelector('.n-head strong').textContent = '❄ Winter in Europe';
+      document.getElementById('nudgeText').textContent = 'London $3,456 · Rome $2,316 · Stockholm $4,167 with Joe (British Airways).';
+      document.getElementById('nudgeGo').textContent = 'See the deals';
     } else
     document.getElementById('nudgeText').textContent = to
       ? `Not ready yet? Get fare alerts for ${f ? f + ' → ' : ''}${to}.`
@@ -1403,8 +1446,8 @@
   document.getElementById('nudgeGo').addEventListener('click', () => {
     track('nudge_click');
     hideNudge();
-    const sd = document.getElementById('santaDeal');
-    if (sd && !sd.hidden) { sd.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => { const r = sd.querySelector('.sd-replay'); if (r) r.click(); }, 700); return; }
+    const sd = document.getElementById('winterDeals');
+    if (sd && !sd.hidden) { sd.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     const aFrom = document.getElementById('aFrom'), aTo = document.getElementById('aTo');
     if (!aFrom.value) aFrom.value = form.from.value.trim();
     if (!aTo.value) aTo.value = form.to.value.trim();
@@ -1564,6 +1607,24 @@
     const closeAll = () => { tg.hidden = true; mini.remove(); mini = null; place(); try { sessionStorage.setItem(b.key + 'Closed', '1'); } catch {} };
     tg.querySelector('.tg-x').addEventListener('click', closeAll);
     mini.querySelector('.x').addEventListener('click', closeAll);
+  })();
+  // Winter Europe deals (Joe, 2026-11-30): city cards replace the fare alerts section until Jan 24. "Get this fare" opens the BA short
+  // form (when the banner is on) with the city filled in; otherwise the quote window with the destination.
+  (function () {
+    const sec = document.getElementById('winterDeals');
+    if (!sec || today > '2027-01-24') return;
+    sec.hidden = false;
+    const al = document.getElementById('alerts'); if (al) al.hidden = true;
+    sec.querySelectorAll('.wd-go').forEach(b => b.addEventListener('click', () => {
+      const city = b.dataset.city; track('wdeal_' + city.toLowerCase());
+      const g = document.querySelector('#baBanner:not([hidden]) .tg-go'), lf = document.getElementById('baLeadForm');
+      if (g && lf) {
+        g.click();
+        setTimeout(() => { if (lf.trip && (!lf.trip.value || /^US to [A-Za-z ]+, dates: $/.test(lf.trip.value))) { lf.trip.value = 'US to ' + city + ', dates: '; lf.trip.focus(); } }, 120);
+      } else {
+        const q = document.createElement('button'); q.dataset.to = city; openQuote(q);
+      }
+    }));
   })();
   // Winter theme (Joe, 2026-11-30): body.winter + gentle falling snow until Feb 28. Light: CSS transforms only, fewer flakes on phones.
   (function () {
