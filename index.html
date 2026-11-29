@@ -663,7 +663,7 @@
   .alerts{padding-top:40px}
   .alerts[hidden]{display:none}
   /* Winter Europe deals (Joe, 2026-11-30): replaces the fare alerts section until Jan 24 */
-  .wdeals{padding-top:64px}
+  .wdeals{padding-top:64px;scroll-margin-top:90px}
   .wdeals[hidden]{display:none}
   .wd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;text-align:left}
   .wd-card{background:#0f1c2e;border:1px solid rgba(212,168,83,.25);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
@@ -815,17 +815,21 @@
   .tg.xmas .tg-go{color:#ffd9a0}
   /* Santa style for the British Airways banner (Joe, 2026-11-30: "add some red white and santa style to promo"): Santa red,
      light snow dots, a white fluffy trim along the bottom, white button with red text. Until Dec 31. */
-  .tg.santa{background-color:#c8102e;background-image:radial-gradient(circle at 12% 28%,rgba(255,255,255,.22) 0 2px,transparent 3px),radial-gradient(circle at 38% 72%,rgba(255,255,255,.18) 0 2px,transparent 3px),radial-gradient(circle at 64% 22%,rgba(255,255,255,.22) 0 1.5px,transparent 2.5px),radial-gradient(circle at 86% 62%,rgba(255,255,255,.18) 0 2px,transparent 3px),linear-gradient(100deg,#8e0f1a 0%,#c8102e 45%,#a3121c 100%);background-size:180px 110px,230px 140px,160px 100px,250px 150px,100% 100%;padding-bottom:30px}
-  .tg.santa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:radial-gradient(circle at 11px 16px,#fff 10px,transparent 11px) 0 0/22px 16px repeat-x;pointer-events:none}
-  .tg.santa .tg-eyebrow{color:#ffe3e3}
-  .tg.santa p,.tg.santa .tg-pe{color:#fff}
-  .tg.santa h2 b{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.25)}
-  .tg.santa .tg-code{border-color:#fff}
-  .tg.santa .tg-go{background:#fff;color:#c8102e;font-weight:700}
-  .tg.santa .tg-go:hover{background:#ffecec}
-  .tg.santa .tg-pe-go{background:#fff;color:#c8102e;border-color:#fff}
-  .tg-mini.santa{background:linear-gradient(100deg,#8e0f1a 0%,#c8102e 50%,#a3121c 100%);border-bottom:3px solid #fff}
-  .tg-mini.santa button.go{background:#fff;color:#c8102e}
+  .tg.santa{background-color:#0b1726;background-image:none!important;overflow:hidden;padding-bottom:22px} .tg.santa-old{background-color:#c8102e;background-image:radial-gradient(circle at 12% 28%,rgba(255,255,255,.22) 0 2px,transparent 3px),radial-gradient(circle at 38% 72%,rgba(255,255,255,.18) 0 2px,transparent 3px),radial-gradient(circle at 64% 22%,rgba(255,255,255,.22) 0 1.5px,transparent 2.5px),radial-gradient(circle at 86% 62%,rgba(255,255,255,.18) 0 2px,transparent 3px),linear-gradient(100deg,#8e0f1a 0%,#c8102e 45%,#a3121c 100%);background-size:180px 110px,230px 140px,160px 100px,250px 150px,100% 100%;padding-bottom:30px}
+  /* Joe, 2026-11-30: "on the background slightly blurred put a winter city, a bit less text, this red ... looks not esthetic" */
+  .tg.santa::before{content:"";position:absolute;inset:-24px;z-index:0;background:linear-gradient(100deg,rgba(11,23,38,.9) 0%,rgba(11,23,38,.66) 50%,rgba(11,23,38,.5) 100%),url("https://images.unsplash.com/photo-1514729797186-944d57303199?w=1600&q=60&auto=format") center 40%/cover;filter:blur(3px);transform:scale(1.04)}
+  .tg.santa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,83,.75),transparent);pointer-events:none}
+  .tg.santa .tg-in{position:relative;z-index:1}
+  .tg.santa .tg-x{z-index:2}
+  .tg.santa .tg-eyebrow{color:var(--gold-2)}
+  .tg.santa p,.tg.santa .tg-pe{color:#dbe3ec}
+  .tg.santa h2 b{color:var(--gold-2);text-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .tg.santa .tg-code{border-color:var(--gold-2)}
+  .tg.santa .tg-go{background:var(--gold);color:var(--navy);font-weight:700}
+  .tg.santa .tg-go:hover{background:var(--gold-2)}
+  .tg.santa .tg-pe-go{background:transparent;color:#fff;border-color:rgba(212,168,83,.7)}
+  .tg-mini.santa{background:rgba(11,23,38,.95);border-bottom:1px solid rgba(212,168,83,.55)}
+  .tg-mini.santa button.go{background:var(--gold);color:var(--navy)}
   /* Winter theme over the main navy/gold design (Joe, 2026-11-30: "add some more winter theme, by keeping the main design when
      scrolling down"). JS adds body.winter until Feb 28: gentle falling snow, a ❄ before section titles, snow caps on the strip and final CTA. */
   .snow{position:fixed;inset:0;pointer-events:none;z-index:35;overflow:hidden}
@@ -859,8 +863,8 @@
   .sd-box,.sd-lid{transform-box:fill-box;transform-origin:center}
   .sd-box{animation:sdBoxFade 9s ease infinite}
   .sd-lid{animation:sdLid 9s ease infinite}
-  .sd-new{position:absolute;right:6%;top:76px;background:#fff;color:#c8102e;border-radius:14px;padding:10px 20px 12px;text-align:center;border:3px dashed #c8102e;box-shadow:0 10px 28px rgba(0,0,0,.3);transform:scale(0);opacity:0;animation:sdPop 9s ease infinite}
-  .sd-new small{color:#7a2e0e}
+  .sd-new{position:absolute;right:6%;top:76px;background:#fff;color:#0b1726;border-radius:14px;padding:10px 20px 12px;text-align:center;border:2px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.3);transform:scale(0);opacity:0;animation:sdPop 9s ease infinite}
+  .sd-new small{color:#8a6a2a}
   .sd-new span{display:block;font:700 40px/1.1 Oswald,sans-serif}
   .sd-new em{display:block;font:700 13.5px Inter,sans-serif;font-style:normal;color:#0f7a3a}
   .sd-spark{position:absolute;font-style:normal;font-size:20px;opacity:0;animation:sdSpark 9s ease infinite}
@@ -938,9 +942,8 @@
     <div class="ba-copy">
       <div class="tg-eyebrow">Best deal right now</div>
       <h2>British Airways to <b>Europe</b></h2>
-      <p>Business class &amp; premium economy · London, Paris, Rome, Madrid, Stockholm &amp; every BA city · from New York, Boston, Washington, Chicago, Miami, LA, San Francisco &amp; more · trips back by Jan 31</p>
-      <p class="ba-price">Example, per person: airline price <s>$4,723.12</s> → with Joe <b>$3,456.62</b></p>
-      <p class="tg-pe" data-santa>🎅 Plus a <b>$150 Santa voucher</b> on any business or first class trip · code <span class="tg-code">SANTA150</span> · book by Dec 31 <button type="button" class="tg-pe-go" data-open-quote data-santa-go>Use it &rarr;</button></p>
+      <p>Business class &amp; premium economy to every BA city in Europe · trips back by Jan 31</p>
+      <p class="tg-pe" data-santa>🎅 Plus $150 off with code <span class="tg-code">SANTA150</span> · book by Dec 31</p>
       <button class="tg-go" type="button">Get my BA fare &rarr;</button>
     </div>
     <!-- Santa animation (Joe, 2026-11-30: "put this video instead of BA fare banner, on top", plays nonstop): Santa's sleigh flies
@@ -1547,8 +1550,8 @@
         if (today <= '2026-12-31') {
           tg.classList.add('santa');
           tg.querySelector('.tg-leaf').textContent = '🎅';
-          tg.querySelector('.tg-eyebrow').textContent = santaOn ? '🎅 Merry Christmas · Santa\'s best deal' : '🎅 Santa\'s best deal right now';
-          lead.querySelector('.balead-tag').textContent = '🎅 British Airways · trips back by Jan 31';
+          tg.querySelector('.tg-eyebrow').textContent = santaOn ? '❄ Merry Christmas · best winter deal' : '❄ Best winter deal right now';
+          lead.querySelector('.balead-tag').textContent = '❄ British Airways · trips back by Jan 31';
         }
         lbtn.textContent = btnText;
         lead.querySelector('.balead-ok').innerHTML = '<b>Thank you!</b><br>Joe will contact you shortly with your British Airways fare.' + (santaOn ? ' Your Santa voucher <b>SANTA150</b> is saved with your request.' : '');
@@ -1596,7 +1599,7 @@
     mini.className = 'tg-mini' + (b.key === 'xmas' || tg.classList.contains('xmas') ? ' xmas' : tg.classList.contains('santa') ? ' santa' : '');
     mini.setAttribute('role', 'region'); mini.setAttribute('aria-label', tg.getAttribute('aria-label'));
     mini.innerHTML = b.key === 'ba'
-      ? '<span>' + (tg.classList.contains('santa') ? '🎅' : '✈️') + ' <b>British Airways</b><span class="hide-sm"> to Europe</span> · back by Jan 31</span><button class="go" type="button">Get my fare &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>'
+      ? '<span>✈️ <b>British Airways</b><span class="hide-sm"> to Europe</span> · back by Jan 31</span><button class="go" type="button">Get my fare &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>'
       : b.key === 'xmas'
       ? '<span>🎅 <b>$150 Santa voucher</b><span class="hide-sm"> on business class</span> · <span class="tg-code">SANTA150</span></span><button class="go" type="button">Use it &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>'
       : '<span>🦃 <b>$500 OFF</b> British Airways<span class="hide-sm"> business class</span> · <span class="tg-code">THANKS500</span></span><button class="go" type="button">Get my fare &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>';
@@ -1615,6 +1618,8 @@
     if (!sec || today > '2027-01-24') return;
     sec.hidden = false;
     const al = document.getElementById('alerts'); if (al) al.hidden = true;
+    // Direct link joecooper.travel/#winterDeals (for emails): the section is shown by this script, so scroll to it once visible.
+    if (location.hash === '#winterDeals') { setTimeout(() => sec.scrollIntoView({ block: 'start' }), 80); track('wdeal_link'); }
     sec.querySelectorAll('.wd-go').forEach(b => b.addEventListener('click', () => {
       const city = b.dataset.city; track('wdeal_' + city.toLowerCase());
       const g = document.querySelector('#baBanner:not([hidden]) .tg-go'), lf = document.getElementById('baLeadForm');
