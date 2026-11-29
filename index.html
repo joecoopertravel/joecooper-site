@@ -788,6 +788,19 @@
   .tg.xmas{background:linear-gradient(100deg,#0f3d2a 0%,#14543a 40%,#8f1d22 75%,#b3262c 100%)}
   .tg.xmas .tg-eyebrow{color:#ffe3e3}
   .tg.xmas .tg-go{color:#ffd9a0}
+  /* Santa style for the British Airways banner (Joe, 2026-11-30: "add some red white and santa style to promo"): Santa red,
+     light snow dots, a white fluffy trim along the bottom, white button with red text. Until Dec 31. */
+  .tg.santa{background-color:#c8102e;background-image:radial-gradient(circle at 12% 28%,rgba(255,255,255,.22) 0 2px,transparent 3px),radial-gradient(circle at 38% 72%,rgba(255,255,255,.18) 0 2px,transparent 3px),radial-gradient(circle at 64% 22%,rgba(255,255,255,.22) 0 1.5px,transparent 2.5px),radial-gradient(circle at 86% 62%,rgba(255,255,255,.18) 0 2px,transparent 3px),linear-gradient(100deg,#8e0f1a 0%,#c8102e 45%,#a3121c 100%);background-size:180px 110px,230px 140px,160px 100px,250px 150px,100% 100%;padding-bottom:30px}
+  .tg.santa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:radial-gradient(circle at 11px 16px,#fff 10px,transparent 11px) 0 0/22px 16px repeat-x;pointer-events:none}
+  .tg.santa .tg-eyebrow{color:#ffe3e3}
+  .tg.santa p,.tg.santa .tg-pe{color:#fff}
+  .tg.santa h2 b{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+  .tg.santa .tg-code{border-color:#fff}
+  .tg.santa .tg-go{background:#fff;color:#c8102e;font-weight:700}
+  .tg.santa .tg-go:hover{background:#ffecec}
+  .tg.santa .tg-pe-go{background:#fff;color:#c8102e;border-color:#fff}
+  .tg-mini.santa{background:linear-gradient(100deg,#8e0f1a 0%,#c8102e 50%,#a3121c 100%);border-bottom:3px solid #fff}
+  .tg-mini.santa button.go{background:#fff;color:#c8102e}
   @media(max-width:600px){.tg{padding:16px 40px 16px 16px}.tg .tg-leaf{display:none}.tg .tg-go{width:100%}}
 </style>
 </head>
@@ -1397,12 +1410,12 @@
         lead.querySelector('.balead-tag').textContent = '✈️ British Airways · trips back by Jan 31';
         document.getElementById('baLeadTitle').innerHTML = 'British Airways to <b>Europe</b>';
         lead.querySelector('.balead-sub').innerHTML = 'Business class &amp; premium economy from the US · London, Paris, Rome, Madrid, Stockholm &amp; every BA city · trips back by Jan 31.<br>Tell Joe your trip and email, and he\'ll send you the fare today.';
-        // December: Christmas look for the BA banner (Joe, 2026-11-29 "ok, plus christmas").
-        if (santaOn) {
-          tg.classList.add('xmas');
-          tg.querySelector('.tg-leaf').textContent = '🎄';
-          tg.querySelector('.tg-eyebrow').textContent = 'Merry Christmas · best deal right now';
-          lead.querySelector('.balead-tag').textContent = '🎄 British Airways · trips back by Jan 31';
+        // Santa look for the BA banner until Dec 31 (Joe, 2026-11-29 "plus christmas"; 2026-11-30 "add some red white and santa style").
+        if (today <= '2026-12-31') {
+          tg.classList.add('santa');
+          tg.querySelector('.tg-leaf').textContent = '🎅';
+          tg.querySelector('.tg-eyebrow').textContent = santaOn ? 'Merry Christmas · Santa\'s best deal' : 'Santa\'s best deal right now';
+          lead.querySelector('.balead-tag').textContent = '🎅 British Airways · trips back by Jan 31';
         }
         lbtn.textContent = btnText;
         lead.querySelector('.balead-ok').innerHTML = '<b>Thank you!</b><br>Joe will contact you shortly with your British Airways fare.' + (santaOn ? ' Your Santa voucher <b>SANTA150</b> is saved with your request.' : '');
@@ -1447,10 +1460,10 @@
 
     // Slim bar that stays on top of the screen while scrolling, once the big banner is out of view.
     mini = document.createElement('div');
-    mini.className = 'tg-mini' + (b.key === 'xmas' || tg.classList.contains('xmas') ? ' xmas' : '');
+    mini.className = 'tg-mini' + (b.key === 'xmas' || tg.classList.contains('xmas') ? ' xmas' : tg.classList.contains('santa') ? ' santa' : '');
     mini.setAttribute('role', 'region'); mini.setAttribute('aria-label', tg.getAttribute('aria-label'));
     mini.innerHTML = b.key === 'ba'
-      ? '<span>✈️ <b>British Airways</b><span class="hide-sm"> to Europe</span> · back by Jan 31</span><button class="go" type="button">Get my fare &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>'
+      ? '<span>' + (tg.classList.contains('santa') ? '🎅' : '✈️') + ' <b>British Airways</b><span class="hide-sm"> to Europe</span> · back by Jan 31</span><button class="go" type="button">Get my fare &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>'
       : b.key === 'xmas'
       ? '<span>🎅 <b>$150 Santa voucher</b><span class="hide-sm"> on business class</span> · <span class="tg-code">SANTA150</span></span><button class="go" type="button">Use it &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>'
       : '<span>🦃 <b>$500 OFF</b> British Airways<span class="hide-sm"> business class</span> · <span class="tg-code">THANKS500</span></span><button class="go" type="button">Get my fare &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>';
