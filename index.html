@@ -803,6 +803,17 @@
   .tg.santa .tg-pe-go{background:#fff;color:#c8102e;border-color:#fff}
   .tg-mini.santa{background:linear-gradient(100deg,#8e0f1a 0%,#c8102e 50%,#a3121c 100%);border-bottom:3px solid #fff}
   .tg-mini.santa button.go{background:#fff;color:#c8102e}
+  /* Winter theme over the main navy/gold design (Joe, 2026-11-30: "add some more winter theme, by keeping the main design when
+     scrolling down"). JS adds body.winter until Feb 28: gentle falling snow, a ❄ before section titles, snow caps on the strip and final CTA. */
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:35;overflow:hidden}
+  .snow i{position:absolute;top:-20px;display:block;border-radius:50%;background:#fff;font-style:normal;color:#fff;line-height:1;
+    animation:snowFall linear infinite;will-change:transform}
+  .snow i.fl{background:none;border-radius:0}
+  @keyframes snowFall{to{transform:translate3d(var(--dx,0),calc(100vh + 40px),0) rotate(var(--rot,0deg))}}
+  .winter section:not(.hero) .eyebrow::before{content:"❄";margin-right:8px;color:#d6e6ff;letter-spacing:0;font-size:13px}
+  .winter .strip{background:radial-gradient(circle at 9px 0,rgba(255,255,255,.92) 8px,transparent 9px) 0 0/18px 9px repeat-x,var(--navy)}
+  .winter .final{background:radial-gradient(circle at 9px 0,rgba(255,255,255,.92) 8px,transparent 9px) 0 0/18px 9px repeat-x,radial-gradient(ellipse at 50% 120%,rgba(212,168,83,.18),transparent 60%),radial-gradient(ellipse at 50% -10%,rgba(214,230,255,.10),transparent 55%),var(--navy)}
+  @media(prefers-reduced-motion:reduce){.snow{display:none}}
   /* BA banner with the Santa animation (Joe, 2026-11-30: "put this video instead of BA fare banner, on top", "play nonstop") */
   .tg .ba-in{gap:28px;align-items:center}
   .tg .ba-in > .tg-leaf{display:none}
@@ -1553,6 +1564,27 @@
     const closeAll = () => { tg.hidden = true; mini.remove(); mini = null; place(); try { sessionStorage.setItem(b.key + 'Closed', '1'); } catch {} };
     tg.querySelector('.tg-x').addEventListener('click', closeAll);
     mini.querySelector('.x').addEventListener('click', closeAll);
+  })();
+  // Winter theme (Joe, 2026-11-30): body.winter + gentle falling snow until Feb 28. Light: CSS transforms only, fewer flakes on phones.
+  (function () {
+    if (today > '2027-02-28') return;
+    document.body.classList.add('winter');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = document.createElement('div'); box.className = 'snow'; box.setAttribute('aria-hidden', 'true');
+    const n = innerWidth < 600 ? 22 : 42;
+    for (let i = 0; i < n; i++) {
+      const f = document.createElement('i'), big = Math.random() < 0.28, r = Math.random;
+      if (big) { f.className = 'fl'; f.textContent = '❄'; f.style.fontSize = (10 + r() * 9).toFixed(0) + 'px'; f.style.opacity = (0.35 + r() * 0.35).toFixed(2); }
+      else { const s = (2.5 + r() * 3.5).toFixed(1) + 'px'; f.style.width = s; f.style.height = s; f.style.opacity = (0.35 + r() * 0.5).toFixed(2); }
+      f.style.left = (r() * 100).toFixed(1) + '%';
+      const d = 10 + r() * 14;
+      f.style.animationDuration = d.toFixed(1) + 's';
+      f.style.animationDelay = (-r() * d).toFixed(1) + 's';
+      f.style.setProperty('--dx', ((r() - 0.5) * 120).toFixed(0) + 'px');
+      f.style.setProperty('--rot', big ? ((r() - 0.5) * 540).toFixed(0) + 'deg' : '0deg');
+      box.appendChild(f);
+    }
+    document.body.appendChild(box);
   })();
   // Pop-up: 5 seconds after the page opens, once per visit, never on top of the request window
   // or for visitors arriving from an email link that opens the chat straight away.
