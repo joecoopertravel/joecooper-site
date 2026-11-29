@@ -661,6 +661,7 @@
 
   /* fare alerts: a light way to stay in touch for visitors who aren't ready to ask for a quote */
   .alerts{padding-top:40px}
+  .alerts[hidden]{display:none}
   .alert-card{max-width:880px;margin:0 auto;padding:44px clamp(20px,4vw,52px);border:1px solid rgba(212,168,83,.32);border-radius:10px;
               background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));text-align:center}
   .alert-card .bell{width:46px;height:46px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -801,6 +802,54 @@
   .tg.santa .tg-pe-go{background:#fff;color:#c8102e;border-color:#fff}
   .tg-mini.santa{background:linear-gradient(100deg,#8e0f1a 0%,#c8102e 50%,#a3121c 100%);border-bottom:3px solid #fff}
   .tg-mini.santa button.go{background:#fff;color:#c8102e}
+  /* Santa price-drop visual (Joe, 2026-11-30) */
+  .santa-deal{position:relative;overflow:hidden;color:#fff;padding:56px 0 70px;background-color:#c8102e;background-image:radial-gradient(circle at 10% 20%,rgba(255,255,255,.2) 0 2px,transparent 3px),radial-gradient(circle at 40% 75%,rgba(255,255,255,.16) 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,rgba(255,255,255,.2) 0 1.5px,transparent 2.5px),radial-gradient(circle at 90% 65%,rgba(255,255,255,.16) 0 2px,transparent 3px),linear-gradient(135deg,#8e0f1a 0%,#c8102e 55%,#a3121c 100%);background-size:170px 120px,230px 150px,150px 110px,260px 160px,100% 100%}
+  .santa-deal[hidden]{display:none}
+  .santa-deal::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:radial-gradient(circle at 12px 18px,#fff 11px,transparent 12px) 0 0/24px 18px repeat-x;pointer-events:none}
+  .sd-in{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+  .sd-copy{flex:1 1 300px;min-width:0}
+  .sd-eyebrow{font:600 12px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#ffe3e3}
+  .sd-copy h2{font:600 clamp(26px,3.6vw,40px)/1.15 "Cormorant Garamond",Georgia,serif;margin:8px 0 12px;color:#fff}
+  .sd-copy h2 b{font-family:Oswald,sans-serif;font-weight:700;letter-spacing:.01em}
+  .sd-note{margin:0 0 20px;font-size:15px;color:#fff;line-height:1.5}
+  .sd-note s{opacity:.75}
+  .sd-note span{font-size:12.5px;color:#ffdede}
+  .sd-go{border:0;cursor:pointer;background:#fff;color:#c8102e;font:700 15px Inter,sans-serif;padding:14px 24px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .sd-go:hover{background:#ffecec}
+  .sd-replay{border:0;background:none;color:#ffe3e3;cursor:pointer;font:500 13px Inter,sans-serif;margin-left:12px;text-decoration:underline}
+  .sd-stage{flex:1 1 380px;position:relative;height:270px;min-width:0;overflow:hidden}
+  .sd-copy h2 b{white-space:nowrap}
+  .sd-sleigh{position:absolute;top:8px;left:-45%;font-size:44px;white-space:nowrap;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+  .sd-santa{position:relative;left:22px;top:-14px;font-size:34px}
+  .sd-deer{margin-left:4px;font-size:36px}
+  .sd-old{position:absolute;left:3%;top:110px;background:#fff;color:#1a1f2b;border-radius:10px;padding:10px 18px;box-shadow:0 8px 22px rgba(0,0,0,.25);transform:rotate(-4deg)}
+  .sd-old small,.sd-new small{display:block;font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a7f8c}
+  .sd-old span{position:relative;display:inline-block;font:700 30px Oswald,sans-serif}
+  .sd-old span::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:4px;border-radius:2px;background:#c8102e;transform:scaleX(0);transform-origin:left}
+  .sd-gift{position:absolute;right:16%;top:-90px;font-size:66px;opacity:0}
+  .sd-new{position:absolute;right:7%;top:80px;background:#fff;color:#c8102e;border-radius:14px;padding:12px 22px 14px;text-align:center;border:3px dashed #c8102e;box-shadow:0 10px 28px rgba(0,0,0,.3);transform:scale(0);opacity:0}
+  .sd-new small{color:#7a2e0e}
+  .sd-new span{display:block;font:700 42px/1.1 Oswald,sans-serif}
+  .sd-new em{display:block;font:700 14px Inter,sans-serif;font-style:normal;color:#0f7a3a}
+  .sd-spark{position:absolute;font-style:normal;font-size:22px;opacity:0}
+  .sd-spark.s1{left:-16px;top:-14px}.sd-spark.s2{right:-14px;top:6px}.sd-spark.s3{right:18px;bottom:-18px}
+  .sd-stage.play .sd-sleigh{animation:sdFly 2.8s ease-in-out .2s forwards}
+  .sd-stage.play .sd-old span::after{animation:sdStrike .45s ease-out 1.3s forwards}
+  .sd-stage.play .sd-old{animation:sdDim .6s ease 1.75s forwards}
+  .sd-stage.play .sd-gift{animation:sdDrop .9s cubic-bezier(.3,1.4,.5,1) 1.5s forwards}
+  .sd-stage.play .sd-giftbox{animation:sdShake .35s ease 2.5s 2,sdOpen .45s ease 3.2s forwards}
+  .sd-stage.play .sd-new{animation:sdPop .6s cubic-bezier(.3,1.6,.5,1) 3.4s forwards}
+  .sd-stage.play .sd-spark{animation:sdSpark 1.4s ease 3.8s 2}
+  @keyframes sdFly{from{left:-45%}to{left:130%}}
+  @keyframes sdStrike{to{transform:scaleX(1)}}
+  @keyframes sdDim{to{opacity:.6;transform:rotate(-9deg) translateY(12px)}}
+  @keyframes sdDrop{0%{top:-90px;opacity:1}100%{top:92px;opacity:1}}
+  @keyframes sdShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+  @keyframes sdOpen{to{transform:scale(1.9);opacity:0}}
+  @keyframes sdPop{to{transform:scale(1);opacity:1}}
+  @keyframes sdSpark{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+  @media(max-width:600px){.santa-deal{padding:40px 0 56px}.sd-in{gap:18px}.sd-stage{height:300px;flex-basis:100%}.sd-old{top:70px;left:0}.sd-new{top:160px;right:0}.sd-gift{right:12%}.sd-old span{font-size:26px}.sd-new span{font-size:36px}.sd-replay{display:block;margin:12px 0 0}}
+  @media(prefers-reduced-motion:reduce){.sd-sleigh,.sd-gift,.sd-spark{display:none}.sd-old{opacity:.6}.sd-old span::after{transform:scaleX(1)}.sd-new{transform:none;opacity:1}.sd-stage.play *{animation:none!important}}
   @media(max-width:600px){.tg{padding:16px 40px 16px 16px}.tg .tg-leaf{display:none}.tg .tg-go{width:100%}}
 </style>
 </head>
@@ -917,6 +966,8 @@
     <div><strong>1 hour</strong>to get your options</div>
   </div>
 </div>
+
+
 
 <!-- ================= HOW ================= -->
 <section id="how" class="center how">
@@ -1038,6 +1089,27 @@
 </section>
 
 <!-- ================= FARE ALERTS ================= -->
+<!-- Santa price-drop visual (Joe, 2026-11-30: "make a visual on how santa drops price from 4723.12 to 3456.62, and gives it as a gift").
+     Shown INSTEAD OF the Fare Alerts section (Joe: "you can add it instead of fare alerts") until Dec 31; plays once when scrolled into view, "Play again" replays it. -->
+<section class="santa-deal" id="santaDeal" hidden aria-label="Santa's British Airways deal">
+  <div class="wrap sd-in">
+    <div class="sd-copy">
+      <div class="sd-eyebrow">🎅 Santa's gift for your trip</div>
+      <h2>British Airways to Europe, <b>gift-wrapped</b></h2>
+      <p class="sd-note">Airline price <s>$4,723.12</s> → with Joe <strong>$3,456.62</strong> · you save $1,266.50<br><span>Example fare, per person · trips back by Jan 31</span></p>
+      <button class="sd-go" type="button">Get my BA fare &rarr;</button>
+      <button class="sd-replay" type="button">↻ Play again</button>
+    </div>
+    <div class="sd-stage" aria-hidden="true">
+      <div class="sd-sleigh"><span class="sd-santa">🎅</span>🛷<span class="sd-deer">🦌🦌</span></div>
+      <div class="sd-old"><small>Airline price</small><span>$4,723.12</span></div>
+      <div class="sd-gift"><div class="sd-giftbox">🎁</div></div>
+      <div class="sd-new"><small>Santa's price with Joe</small><span>$3,456.62</span><em>You save $1,266.50</em>
+        <i class="sd-spark s1">✨</i><i class="sd-spark s2">✨</i><i class="sd-spark s3">⭐</i></div>
+    </div>
+  </div>
+</section>
+
 <section id="alerts" class="alerts">
   <div class="wrap">
     <div class="alert-card reveal" id="alertCard">
@@ -1290,6 +1362,13 @@
     if (nudged || document.getElementById('alertCard').classList.contains('sent')) return;
     nudged = true;
     const f = form.from.value.trim(), to = form.to.value.trim();
+    const sd = document.getElementById('santaDeal');
+    if (sd && !sd.hidden) {
+      // Until Dec 31 the corner pop-up points to Santa's British Airways gift instead of fare alerts (Joe, 2026-11-30).
+      nudge.querySelector('.n-head strong').textContent = '🎅 Santa\'s gift';
+      document.getElementById('nudgeText').textContent = 'British Airways to Europe: $4,723.12 → $3,456.62 with Joe.';
+      document.getElementById('nudgeGo').textContent = 'See the gift';
+    } else
     document.getElementById('nudgeText').textContent = to
       ? `Not ready yet? Get fare alerts for ${f ? f + ' → ' : ''}${to}.`
       : 'Not ready yet? Get fare alerts for your route.';
@@ -1315,6 +1394,8 @@
   document.getElementById('nudgeGo').addEventListener('click', () => {
     track('nudge_click');
     hideNudge();
+    const sd = document.getElementById('santaDeal');
+    if (sd && !sd.hidden) { sd.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => { const r = sd.querySelector('.sd-replay'); if (r) r.click(); }, 700); return; }
     const aFrom = document.getElementById('aFrom'), aTo = document.getElementById('aTo');
     if (!aFrom.value) aFrom.value = form.from.value.trim();
     if (!aTo.value) aTo.value = form.to.value.trim();
@@ -1474,6 +1555,26 @@
     const closeAll = () => { tg.hidden = true; mini.remove(); mini = null; place(); try { sessionStorage.setItem(b.key + 'Closed', '1'); } catch {} };
     tg.querySelector('.tg-x').addEventListener('click', closeAll);
     mini.querySelector('.x').addEventListener('click', closeAll);
+  })();
+  // Santa price-drop visual (Joe, 2026-11-30): shown with the BA promo until Dec 31; plays once when it scrolls into view.
+  (function () {
+    const sec = document.getElementById('santaDeal');
+    if (!sec || today > '2026-12-31') return;
+    sec.hidden = false;
+    // Joe, 2026-11-30: "you can add it instead of fare alerts" (the alerts section comes back in January).
+    const al = document.getElementById('alerts'); if (al) al.hidden = true;
+    const stage = sec.querySelector('.sd-stage');
+    const play = () => { stage.classList.remove('play'); void stage.offsetWidth; stage.classList.add('play'); };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { play(); track('santa_play'); io.disconnect(); } }, { threshold: 0.4 });
+      io.observe(stage);
+    } else play();
+    sec.querySelector('.sd-replay').addEventListener('click', play);
+    sec.querySelector('.sd-go').addEventListener('click', () => {
+      track('santa_click');
+      const g = document.querySelector('#baBanner:not([hidden]) .tg-go');
+      if (g) g.click(); else { const q = document.querySelector('[data-open-quote]'); if (q) q.click(); }
+    });
   })();
   // Pop-up: 5 seconds after the page opens, once per visit, never on top of the request window
   // or for visitors arriving from an email link that opens the chat straight away.
