@@ -1357,10 +1357,11 @@
   (function () {
     const hdr = document.querySelector('header');
     const banners = [
-      { el: document.getElementById('tgBanner'), on: today <= '2026-11-30', key: 'tg' },
+      // Joe, 2026-11-30: "done with the thanksgiving, main focus on the website is british airways promo" (THANKS500 banner off).
+      { el: document.getElementById('tgBanner'), on: false, key: 'tg' },
       // Joe, 2026-11-29: the British Airways deal (any BA destination, trips back by Jan 31) is the main banner from Dec 1;
       // SANTA150 is its second line in December. To bring back the Christmas banner, put the xmas line back first.
-      { el: document.getElementById('baBanner'), on: today >= '2026-12-01' && today <= '2027-01-24', key: 'ba' },
+      { el: document.getElementById('baBanner'), on: today <= '2027-01-24', key: 'ba' },
       { el: document.getElementById('xmasBanner'), on: false, key: 'xmas' }
     ];
     const b = banners.find(x => x.on);
@@ -1383,14 +1384,14 @@
     const go = tg.querySelector('.tg-go');
     const addCode = () => setTimeout(() => { if (form.notes && !form.notes.value.includes(go.dataset.code)) form.notes.value = (go.dataset.codeNote + ' ' + form.notes.value).trim(); }, 400);
     // Santa voucher line inside the BA banner: December only; its button opens the quote with the code in the notes.
-    tg.querySelectorAll('[data-santa]').forEach(el => { el.hidden = today > '2026-12-31'; });
+    tg.querySelectorAll('[data-santa]').forEach(el => { el.hidden = today > '2026-12-31' || today < '2026-12-01'; });
     const santa = tg.querySelector('[data-santa-go]');
     if (santa) santa.addEventListener('click', () => { track('xmas_click'); setTimeout(() => { if (form.notes && !form.notes.value.includes('SANTA150')) form.notes.value = ('Santa voucher SANTA150. ' + form.notes.value).trim(); }, 400); });
     if (b.key === 'tg' || b.key === 'ba') {
       // BA promo: a short form with email + phone only (Joe, 2026-11-26), sent to email (Web3Forms) and Telegram (worker).
       // From Dec 1 the same form serves the British Airways deal (any BA destination, trips back by Jan 31; Joe, 2026-11-29).
       const lead = document.getElementById('baLead'), lf = document.getElementById('baLeadForm'), lmsg = lf.querySelector('.balead-msg'), lbtn = lf.querySelector('.balead-go');
-      const isBa = b.key === 'ba', santaOn = today <= '2026-12-31';
+      const isBa = b.key === 'ba', santaOn = today >= '2026-12-01' && today <= '2026-12-31';
       const btnText = isBa ? 'Get my BA fare →' : 'Claim my $500 off →';
       if (isBa) {
         lead.querySelector('.balead-tag').textContent = '✈️ British Airways · trips back by Jan 31';
