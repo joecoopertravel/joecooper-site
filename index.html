@@ -910,10 +910,10 @@
     <h3 id="baLeadTitle"><b>$500</b> off British Airways business class</h3>
     <p class="balead-sub">London, Dublin &amp; Europe from the US · trips back by Jan 31 · book by Nov 30.<br>Tell Joe your trip and email, and he'll send you the fare today.</p>
     <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-    <!-- Joe, 2026-11-29: "flight details and email is most important, make it easier": trip + email required, phone optional -->
+    <!-- Joe, 2026-11-30: "make the phone mandatory, no more requests without a phone": trip + email + phone required -->
     <label>Your trip<input type="text" name="trip" required autocomplete="off" maxlength="200" placeholder="e.g. Chicago to London, Dec 20 – Jan 3, 4 people"></label>
     <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
-    <label>Phone <span style="font-weight:400;opacity:.7">(optional)</span><input type="tel" name="phone" autocomplete="tel" placeholder="(555) 123-4567"></label>
+    <label>Phone<input type="tel" name="phone" required autocomplete="tel" placeholder="(555) 123-4567"></label>
     <button class="balead-go" type="submit">Claim my $500 off &rarr;</button>
     <p class="balead-msg" aria-live="polite"></p>
     <div class="balead-ok"><b>Thank you!</b><br>Joe will contact you shortly with your British Airways fare. Your code <b>THANKS500</b> is saved with your request.</div>
@@ -1328,11 +1328,11 @@
       <div class="legend">Your details</div>
       <div class="f full"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required></div>
       <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-      <div class="f"><label for="phone">Phone <i>(optional)</i></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="For faster options"></div>
+      <div class="f"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="For faster options" required></div>
 
       <p id="formMsg" role="alert"></p>
       <div class="submit"><button class="btn btn-gold" type="submit">Get my options</button></div>
-      <p class="fine">By sending this request you agree that Joe Cooper may contact you by email, or by phone if you provide a number, about this trip. No payment details needed. See the <a href="#privacy" data-close>privacy note</a>.</p>
+      <p class="fine">By sending this request you agree that Joe Cooper may contact you by email, or by phone, about this trip. No payment details needed. See the <a href="#privacy" data-close>privacy note</a>.</p>
     </form>
 
     <div class="done">
@@ -1571,7 +1571,7 @@
         if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) { lmsg.textContent = 'Please enter a valid email.'; lf.email.focus(); return; }
         // Joe, 2026-11-30: fake emails (e.g. the placeholder you@example.com) came in; ask for a real one so Joe can send the fare.
         if (/@(example|test|email|domain)\.(com|org|net)$|^(you|test|asdf|abc)@|@joe\.joe$/i.test(email)) { lmsg.textContent = 'Please enter your real email, so Joe can send you the fare.'; lf.email.focus(); return; }
-        if (phone && phone.replace(/\D/g, '').length < 7) { lmsg.textContent = 'Please check your phone number, or leave it empty.'; lf.phone.focus(); return; }
+        if (phone.replace(/\D/g, '').length < 7) { lmsg.textContent = 'Please enter your phone number, so Joe can reach you quickly.'; lf.phone.focus(); return; }
         if (lf.website.value) { lf.classList.add('sent'); return; }   // bot
         lmsg.textContent = ''; lbtn.disabled = true; lbtn.textContent = 'Sending…';
         const d = new Date(), p2 = n => String(n).padStart(2, '0');
@@ -1939,7 +1939,7 @@
     // A quick request from the chat's REQUEST button only needs a name and email; the rest is sent as far as it was filled in.
     const quick = form.dataset.quick === '1';
     if (quick) {
-      if (!form.name.value.trim() || !form.email.value.trim() || !form.email.checkValidity()) { msg.textContent = 'I just need your name and a valid email to send it.'; return; }
+      if (!form.name.value.trim() || !form.email.value.trim() || !form.email.checkValidity() || !(form.phone.value.replace(/\D/g, '').length >= 7)) { msg.textContent = 'I just need your name, a valid email and your phone number to send it.'; return; }
     } else {
       if (!form.checkValidity()) {
         const bad = form.querySelector(':invalid');
@@ -2388,8 +2388,8 @@
     await field(wrapOf(form.email), { input: form.email, t, validate: () => form.email.value.trim() && form.email.checkValidity(), err: 'That email doesn’t look right. Could you check it?' });
     if (t !== chatToken) return;
 
-    if (!live(await say("And a phone number for faster options? It's optional.", t))) return;
-    await field(wrapOf(form.phone), { input: form.phone, t, optional: true });
+    if (!live(await say("And your phone number, so Joe can reach you quickly with options?", t))) return;
+    await field(wrapOf(form.phone), { input: form.phone, t, validate: () => (form.phone.value.replace(/\D/g, '').length >= 7), err: 'Please enter a phone number, so Joe can reach you quickly.' });
     if (t !== chatToken) return;
 
     if (promoOn && !live(await say(`🎁 Good news: it's Black Friday! I've added code <b>${PROMO}</b> to your request: <b>$200 off</b> your booking, when you book by December 1.`, t))) return;
@@ -2401,7 +2401,7 @@
   function showSend(t) {
     composer.innerHTML = `<button type="button" class="btn btn-gold send-final" id="chatSend">Send my request</button>
       <div class="cactions"><button type="button" class="linkish" id="chatRestart">Start over</button><span></span></div>
-      <p class="fine-c">By sending this request you agree that Joe Cooper may contact you by email, or by phone if you provide a number, about this trip. No payment details needed.</p>`;
+      <p class="fine-c">By sending this request you agree that Joe Cooper may contact you by email, or by phone, about this trip. No payment details needed.</p>`;
     reqNow.hidden = true;
     track('chat_summary');
     document.getElementById('chatSend').addEventListener('click', () => {
@@ -2445,6 +2445,11 @@
     if (!(form.email.value.trim() && form.email.checkValidity())) {
       if (!(await say("And the best email for your options?", t))) return;
       await field(wrapOf(form.email), { input: form.email, t, validate: () => form.email.value.trim() && form.email.checkValidity(), err: 'That email doesn’t look right. Could you check it?' });
+      if (t !== chatToken) return;
+    }
+    if (!(form.phone.value.replace(/\D/g, '').length >= 7)) {
+      if (!(await say("And your phone number, so Joe can reach you quickly?", t))) return;
+      await field(wrapOf(form.phone), { input: form.phone, t, validate: () => (form.phone.value.replace(/\D/g, '').length >= 7), err: 'Please enter a phone number, so Joe can reach you quickly.' });
       if (t !== chatToken) return;
     }
     // Always show what will be sent, so a wrong date or route can be fixed before it reaches Joe.
