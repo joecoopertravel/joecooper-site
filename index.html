@@ -680,6 +680,7 @@
   .wd-price s{color:#8696a8;font-size:17px}
   .wd-price b{font:700 32px/1.1 Oswald,sans-serif;color:var(--gold-2);letter-spacing:.01em}
   .wd-ask b{font-size:24px}
+  .wd-from{margin:0 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9fb0c4}
   .wd-save{margin:0 0 12px;font-size:13.5px;font-weight:600;color:#7fd6a4}
   .wd-go{margin-top:auto;width:100%;justify-content:center}
   .wd-credit{margin-top:18px;font-size:11.5px;color:#6f7f92}
@@ -1026,7 +1027,7 @@
 
 <!-- Winter Europe deals (Joe, 2026-11-30: "instead of not ready to book get fare alert, same size ... pictures of winter european city like
      london 3456 instead of 4789, rome 2316 instead of 3911, stockholm 4167 instead of 5324 and few more"). Placed right after the first screen (Joe: "put the cities right after the first Joe Cooper travel page"); replaces the fare alerts section
-     until Jan 24 (BA promo: trips back by Jan 31). Paris/Prague/Vienna: no prices yet (Joe to send). Photos: Unsplash (free licence). -->
+     until Jan 24 (BA promo: trips back by Jan 31). Dublin from Little Rock added 11-30 (BA online $3,740, Joe $2,690). Paris/Prague: no prices yet (Joe to send); Vienna card removed to keep 6. Photos: Unsplash (free licence). -->
 <section id="winterDeals" class="center wdeals" hidden aria-label="Winter Europe fares">
   <div class="wrap">
     <div class="eyebrow reveal">Winter in Europe</div>
@@ -1036,9 +1037,9 @@
       <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1514729797186-944d57303199?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="London at Christmas: Regent Street lights and a red double-decker bus" width="640" height="420" loading="lazy" decoding="async"><h3>London</h3></div><div class="wd-body"><p class="wd-price"><s>$4,789</s><b>$3,456</b></p><p class="wd-save">You save $1,333</p><button type="button" class="btn btn-gold wd-go" data-city="London">Get this fare &rarr;</button></div></article>
       <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1664472466424-13b3affac3ec?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="The Colosseum in Rome covered in snow" width="640" height="420" loading="lazy" decoding="async"><h3>Rome</h3></div><div class="wd-body"><p class="wd-price"><s>$3,911</s><b>$2,316</b></p><p class="wd-save">You save $1,595</p><button type="button" class="btn btn-gold wd-go" data-city="Rome">Get this fare &rarr;</button></div></article>
       <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1633458444285-0e49e6e4fd49?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Stockholm waterfront in the snow at dusk" width="640" height="420" loading="lazy" decoding="async"><h3>Stockholm</h3></div><div class="wd-body"><p class="wd-price"><s>$5,324</s><b>$4,167</b></p><p class="wd-save">You save $1,157</p><button type="button" class="btn btn-gold wd-go" data-city="Stockholm">Get this fare &rarr;</button></div></article>
+      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1795275871868-a2698eaad4f5?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Dublin at Christmas: the Temple Bar decorated with lights" width="640" height="420" loading="lazy" decoding="async"><h3>Dublin</h3></div><div class="wd-body"><p class="wd-from">from Little Rock, AR</p><p class="wd-price"><s>$3,740</s><b>$2,690</b></p><p class="wd-save">You save $1,050</p><button type="button" class="btn btn-gold wd-go" data-city="Dublin" data-from="Little Rock">Get this fare &rarr;</button></div></article>
       <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Pont Alexandre III in Paris at dusk" width="640" height="420" loading="lazy" decoding="async"><h3>Paris</h3></div><div class="wd-body"><p class="wd-price wd-ask"><b>Santa's price</b></p><p class="wd-save">Ask Joe for today's fare</p><button type="button" class="btn btn-gold wd-go" data-city="Paris">Get Santa's price &rarr;</button></div></article>
       <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1785239578729-2360fa790cc0?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Prague Old Town Christmas market" width="640" height="420" loading="lazy" decoding="async"><h3>Prague</h3></div><div class="wd-body"><p class="wd-price wd-ask"><b>Santa's price</b></p><p class="wd-save">Ask Joe for today's fare</p><button type="button" class="btn btn-gold wd-go" data-city="Prague">Get Santa's price &rarr;</button></div></article>
-      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1733991354048-26f6b5eb7e81?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Vienna Christmas market at the City Hall" width="640" height="420" loading="lazy" decoding="async"><h3>Vienna</h3></div><div class="wd-body"><p class="wd-price wd-ask"><b>Santa's price</b></p><p class="wd-save">Ask Joe for today's fare</p><button type="button" class="btn btn-gold wd-go" data-city="Vienna">Get Santa's price &rarr;</button></div></article>
     </div>
     <p class="wd-credit">Photos: Unsplash</p>
   </div>
@@ -1625,9 +1626,9 @@
       const g = document.querySelector('#baBanner:not([hidden]) .tg-go'), lf = document.getElementById('baLeadForm');
       if (g && lf) {
         g.click();
-        setTimeout(() => { if (lf.trip && (!lf.trip.value || /^US to [A-Za-z ]+, dates: $/.test(lf.trip.value))) { lf.trip.value = 'US to ' + city + ', dates: '; lf.trip.focus(); } }, 120);
+        setTimeout(() => { if (lf.trip && (!lf.trip.value || /^[A-Za-z ]+ to [A-Za-z ]+, dates: $/.test(lf.trip.value))) { lf.trip.value = (b.dataset.from || 'US') + ' to ' + city + ', dates: '; lf.trip.focus(); } }, 120);
       } else {
-        const q = document.createElement('button'); q.dataset.to = city; openQuote(q);
+        const q = document.createElement('button'); q.dataset.to = city; if (b.dataset.from) q.dataset.from = b.dataset.from; openQuote(q);
       }
     }));
   })();
