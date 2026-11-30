@@ -1569,6 +1569,8 @@
         const email = lf.email.value.trim(), phone = lf.phone.value.trim(), trip = lf.trip.value.trim();
         if (trip.length < 3) { lmsg.textContent = 'Please tell Joe where and when you\'d like to fly.'; lf.trip.focus(); return; }
         if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) { lmsg.textContent = 'Please enter a valid email.'; lf.email.focus(); return; }
+        // Joe, 2026-11-30: fake emails (e.g. the placeholder you@example.com) came in; ask for a real one so Joe can send the fare.
+        if (/@(example|test|email|domain)\.(com|org|net)$|^(you|test|asdf|abc)@|@joe\.joe$/i.test(email)) { lmsg.textContent = 'Please enter your real email, so Joe can send you the fare.'; lf.email.focus(); return; }
         if (phone && phone.replace(/\D/g, '').length < 7) { lmsg.textContent = 'Please check your phone number, or leave it empty.'; lf.phone.focus(); return; }
         if (lf.website.value) { lf.classList.add('sent'); return; }   // bot
         lmsg.textContent = ''; lbtn.disabled = true; lbtn.textContent = 'Sending…';
