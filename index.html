@@ -720,6 +720,24 @@
   .alert-card.sent .ok{display:block;margin-top:22px;color:#d5dbe3}
   .alert-card.sent .ok b{color:var(--gold-2)}
   @media(max-width:700px){.alert-form{grid-template-columns:1fr}.alert-form .em{grid-column:auto}.alert-card{padding:34px 20px}}
+  /* "Beat my booking" (Joe 2026-12-01, idea #3): same card look as the fare alerts. Hidden until BEAT_ON (or ?preview=beat). */
+  .beat{padding-top:56px;scroll-margin-top:90px}
+  .beat[hidden]{display:none}
+  .beat .bell{font-size:21px}
+  .beat-proof{margin:14px auto 0;max-width:620px;font-size:14.5px;color:var(--gold-2)}
+  .beat-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:26px;text-align:left}
+  .beat-form label{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#9fb0c4;margin-bottom:6px}
+  .beat-form input,.beat-form textarea{width:100%;padding:13px 14px;border:1px solid rgba(212,168,83,.3);background:rgba(7,17,29,.55);color:#fff;
+                                       font:15px Inter,sans-serif;border-radius:4px;transition:border-color .2s}
+  .beat-form textarea{resize:vertical;min-height:96px;line-height:1.5}
+  .beat-form input::placeholder,.beat-form textarea::placeholder{color:#7d8a9a}
+  .beat-form input:focus,.beat-form textarea:focus{outline:none;border-color:var(--gold)}
+  .beat-form .bk{grid-column:1 / -1}
+  .beat-form .btn{grid-column:1 / -1;justify-self:center;justify-content:center;min-width:240px;height:48px}
+  .beat-note{margin-top:14px;font-size:13px;color:#8696a8}
+  .beat-note a,.alert-card .ok a{color:var(--gold-2)}
+  .alert-card.sent .beat-form,.alert-card.sent .beat-note,.alert-card.sent .beat-proof{display:none}
+  @media(max-width:700px){.beat-form{grid-template-columns:1fr}}
   /* "not ready yet?" nudge after someone closes the request window without sending */
   /* fare-alert banner: slides in from the left side */
   .nudge{position:fixed;left:24px;bottom:24px;z-index:45;width:300px;max-width:calc(100% - 32px);transform:translateX(calc(-100% - 40px));
@@ -1044,6 +1062,34 @@
       <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1785239578729-2360fa790cc0?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Prague Old Town Christmas market" width="640" height="420" loading="lazy" decoding="async"><h3>Prague</h3></div><div class="wd-body"><p class="wd-price wd-ask"><b>Santa's price</b></p><p class="wd-save">Ask Joe for today's fare</p><button type="button" class="btn btn-gold wd-go" data-city="Prague">Get Santa's price &rarr;</button></div></article>
     </div>
     <p class="wd-credit">Photos: Unsplash</p>
+  </div>
+</section>
+
+<!-- ================= BEAT MY BOOKING ================= -->
+<!-- Joe 2026-12-01 (idea #3, OK'd as a draft): paste a booking or quote, Joe tries to beat it. This is what closed Dick Osman
+     (refundable booking for 2 to Munich, rebooked the same evening; no name shown). Sent as "Fare request BB-..." through Web3Forms,
+     so the reply watcher asks the client for anything missing, plus a Telegram alert. HIDDEN until Joe approves: set BEAT_ON = true
+     in the script near the end (or open the page with ?preview=beat). Link for emails/ads: https://joecooper.travel/#beat -->
+<section id="beat" class="center beat" hidden aria-label="Beat my booking">
+  <div class="wrap">
+    <div class="alert-card reveal" id="beatCard">
+      <div class="bell" aria-hidden="true">💸</div>
+      <div class="eyebrow">Already have a quote or booking?</div>
+      <h2>Send it to Joe. <em>He'll try to beat it.</em></h2>
+      <p class="lead">Business class, premium economy or first, on any airline. Paste your booking or quote below and Joe checks it within a few hours. If he can't beat it, he'll tell you honestly.</p>
+      <p class="beat-proof">Recently: a refundable business class booking for two to Munich. Joe beat it, and the client rebooked the same evening.</p>
+      <form class="beat-form" id="beatForm" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <div class="bk"><label for="bBooking">Your booking or quote</label><textarea id="bBooking" name="booking" maxlength="1500" placeholder="e.g. Delta business, Boston to Rome, Mar 10–24, 2 people, $9,840 total"></textarea></div>
+        <div><label for="bName">Name</label><input id="bName" name="name" autocomplete="name" maxlength="80" placeholder="Your name"></div>
+        <div><label for="bEmail">Email</label><input id="bEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="Your email"></div>
+        <div><label for="bPhone">Phone</label><input id="bPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567"></div>
+        <button class="btn btn-gold" type="submit">Beat my price &rarr;</button>
+      </form>
+      <p class="err" id="beatMsg" role="alert"></p>
+      <p class="beat-note">Prefer email? Forward your booking to <a href="mailto:sales@joecooper.travel?subject=Beat%20my%20booking">sales@joecooper.travel</a>.</p>
+      <p class="ok" id="beatOk"><b>Thank you!</b> Joe is checking your booking and will reply within a few hours. Urgent? Call <a href="tel:+16305665249">(630) 566-5249</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -2728,6 +2774,43 @@
 })();
 </script>
 <!-- Cloudflare Web Analytics (cookie-free visitor stats) -->
+<script>
+  // "Beat my booking" section (see the comment at #beat). BEAT_ON = false keeps it hidden until Joe approves; ?preview=beat shows it.
+  (function () {
+    const BEAT_ON = true;   // Joe approved publishing 2026-12-01
+    const sec = document.getElementById('beat'); if (!sec) return;
+    if (!BEAT_ON && new URLSearchParams(location.search).get('preview') !== 'beat') return;
+    sec.hidden = false; track('beat_shown');
+    if (location.hash === '#beat') { setTimeout(() => sec.scrollIntoView({ block: 'start' }), 80); track('beat_link'); }
+    const card = document.getElementById('beatCard'), f = document.getElementById('beatForm'), msg = document.getElementById('beatMsg');
+    const btn = f.querySelector('button[type=submit]'), label = btn.innerHTML;
+    f.addEventListener('focusin', () => track('beat_start'), { once: true });
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const booking = f.booking.value.trim(), name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim();
+      if (booking.length < 10) { msg.textContent = 'Please paste your booking or quote: airline, route, dates, travellers and price.'; f.booking.focus(); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email) || /@(example|test|email|domain)\.(com|org|net)$|^(you|test|asdf|abc|name)@|@joe\.joe$/i.test(email)) { msg.textContent = 'Please enter your real email, so Joe can send you his price.'; f.email.focus(); return; }
+      if (phone.replace(/\D/g, '').length < 7) { msg.textContent = 'Please enter your phone number, so Joe can reach you quickly.'; f.phone.focus(); return; }
+      if (f.website.value) { card.classList.add('sent'); return; }   // bot
+      msg.textContent = ''; btn.disabled = true; btn.textContent = 'Sending…';
+      const d = new Date(), p2 = n => String(n).padStart(2, '0');
+      const ref = 'BB-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
+      const one = booking.replace(/\s+/g, ' ').replace(/·/g, '-');
+      // "Website lead" as the name when none is given: the follow-up email then says "Hi," instead of a wrong first name.
+      const fields = { reference: ref, from: '?', to: '?', trip: 'Beat my booking', travelers: '?', cabin: 'See their booking', depart: '',
+        name: name || 'Website lead', email, phone, notes: `✈️ TRIP: ${one} · 💸 BEAT MY BOOKING (website): compare and send a better price, or call` };
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject: `Fare request ${ref} · Beat my booking · ${one.slice(0, 60)}`, from_name: 'joecooper.travel', replyto: email }, fields)) });
+        const j = await r.json(); if (!j.success) throw new Error('web3forms');
+        fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields), keepalive: true }).catch(() => {});
+        track('beat_sent'); flushEv();
+        card.classList.add('sent');
+      } catch { msg.textContent = 'Something went wrong. Please call (630) 566-5249 or email sales@joecooper.travel.'; }
+      finally { btn.disabled = false; btn.innerHTML = label; }
+    });
+  })();
+</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2bf1128f966147a2bb58e75d90446d0d"}'></script>
 </body>
 </html>
