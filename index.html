@@ -1579,6 +1579,10 @@
       hdr.style.top = (past && mini ? mini.offsetHeight : Math.max(0, tg.offsetHeight - scrollY)) + 'px';
     };
     addEventListener('resize', place); addEventListener('scroll', place, { passive: true });
+    // 2026-12-01: the banner changes height after the first placement (fonts, Santa line), which left the header too low on phones,
+    // covering the hero title. Re-place it whenever the banner's size changes, and once more when the page has fully loaded.
+    if (window.ResizeObserver) new ResizeObserver(place).observe(tg);
+    addEventListener('load', place);
     const go = tg.querySelector('.tg-go');
     const addCode = () => setTimeout(() => { if (form.notes && !form.notes.value.includes(go.dataset.code)) form.notes.value = (go.dataset.codeNote + ' ' + form.notes.value).trim(); }, 400);
     // Santa voucher line inside the BA banner: December only; its button opens the quote with the code in the notes.
@@ -2774,6 +2778,28 @@
 })();
 </script>
 <!-- Cloudflare Web Analytics (cookie-free visitor stats) -->
+<style>
+  /* PHONE LAYOUT (Joe 2026-12-01: "the PC version looks amazing, on the phone it's a bit messy"). Phones only (max 600px wide):
+     the PC version is unchanged. Placed last so it wins over the earlier rules.
+     1) BA banner: no Santa price animation on phones (it filled the whole first screen and the price card overlapped the sleigh).
+     2) Bar on top while scrolling: one slim line ("British Airways" was 30px and the line wrapped).
+     3) "Winter in Europe" pop-up: off on phones (it covered ~40% of the screen; the top bar already shows the deal).
+     4) Chat + call buttons: smaller and lower, so they cover less text. */
+  @media (max-width:600px){
+    .tg .sd-stage{display:none}
+    .tg{padding:14px 40px 16px 16px}
+    .tg-mini{flex-wrap:nowrap;white-space:nowrap;gap:8px;padding:7px 34px 7px 10px;font-size:12.5px}
+    .tg-mini > span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+    .tg-mini b{font-size:17px;vertical-align:-1px}
+    .tg-mini button.go{padding:6px 10px;font-size:12px}
+    .nudge,.nudge.show{display:none !important}
+    .call-fab{width:52px;height:52px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom))}
+    .call-fab svg{width:24px;height:24px}
+    .aic-btn{width:48px;height:48px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom))}
+    .aic-btn svg{width:23px;height:23px}
+    .aic-hint{right:72px;bottom:calc(86px + env(safe-area-inset-bottom))}
+  }
+</style>
 <script>
   // "Beat my booking" section (see the comment at #beat). BEAT_ON = false keeps it hidden until Joe approves; ?preview=beat shows it.
   (function () {
