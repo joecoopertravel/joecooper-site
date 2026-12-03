@@ -95,7 +95,7 @@
         </div>
         <div class="row">
           <div><label for="email">Work email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-          <div><label for="phone">Phone <i>(for fast questions)</i></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required pattern="[^0-9]*([0-9][^0-9]*){7,}" maxlength="30" autocomplete="tel" placeholder="(555) 123-4567"></div>
         </div>
         <div class="row">
           <div><label for="from">From</label><input id="from" name="from" placeholder="City or airport"></div>
@@ -134,7 +134,7 @@
     e.preventDefault();
     msg.textContent = '';
     const bad = f.querySelector(':invalid');
-    if (bad) { msg.textContent = bad.type === 'email' && bad.value ? 'Please enter a valid email address.' : 'Please fill in the highlighted fields.'; bad.focus(); return; }
+    if (bad) { msg.textContent = bad.type === 'tel' ? 'Please enter your phone number, so Joe can reach you quickly.' : bad.type === 'email' && bad.value ? 'Please enter a valid email address.' : 'Please fill in the highlighted fields.'; bad.focus(); return; }
     const v = Object.fromEntries(new FormData(f));
     if (!v.to.trim() && !v.notes.trim()) { msg.textContent = 'Please add a destination, or tell us your usual routes in the last box.'; return; }
     const btn = f.querySelector('button');
