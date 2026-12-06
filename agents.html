@@ -85,6 +85,38 @@
   .as{display:none;background:#f6f1e6;border-radius:6px;padding:12px 14px;margin-bottom:6px;font-size:15px}
   .signed .as{display:block}.signed .who-rows{display:none}
   .acct-only{display:none}.signed .acct-only{display:block}
+  /* Partner profile (Joe 2026-12-06): requests with options, bookings, monthly commission */
+  .ptabs{margin-top:22px}
+  .ptabs .tab{font-size:15px;padding:12px 4px}
+  .pane{padding-top:6px}
+  .rqd{border-top:1px solid var(--line)}
+  .rqd summary{list-style:none;cursor:pointer;padding:12px 0;display:grid;grid-template-columns:110px 1fr auto;gap:12px;font-size:15px;align-items:start}
+  .rqd summary::-webkit-details-marker{display:none}
+  .rqd summary small{color:var(--muted)}
+  .st{display:inline-block;font-weight:600;font-size:13px;white-space:nowrap;border-radius:20px;padding:2px 10px}
+  .st.s0{background:#fdf1dc;color:#8a5a00}.st.s1{background:#e3f4ea;color:#1f7a4d}.st.s2{background:var(--navy);color:var(--gold-2)}.st.s3{background:#eee;color:#666}
+  .more{display:inline-block;font-size:13px;color:var(--navy);text-decoration:underline;margin-top:4px;cursor:pointer}
+  .opts{padding:0 0 14px}
+  .opt{background:#fdfaf3;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;padding:12px 14px;margin:8px 0;white-space:pre-line;font-size:15px}
+  .opt b{font:600 13px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+  .opt a{font-weight:600;color:var(--navy)}
+  .wait{color:var(--muted);font-size:15px;padding:4px 0 14px}
+  .bk{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:10px 0;background:#fff}
+  .bk-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:17px}
+  .bk-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 6px;font-size:13px;color:var(--muted)}
+  .bk-g b{display:block;color:var(--ink);font-size:15px}
+  .bk small{color:var(--muted);font-size:14px}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 18px}
+  .tile{background:#fdfaf3;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+  .tile span{display:block;font-size:13px;color:var(--muted)}
+  .tile b{font:500 30px "Cormorant Garamond",Georgia,serif;color:var(--navy)}
+  .ctab{width:100%;border-collapse:collapse;font-size:15px}
+  .ctab th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--line);padding:8px 6px}
+  .ctab td{border-bottom:1px solid var(--line);padding:10px 6px}
+  .ctab .r{text-align:right}
+  .note{color:var(--muted);font-size:14px;margin-top:12px}
+  .sub2{font:600 13px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+  @media(max-width:640px){.bk-g{grid-template-columns:1fr 1fr}.rqd summary{grid-template-columns:1fr;gap:4px}.tiles{grid-template-columns:1fr}.ptabs .tab{font-size:14px}}
   /* Site menu, same as the homepage (Joe 2026-12-06: "for companies and agent partners keep also the menu") */
   .mnav{display:flex;align-items:center;gap:22px}
   .mnav a{color:#eef1f5;text-decoration:none;font-size:15.5px;white-space:nowrap}
@@ -208,7 +240,14 @@
       <div id="aIn" hidden>
         <div class="who">Welcome, <b id="aName"></b> · <span id="aAgency"></span><br>Partner ID <b id="aId"></b> <span id="aBadge" class="badge"></span></div>
         <div class="acts"><a class="btn" href="#send">Send a client request</a><button type="button" class="linkbtn" id="aSignOut">Sign out</button></div>
-        <div class="reqs"><h3>Your requests</h3><div id="aList"></div></div>
+        <div class="tabs ptabs" role="tablist">
+          <button type="button" class="tab on" data-ptab="pReq" role="tab">Requests &amp; options</button>
+          <button type="button" class="tab" data-ptab="pBook" role="tab">Bookings</button>
+          <button type="button" class="tab" data-ptab="pCom" role="tab">Commission</button>
+        </div>
+        <div id="pReq" class="pane"><div id="aList"></div></div>
+        <div id="pBook" class="pane" hidden><div id="bList"></div></div>
+        <div id="pCom" class="pane" hidden><div id="cBox"></div></div>
       </div>
     </div>
   </div>
@@ -281,17 +320,68 @@
   const FORMS = ['fReg', 'fIn', 'fForgot', 'fReset'];
   function showTab(id) {
     FORMS.forEach(x => { $(x).hidden = x !== id; });
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === (id === 'fReg' ? 'fReg' : 'fIn')));
+    document.querySelectorAll('#aOut .tab').forEach(t => t.classList.toggle('on', t.dataset.tab === (id === 'fReg' ? 'fReg' : 'fIn')));
   }
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  document.querySelectorAll('[data-ptab]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-ptab]').forEach(x => x.classList.toggle('on', x === b));
+    ['pReq', 'pBook', 'pCom'].forEach(p => { $(p).hidden = p !== b.dataset.ptab; });
+  }));
   document.querySelectorAll('.pwtoggle').forEach(c => c.addEventListener('change', () =>
     c.closest('form').querySelectorAll('input[name=password]').forEach(i => { i.type = c.checked ? 'text' : 'password'; })));
   const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nice = s => { const d = new Date(s + 'T12:00:00'); return isNaN(d) ? s : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); };
+  // 1) Requests, with the options Joe sent (newest first; the newest one with options opens by itself).
+  const ST = { 'Sent to Joe': 's0', 'Options ready': 's1', 'Booked': 's2', 'Closed': 's3' };
   function renderList(list) {
-    $('aList').innerHTML = list && list.length ? list.map(q => `<div class="rq"><div>${escH(nice(q.date))}<br><small>${escH(q.ref)}</small></div>` +
-      `<div><b>${escH(q.from)} → ${escH(q.to)}</b><br><small>${escH(q.dates)} · ${escH(q.travelers)} pax · ${escH(q.cabin)}${q.client ? ' · ' + escH(q.client) : ''}</small></div>` +
-      `<div class="st">${escH(q.status)}</div></div>`).join('') : '<p style="color:var(--muted)">No requests yet. Send your first one below.</p>';
+    if (!list || !list.length) { $('aList').innerHTML = '<p class="wait">No requests yet. Send your first one below.</p>'; return; }
+    let opened = false;
+    $('aList').innerHTML = list.map(q => {
+      const o = q.options || [];
+      const open = o.length && !opened && q.status !== 'Booked' ? (opened = true) : false;
+      const meta = [escH(q.dates), q.travelers ? escH(q.travelers) + ' pax' : '', escH(q.cabin), escH(q.client)].filter(Boolean).join(' · ');
+      return `<details class="rqd"${open ? ' open' : ''}><summary><div>${escH(nice(q.date))}<br><small>${escH(q.ref)}</small></div>` +
+        `<div><b>${escH(q.from)}${q.to ? ' → ' + escH(q.to) : ''}</b><br><small>${meta}</small><br><span class="more">${o.length ? `See ${o.length} option${o.length > 1 ? 's' : ''}` : 'Details'}</span></div>` +
+        `<div><span class="st ${ST[q.status] || 's0'}">${escH(q.status)}</span></div></summary>` +
+        (o.length
+          ? `<div class="opts">${o.map((t, i) => `<div class="opt"><b>Option ${i + 1}</b>\n${escH(t)}\n<a href="mailto:sales@joecooper.travel?subject=${encodeURIComponent(`Book option ${i + 1} · ${q.ref}`)}">Book this option →</a></div>`).join('')}` +
+            `<p class="note">${q.optDate ? 'Sent ' + escH(nice(q.optDate)) + '. ' : ''}Fares change often: reply to Joe's email or call (630) 566-5249 to confirm.</p></div>`
+          : `<div class="wait">Joe is checking fares for this request. The options will show here and in your email.${q.notes ? '<br>Your notes: ' + escH(q.notes) : ''}</div>`) +
+        '</details>';
+    }).join('');
+  }
+  // 2) Bookings Joe ticketed for their clients: active (trip not over yet) first, past ones folded.
+  const usd = n => '$' + Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  const bookCard = b => `<div class="bk"><div class="bk-h"><b>${escH(b.from)} → ${escH(b.to)}</b><span class="st ${b.status === 'Cancelled' ? 's3' : 's1'}">${escH(b.status)}</span></div>` +
+    `<div class="bk-g"><span>Depart<b>${b.depart ? escH(nice(b.depart)) : '–'}</b></span><span>Return<b>${b.ret ? escH(nice(b.ret)) : 'One way'}</b></span>` +
+    `<span>Booking ref<b>${escH(b.pnr || '–')}</b></span><span>Travelers<b>${escH(b.pax || '–')}${b.cabin ? ' · ' + escH(b.cabin) : ''}</b></span></div>` +
+    `<small>${[b.client ? 'Client: ' + escH(b.client) : '', escH(b.airline), b.total ? 'Ticket total ' + usd(b.total) : '', b.commission ? 'Commission ' + usd(b.commission) : '', b.issued ? 'Ticketed ' + escH(nice(b.issued)) : ''].filter(Boolean).join(' · ')}</small></div>`;
+  function renderBookings(list) {
+    list = list || []; const t = todayISO();
+    const active = list.filter(b => b.status !== 'Cancelled' && (b.ret || b.depart || b.issued || '') >= t).sort((x, y) => (x.depart || '').localeCompare(y.depart || ''));
+    const past = list.filter(b => !active.includes(b));
+    $('bList').innerHTML = (active.length ? '<p class="sub2">Active bookings</p>' + active.map(bookCard).join('')
+      : '<p class="wait">No active bookings right now. As soon as Joe issues tickets for your clients, they show here.</p>') +
+      (past.length ? `<details style="margin-top:14px"><summary class="more">Past and cancelled trips (${past.length})</summary>${past.map(bookCard).join('')}</details>` : '');
+  }
+  // 3) Commission by month (month the tickets were issued), with what is paid and what is still to be paid.
+  function renderCommission(list) {
+    const bs = (list || []).filter(b => b.status !== 'Cancelled' && +b.commission);
+    if (!bs.length) { $('cBox').innerHTML = '<p class="wait">No commission yet. It shows here month by month, as soon as Joe issues tickets for your clients.</p>'; return; }
+    const sum = a => a.reduce((s, b) => s + (+b.commission || 0), 0), months = {};
+    bs.forEach(b => { const m = (b.issued || todayISO()).slice(0, 7); (months[m] = months[m] || []).push(b); });
+    const mName = m => new Date(m + '-15T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    $('cBox').innerHTML = `<div class="tiles"><div class="tile"><span>This month</span><b>${usd(sum(months[todayISO().slice(0, 7)] || []))}</b></div>` +
+      `<div class="tile"><span>Not paid yet</span><b>${usd(sum(bs.filter(b => !b.paid)))}</b></div>` +
+      `<div class="tile"><span>Paid to date</span><b>${usd(sum(bs.filter(b => b.paid)))}</b></div></div>` +
+      '<table class="ctab"><thead><tr><th>Month</th><th class="r">Bookings</th><th class="r">Commission</th><th class="r">Status</th></tr></thead><tbody>' +
+      Object.keys(months).sort().reverse().map(m => {
+        const a = months[m], open = a.filter(b => !b.paid);
+        return `<tr><td>${escH(mName(m))}</td><td class="r">${a.length}</td><td class="r"><b>${usd(sum(a))}</b></td>` +
+          `<td class="r">${open.length ? `<span class="st s0">${usd(sum(open))} to be paid</span>` : '<span class="st s1">Paid</span>'}</td></tr>`;
+      }).join('') +
+      '</tbody></table><p class="note">Commission counts in the month the tickets are issued. Questions about a payment? <a href="mailto:sales@joecooper.travel?subject=Commission">sales@joecooper.travel</a></p>';
   }
   const WHO = ['agency', 'name', 'email', 'phone'];
   function signedIn(j, token) {
@@ -301,7 +391,7 @@
     $('aName').textContent = me.name; $('aAgency').textContent = me.agency; $('aId').textContent = me.id;
     const b = $('aBadge'); b.className = 'badge ' + (me.verified ? 'v' : 'p');
     b.textContent = me.verified ? '✓ Verified partner' : 'Joe is checking your agency (usually within a day)';
-    renderList(j.requests);
+    renderList(j.requests); renderBookings(j.bookings); renderCommission(j.bookings);
     WHO.forEach(k => { f.elements[k].value = me[k] || ''; });
     $('asWho').textContent = `${me.name}, ${me.agency}`; $('asId').textContent = me.id;
     $('box').classList.add('signed');
