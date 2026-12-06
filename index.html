@@ -837,7 +837,7 @@
      light snow dots, a white fluffy trim along the bottom, white button with red text. Until Dec 31. */
   .tg.santa{background-color:#0b1726;background-image:none!important;overflow:hidden;padding-bottom:22px} .tg.santa-old{background-color:#c8102e;background-image:radial-gradient(circle at 12% 28%,rgba(255,255,255,.22) 0 2px,transparent 3px),radial-gradient(circle at 38% 72%,rgba(255,255,255,.18) 0 2px,transparent 3px),radial-gradient(circle at 64% 22%,rgba(255,255,255,.22) 0 1.5px,transparent 2.5px),radial-gradient(circle at 86% 62%,rgba(255,255,255,.18) 0 2px,transparent 3px),linear-gradient(100deg,#8e0f1a 0%,#c8102e 45%,#a3121c 100%);background-size:180px 110px,230px 140px,160px 100px,250px 150px,100% 100%;padding-bottom:30px}
   /* Joe, 2026-11-30: "on the background slightly blurred put a winter city, a bit less text, this red ... looks not esthetic" */
-  .tg.santa::before{content:"";position:absolute;inset:-24px;z-index:0;background:linear-gradient(100deg,rgba(11,23,38,.9) 0%,rgba(11,23,38,.66) 50%,rgba(11,23,38,.5) 100%),url("https://images.unsplash.com/photo-1514729797186-944d57303199?w=1600&q=60&auto=format") center 40%/cover;filter:blur(3px);transform:scale(1.04)}
+  .tg.santa::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,rgba(11,23,38,.9) 0%,rgba(11,23,38,.66) 50%,rgba(11,23,38,.5) 100%),url("https://images.unsplash.com/photo-1706630810491-b4bbaa8c45b3?w=1600&q=70&auto=format") center 55%/cover}
   .tg.santa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,83,.75),transparent);pointer-events:none}
   .tg.santa .tg-in{position:relative;z-index:1}
   .tg.santa .tg-x{z-index:2}
@@ -902,6 +902,39 @@
   @media(max-width:600px){.tg .ba-copy{text-align:center}.sd-stage{height:200px;flex-basis:100%}.sd-old{top:64px;left:2%}.sd-old span{font-size:24px}.sd-new{top:104px;right:2%}.sd-new span{font-size:32px}.sd-gift{right:30%}.sd-bob svg{width:190px;height:57px}.sd-trail{width:60px}}
   @media(prefers-reduced-motion:reduce){.sd-sleigh,.sd-gift,.sd-spark{display:none}.sd-old,.sd-old span::after,.sd-new{animation:none}.sd-old{opacity:.6}.sd-old span::after{transform:scaleX(1)}.sd-new{transform:none;opacity:1}}
   @media(max-width:600px){.tg{padding:16px 40px 16px 16px}.tg .tg-leaf{display:none}.tg .tg-go{width:100%}}
+  /* ===== Client reviews (2026-12-06) ===== */
+  .rv-sec{background:#fff}
+  .rv-sum{display:inline-flex;align-items:center;gap:12px;margin:6px auto 0;color:var(--muted);font-size:15px}
+  .rv-sum b{font:500 34px/1 "Cormorant Garamond",Georgia,serif;color:var(--navy)}
+  .rv-stars{color:var(--gold);letter-spacing:2px;font-size:18px;white-space:nowrap}
+  .rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:40px;text-align:left}
+  .rv-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:10px}
+  .rv-card p{color:var(--ink);font-size:15.5px;white-space:pre-line}
+  .rv-who{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .rv-who b{color:var(--navy)}
+  .rv-new{animation:rvIn .6s ease}
+  @keyframes rvIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .rv-empty{margin:30px auto 0;color:var(--muted);max-width:520px}
+  .rv-actions{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .rv-btn{background:var(--navy);color:var(--white);border:0;border-radius:40px;padding:15px 34px;font:600 15px Inter,sans-serif;cursor:pointer}
+  .rv-btn:hover{background:var(--navy-3)}
+  .rv-more{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+  .rv-more:hover{background:var(--navy);color:var(--white)}
+  .rv-form{max-width:620px;margin:34px auto 0;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:28px}
+  .rv-form label{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--navy);margin:14px 0 6px}
+  .rv-form input,.rv-form textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  .rv-form textarea{min-height:120px;resize:vertical}
+  .rv-form input:focus,.rv-form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,168,83,.18)}
+  .rv-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .rv-pick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+  .rv-pick input{position:absolute;opacity:0;width:1px;height:1px}
+  .rv-pick label{margin:0;font-size:34px;line-height:1;color:#d9d4c7;cursor:pointer;transition:color .15s}
+  .rv-pick input:checked ~ label,.rv-pick label:hover,.rv-pick label:hover ~ label{color:var(--gold)}
+  .rv-pick input:focus-visible + label{outline:2px solid var(--gold);outline-offset:2px}
+  .rv-note{font-size:13px;color:var(--muted);margin-top:14px}
+  .rv-msg{margin-top:12px;font-size:14px;color:#b3261e;min-height:1em}
+  .rv-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  @media(max-width:600px){.rv-row{grid-template-columns:1fr}.rv-form{padding:22px 18px}.rv-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1000,7 +1033,7 @@
       <div class="nav-links">
         <a href="#how">How it works</a>
         <a href="#about" hidden>About</a>
-        <a href="#faq">FAQ</a>
+        <a href="#reviews">Reviews</a>
       </div>
       <a class="call" href="tel:+16305665249"><small>Speak with Joe</small><strong>(630) 566-5249</strong></a>
     </nav>
@@ -1054,10 +1087,10 @@
     <p class="lead reveal">British Airways business class &amp; premium economy from the US · trips back by Jan 31 · example fares, per person</p>
     <p class="wd-family reveal">👨‍👩‍👧‍👦 Flying as a family or group of 4+? Everyone on the same flights, one booking, one contact. Just tell Joe how many.</p>
     <div class="wd-grid">
-      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1514729797186-944d57303199?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="London at Christmas: Regent Street lights and a red double-decker bus" width="640" height="420" loading="lazy" decoding="async"><h3>London</h3></div><div class="wd-body"><p class="wd-price"><s>$4,789</s><b>$3,456</b></p><p class="wd-save">You save $1,333</p><button type="button" class="btn btn-gold wd-go" data-city="London">Get this fare &rarr;</button></div></article>
-      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1664472466424-13b3affac3ec?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="The Colosseum in Rome covered in snow" width="640" height="420" loading="lazy" decoding="async"><h3>Rome</h3></div><div class="wd-body"><p class="wd-price"><s>$3,911</s><b>$2,316</b></p><p class="wd-save">You save $1,595</p><button type="button" class="btn btn-gold wd-go" data-city="Rome">Get this fare &rarr;</button></div></article>
-      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1633458444285-0e49e6e4fd49?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Stockholm waterfront in the snow at dusk" width="640" height="420" loading="lazy" decoding="async"><h3>Stockholm</h3></div><div class="wd-body"><p class="wd-price"><s>$5,324</s><b>$4,167</b></p><p class="wd-save">You save $1,157</p><button type="button" class="btn btn-gold wd-go" data-city="Stockholm">Get this fare &rarr;</button></div></article>
-      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1795275871868-a2698eaad4f5?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Dublin at Christmas: the Temple Bar decorated with lights" width="640" height="420" loading="lazy" decoding="async"><h3>Dublin</h3></div><div class="wd-body"><p class="wd-from">from Little Rock, AR</p><p class="wd-price"><s>$3,740</s><b>$2,690</b></p><p class="wd-save">You save $1,050</p><button type="button" class="btn btn-gold wd-go" data-city="Dublin" data-from="Little Rock">Get this fare &rarr;</button></div></article>
+      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1661467119128-32fb180ca5b8?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Big Ben and the Houses of Parliament in London at dusk" width="640" height="420" loading="lazy" decoding="async"><h3>London</h3></div><div class="wd-body"><p class="wd-price"><s>$4,789</s><b>$3,456</b></p><p class="wd-save">You save $1,333</p><button type="button" class="btn btn-gold wd-go" data-city="London">Get this fare &rarr;</button></div></article>
+      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="The Colosseum in Rome lit up at dusk" width="640" height="420" loading="lazy" decoding="async"><h3>Rome</h3></div><div class="wd-body"><p class="wd-price"><s>$3,911</s><b>$2,316</b></p><p class="wd-save">You save $1,595</p><button type="button" class="btn btn-gold wd-go" data-city="Rome">Get this fare &rarr;</button></div></article>
+      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1737245034242-6215d609d415?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Gamla Stan, Stockholm's old town, across the water at dusk" width="640" height="420" loading="lazy" decoding="async"><h3>Stockholm</h3></div><div class="wd-body"><p class="wd-price"><s>$5,324</s><b>$4,167</b></p><p class="wd-save">You save $1,157</p><button type="button" class="btn btn-gold wd-go" data-city="Stockholm">Get this fare &rarr;</button></div></article>
+      <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1788108621620-99202a2fd2a9?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="The Ha'penny Bridge in Dublin lit up at dusk" width="640" height="420" loading="lazy" decoding="async"><h3>Dublin</h3></div><div class="wd-body"><p class="wd-from">from Little Rock, AR</p><p class="wd-price"><s>$3,740</s><b>$2,690</b></p><p class="wd-save">You save $1,050</p><button type="button" class="btn btn-gold wd-go" data-city="Dublin" data-from="Little Rock">Get this fare &rarr;</button></div></article>
       <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Pont Alexandre III in Paris at dusk" width="640" height="420" loading="lazy" decoding="async"><h3>Paris</h3></div><div class="wd-body"><p class="wd-price wd-ask"><b>Santa's price</b></p><p class="wd-save">Ask Joe for today's fare</p><button type="button" class="btn btn-gold wd-go" data-city="Paris">Get Santa's price &rarr;</button></div></article>
       <article class="wd-card reveal"><div class="wd-ph"><img src="https://images.unsplash.com/photo-1785239578729-2360fa790cc0?w=640&amp;h=420&amp;fit=crop&amp;q=70&amp;auto=format" alt="Prague Old Town Christmas market" width="640" height="420" loading="lazy" decoding="async"><h3>Prague</h3></div><div class="wd-body"><p class="wd-price wd-ask"><b>Santa's price</b></p><p class="wd-save">Ask Joe for today's fare</p><button type="button" class="btn btn-gold wd-go" data-city="Prague">Get Santa's price &rarr;</button></div></article>
     </div>
@@ -1243,23 +1276,40 @@
   </div>
 </section>
 
-<!-- ================= FAQ ================= -->
-<div class="sep reveal" aria-hidden="true">
-  <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="sep-path" d="M-10 96 C 300 10, 900 10, 1210 96"/></svg>
-  <span class="sep-plane"><svg viewBox="0 0 64 24"><path d="M62 12c0-1.6-2.4-2.6-5-2.6H41L27 1h-5l7 8.4H13L8 4H4l3 8-3 8h4l5-5.4h16L22 23h5l14-8.4h16c2.6 0 5-1 5-2.6z"/></svg></span>
-</div>
-<section id="faq" class="faq-sec">
+<!-- ================= REVIEWS (posted live by clients; Joe can delete from Telegram) ================= -->
+<section id="reviews" class="center rv-sec">
   <div class="wrap">
-    <div class="center">
-      <div class="eyebrow reveal">FAQ</div>
-      <h2 class="reveal">Good <em>questions</em></h2>
+    <div class="eyebrow reveal">Reviews</div>
+    <h2 class="reveal">What my clients <em>say</em></h2>
+    <div class="rv-sum" id="rvSum" hidden><b id="rvAvg"></b><span class="rv-stars" id="rvAvgStars"></span><span id="rvCount"></span></div>
+    <div class="rv-grid" id="rvGrid" aria-live="polite"></div>
+    <p class="rv-empty" id="rvEmpty" hidden>Flown with me? Be the first to share how it went. It helps other travellers a lot.</p>
+    <div class="rv-actions">
+      <button class="rv-btn rv-more" type="button" id="rvMore" hidden>Show more reviews</button>
+      <button class="rv-btn" type="button" id="rvOpen" aria-expanded="false" aria-controls="rvForm">Write a review</button>
     </div>
-    <div class="faq reveal">
-      <details><summary>Is there a fee to request a quote?</summary><p>No. Requesting options is free and there's no obligation to book.</p></details>
-      <details><summary>How fast will I hear back?</summary><p>Within 1 hour. For urgent trips, call me.</p></details>
-      <details><summary>Which airlines do you work with?</summary><p>I compare options across major international airlines and alliances, so you see more than one carrier's fares.</p></details>
-      <details><summary>Can you help if my plans change?</summary><p>Yes. I stay your contact after booking and help with changes according to the fare rules of your ticket.</p></details>
-    </div>
+    <form class="rv-form" id="rvForm" hidden novalidate>
+      <label>Your rating</label>
+      <div class="rv-pick" role="radiogroup" aria-label="Your rating, 1 to 5 stars">
+        <input type="radio" name="rating" id="rv5" value="5"><label for="rv5" title="5 stars">★</label>
+        <input type="radio" name="rating" id="rv4" value="4"><label for="rv4" title="4 stars">★</label>
+        <input type="radio" name="rating" id="rv3" value="3"><label for="rv3" title="3 stars">★</label>
+        <input type="radio" name="rating" id="rv2" value="2"><label for="rv2" title="2 stars">★</label>
+        <input type="radio" name="rating" id="rv1" value="1"><label for="rv1" title="1 star">★</label>
+      </div>
+      <div class="rv-row">
+        <div><label for="rvName">Your name</label><input id="rvName" name="name" maxlength="40" autocomplete="name" placeholder="e.g. Sarah K." required></div>
+        <div><label for="rvCity">City (optional)</label><input id="rvCity" name="city" maxlength="40" placeholder="e.g. Chicago"></div>
+      </div>
+      <label for="rvTrip">Your trip (optional)</label>
+      <input id="rvTrip" name="trip" maxlength="60" placeholder="e.g. Chicago to London, business class">
+      <label for="rvText">Your review</label>
+      <textarea id="rvText" name="text" maxlength="1200" placeholder="How did it go? Price, service, the flights..." required></textarea>
+      <div class="rv-hp" aria-hidden="true"><label for="rvWeb">Website</label><input id="rvWeb" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="rv-note">Your review appears on this page right away. Please only review a trip you booked with Joe.</p>
+      <p class="rv-msg" id="rvMsg" role="alert"></p>
+      <button class="rv-btn" type="submit" id="rvSend">Post my review</button>
+    </form>
   </div>
 </section>
 
@@ -1427,7 +1477,7 @@
     });
     if ('IntersectionObserver' in window) {
       const so = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { track('saw_' + en.target.dataset.ev); so.unobserve(en.target); } }), { threshold: .35 });
-      [['#how', 'how'], ['#about', 'about'], ['.routes-sec', 'routes'], ['#alerts', 'alerts'], ['#faq', 'faq'], ['footer', 'end']].forEach(([s, n]) => {
+      [['#how', 'how'], ['#about', 'about'], ['.routes-sec', 'routes'], ['#alerts', 'alerts'], ['#reviews', 'reviews'], ['footer', 'end']].forEach(([s, n]) => {
         const el = document.querySelector(s); if (el) { el.dataset.ev = n; so.observe(el); }
       });
     }
@@ -2837,6 +2887,63 @@
         card.classList.add('sent');
       } catch { msg.textContent = 'Something went wrong. Please call (630) 566-5249 or email sales@joecooper.travel.'; }
       finally { btn.disabled = false; btn.innerHTML = label; }
+    });
+  })();
+</script>
+<script>
+  // Client reviews: loaded from the worker, posted live (Joe gets each one on Telegram with a delete link).
+  (function () {
+    const API = 'https://joecooper-leads.sales-41f.workers.dev';
+    const grid = document.getElementById('rvGrid'), form = document.getElementById('rvForm'), open = document.getElementById('rvOpen');
+    const more = document.getElementById('rvMore'), msg = document.getElementById('rvMsg'), send = document.getElementById('rvSend');
+    if (!grid || !form) return;
+    let all = [], shown = 6;
+    const stars = n => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+    const fmtDate = d => { try { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric' }); } catch { return ''; } };
+    function card(r, isNew) {
+      const el = document.createElement('article'); el.className = 'rv-card' + (isNew ? ' rv-new' : '');
+      const s = document.createElement('div'); s.className = 'rv-stars'; s.textContent = stars(r.rating); s.setAttribute('aria-label', r.rating + ' out of 5 stars');
+      const p = document.createElement('p'); p.textContent = r.text;
+      const who = document.createElement('div'); who.className = 'rv-who';
+      const b = document.createElement('b'); b.textContent = r.name;
+      who.append(b, document.createTextNode([r.city ? ', ' + r.city : '', r.trip ? ' · ' + r.trip : '', r.date ? ' · ' + fmtDate(r.date) : ''].join('')));
+      el.append(s, p, who); return el;
+    }
+    function render() {
+      grid.replaceChildren(...all.slice(0, shown).map(r => card(r, r._new)));
+      more.hidden = all.length <= shown;
+      document.getElementById('rvEmpty').hidden = all.length > 0;
+      const sum = document.getElementById('rvSum'); sum.hidden = !all.length;
+      if (all.length) {
+        const avg = all.reduce((t, r) => t + r.rating, 0) / all.length;
+        document.getElementById('rvAvg').textContent = avg.toFixed(1);
+        document.getElementById('rvAvgStars').textContent = stars(Math.round(avg));
+        document.getElementById('rvCount').textContent = all.length + (all.length === 1 ? ' review' : ' reviews');
+      }
+    }
+    fetch(API + '/reviews', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(list => { all = Array.isArray(list) ? list : []; render(); }).catch(() => render());
+    more.addEventListener('click', () => { shown += 6; render(); });
+    open.addEventListener('click', () => {
+      form.hidden = !form.hidden; open.setAttribute('aria-expanded', String(!form.hidden));
+      if (!form.hidden) { track('review_open'); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => form.querySelector('#rv5').focus({ preventScroll: true }), 400); }
+    });
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); msg.textContent = '';
+      const f = new FormData(form), d = Object.fromEntries(f.entries());
+      if (!d.rating) { msg.textContent = 'Please pick a star rating.'; return; }
+      if (!String(d.name || '').trim()) { msg.textContent = 'Please add your name.'; return; }
+      if (String(d.text || '').trim().length < 10) { msg.textContent = 'Please write a few words about your trip.'; return; }
+      send.disabled = true; send.textContent = 'Posting...';
+      try {
+        const res = await fetch(API + '/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
+        if (out.review) { out.review._new = true; all.unshift(out.review); shown = Math.max(shown, 6); render(); }
+        form.reset(); form.hidden = true; open.hidden = true;   // the worker counts review_sent itself
+        const thanks = document.createElement('p'); thanks.className = 'rv-empty'; thanks.textContent = 'Thank you! Your review is live.';
+        open.parentNode.after(thanks); grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) { msg.textContent = err.message; }
+      finally { send.disabled = false; send.textContent = 'Post my review'; }
     });
   })();
 </script>
