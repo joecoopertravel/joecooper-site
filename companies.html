@@ -51,6 +51,20 @@
   .done{display:none;text-align:center;padding:20px 0}
   .done h3{font:500 30px "Cormorant Garamond",Georgia,serif;margin-bottom:8px}
   .sent .done{display:block}.sent form{display:none}
+  /* airport suggestions + calendar dates (2026-12-06) */
+  .ac{position:relative}
+  .ac-list{position:absolute;left:0;right:0;top:100%;z-index:20;list-style:none;background:#fff;border:1px solid #d9d3c6;border-top:0;border-radius:0 0 6px 6px;
+           max-height:300px;overflow-y:auto;box-shadow:0 14px 30px rgba(11,23,38,.15)}
+  .ac-list li{padding:11px 12px;cursor:pointer;font-size:15px;border-top:1px solid #f1ede4;line-height:1.3}
+  .ac-list li small{display:block;color:var(--muted);font-size:12.5px}
+  .ac-list li b{color:var(--navy)}
+  .ac-list li.on,.ac-list li:hover{background:#fbf3e1}
+  .ac-list li.empty{color:var(--muted);cursor:default}
+  input.date{cursor:pointer;min-height:47px;font-size:16px}
+  input.date::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8;width:22px;height:22px}
+  .oneway{display:flex;align-items:center;gap:10px;margin-top:38px;font-size:15px;font-weight:500;cursor:pointer}
+  .oneway input{width:20px;height:20px;accent-color:var(--gold)}
+  @media(max-width:640px){.oneway{margin-top:14px}}
   footer{background:var(--navy);color:#8d97a4;font-size:13px;padding:26px 0;text-align:center}
   footer a{color:#c4ccd6}
 </style>
@@ -97,12 +111,17 @@
           <div><label for="email">Work email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
           <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required pattern="[^0-9]*([0-9][^0-9]*){7,}" maxlength="30" autocomplete="tel" placeholder="(555) 123-4567"></div>
         </div>
+        <!-- Joe, 2026-12-06: "corporate travel add airports, and for the travel dates put a user friendly calendar" -->
         <div class="row">
-          <div><label for="from">From</label><input id="from" name="from" placeholder="City or airport"></div>
-          <div><label for="to">To</label><input id="to" name="to" placeholder="City or airport"></div>
+          <div class="ac"><label for="from">From</label><input id="from" name="from" placeholder="Type a city or airport" autocomplete="off" spellcheck="false"><ul class="ac-list" hidden></ul></div>
+          <div class="ac"><label for="to">To</label><input id="to" name="to" placeholder="Type a city or airport" autocomplete="off" spellcheck="false"><ul class="ac-list" hidden></ul></div>
         </div>
         <div class="row">
-          <div><label for="dates">Dates</label><input id="dates" name="dates" placeholder="e.g. Mar 3 – Mar 10"></div>
+          <div><label for="depart">Departure date</label><input id="depart" name="depart" type="date" class="date"></div>
+          <div id="retWrap"><label for="ret">Return date</label><input id="ret" name="return" type="date" class="date"></div>
+        </div>
+        <div class="row">
+          <label class="oneway"><input type="checkbox" id="oneway"> One way (no return flight)</label>
           <div><label for="travelers">Travelers</label><select id="travelers" name="travelers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
         </div>
         <label for="notes">Anything else? <i>(no trip yet? tell us your usual routes and how often your team flies)</i></label>
@@ -130,6 +149,53 @@
 
   const f = document.getElementById('f'), msg = document.getElementById('msg');
   const pad = n => String(n).padStart(2, '0');
+
+  // Calendar dates: the browser's own date picker opens on a click anywhere in the field; no past dates; return after departure.
+  const dep = document.getElementById('depart'), ret = document.getElementById('ret'), oneway = document.getElementById('oneway');
+  const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const today = iso(new Date()), maxD = iso(new Date(Date.now() + 360 * 864e5));
+  dep.min = today; dep.max = maxD; ret.min = today; ret.max = maxD;
+  [dep, ret].forEach(el => el.addEventListener('click', () => { try { el.showPicker(); } catch (e) {} }));
+  dep.addEventListener('change', () => { ret.min = dep.value || today; if (ret.value && ret.value < dep.value) ret.value = ''; if (dep.value && !oneway.checked && !ret.value) setTimeout(() => { ret.focus(); try { ret.showPicker(); } catch (e) {} }, 150); });
+  oneway.addEventListener('change', () => { document.getElementById('retWrap').style.visibility = oneway.checked ? 'hidden' : ''; if (oneway.checked) ret.value = ''; });
+  const nice = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : '';
+
+  // Airport suggestions from the site's airports.js (OurAirports data), loaded on first focus.
+  let IDX = null;
+  const loadAirports = () => {
+    if (window.AIRPORTS || document.getElementById('airportsJs')) return;
+    const s = document.createElement('script'); s.src = 'airports.js'; s.id = 'airportsJs'; s.async = true;
+    s.onload = () => document.dispatchEvent(new Event('airports-ready')); document.head.appendChild(s);
+  };
+  const index = () => IDX || (window.AIRPORTS ? (IDX = window.AIRPORTS.map(([code, name, city, cc, size]) => ({ code, name, city, cc, size, lc: code.toLowerCase(), lcity: city.toLowerCase(), lname: name.toLowerCase() }))) : null);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.querySelectorAll('.ac').forEach(box => {
+    const input = box.querySelector('input'), list = box.querySelector('.ac-list');
+    let items = [], on = -1;
+    const pick = a => { input.value = `${a.city} (${a.code})`; list.hidden = true; };
+    const render = () => {
+      const q = input.value.trim().toLowerCase();
+      if (q.length < 2) { list.hidden = true; return; }
+      const ix = index();
+      if (!ix) { list.innerHTML = '<li class="empty">Loading airports…</li>'; list.hidden = false; return; }
+      const score = a => a.lc === q ? 0 : a.lcity === q ? 1 + (2 - a.size) * .1 : a.lcity.startsWith(q) ? 2 + (2 - a.size) * .1 : a.lname.includes(q) ? 3 + (2 - a.size) * .1 : a.lcity.includes(q) ? 4 : 9;
+      items = ix.filter(a => a.lc === q || a.lcity.includes(q) || a.lname.includes(q)).map(a => [score(a), a]).sort((x, y) => x[0] - y[0]).slice(0, 8).map(x => x[1]);
+      on = items.length ? 0 : -1;
+      list.innerHTML = items.length ? items.map((a, i) => `<li data-i="${i}" class="${i === 0 ? 'on' : ''}"><b>${esc(a.city)} (${esc(a.code)})</b><small>${esc(a.name)} · ${esc(a.cc)}</small></li>`).join('') : '<li class="empty">No airport found. You can still type the city.</li>';
+      list.hidden = false;
+    };
+    input.addEventListener('focus', loadAirports);
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', e => {
+      if (list.hidden || !items.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); on = (on + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length; [...list.children].forEach((li, i) => li.classList.toggle('on', i === on)); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (on >= 0) pick(items[on]); }
+      else if (e.key === 'Escape') list.hidden = true;
+    });
+    list.addEventListener('mousedown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(items[+li.dataset.i]); } });
+    input.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 150));
+    document.addEventListener('airports-ready', () => { if (document.activeElement === input) render(); });
+  });
   f.addEventListener('submit', async e => {
     e.preventDefault();
     msg.textContent = '';
@@ -137,6 +203,10 @@
     if (bad) { msg.textContent = bad.type === 'tel' ? 'Please enter your phone number, so Joe can reach you quickly.' : bad.type === 'email' && bad.value ? 'Please enter a valid email address.' : 'Please fill in the highlighted fields.'; bad.focus(); return; }
     const v = Object.fromEntries(new FormData(f));
     if (!v.to.trim() && !v.notes.trim()) { msg.textContent = 'Please add a destination, or tell us your usual routes in the last box.'; return; }
+    if (v.to.trim() && !v.depart) { msg.textContent = 'Please pick a departure date in the calendar.'; dep.focus(); try { dep.showPicker(); } catch (e) {} return; }
+    // One readable "dates" line for Joe (email + Telegram), e.g. "Wed, Mar 3, 2027 – Wed, Mar 10, 2027".
+    v.dates = v.depart ? nice(v.depart) + (oneway.checked ? ' (one way)' : v['return'] ? ' – ' + nice(v['return']) : '') : '';
+    delete v.depart; delete v['return'];
     const btn = f.querySelector('button');
     btn.disabled = true; btn.textContent = 'Sending…';
     const d = new Date();

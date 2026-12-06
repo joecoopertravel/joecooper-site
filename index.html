@@ -1398,8 +1398,12 @@
       <label for="sTo">Where would you like to go?</label>
       <input id="sTo" name="to" placeholder="City, for example London" autocomplete="off" maxlength="80">
       <div class="s-row">
-        <div><label for="sDep">Leaving around</label><input id="sDep" name="depart" placeholder="For example March 10" autocomplete="off" maxlength="60"></div>
-        <div><label for="sRet">Coming back around</label><input id="sRet" name="return" placeholder="For example March 24" autocomplete="off" maxlength="60"></div>
+        <div><label for="sDep">Departure date</label><input id="sDep" name="depart" type="date" class="s-date"></div>
+        <div id="sRetWrap"><label for="sRet">Return date</label><input id="sRet" name="return" type="date" class="s-date"></div>
+      </div>
+      <div class="s-checks">
+        <label><input type="checkbox" id="sOneway"> One way</label>
+        <label><input type="checkbox" id="sFlex"> My dates are flexible</label>
       </div>
       <label>How many travellers?</label>
       <div class="s-chips" role="radiogroup" aria-label="How many travellers">
@@ -3004,6 +3008,8 @@
       form.hidden = !form.hidden; open.setAttribute('aria-expanded', String(!form.hidden));
       if (!form.hidden) { track('review_open'); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => form.querySelector('#rv5').focus({ preventScroll: true }), 400); }
     });
+    // Link for past clients (review request email): joecooper.travel/#write-review opens the review form straight away.
+    if (location.hash === '#write-review') { track('review_link'); setTimeout(() => { if (form.hidden) open.click(); }, 600); }
     form.addEventListener('submit', async e => {
       e.preventDefault(); msg.textContent = '';
       const f = new FormData(form), d = Object.fromEntries(f.entries());
@@ -3079,6 +3085,11 @@
   .sbox input{width:100%;font:18px Inter,sans-serif;padding:14px 16px;border:2px solid #cfd6df;border-radius:10px;color:var(--ink);background:#fff}
   .sbox input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,168,83,.2)}
   .s-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .sbox input.s-date{cursor:pointer;min-height:54px}
+  .sbox input.s-date::-webkit-calendar-picker-indicator{cursor:pointer;width:24px;height:24px;opacity:.8}
+  .s-checks{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:12px}
+  .sbox .s-checks label{display:flex;align-items:center;gap:10px;margin:0;font-weight:500;font-size:17px;cursor:pointer}
+  .sbox .s-checks input{width:22px;height:22px;padding:0;accent-color:var(--gold)}
   .s-chips{display:flex;flex-wrap:wrap;gap:10px}
   .s-chips label{margin:0;font-weight:500;position:relative}
   .s-chips input{position:absolute;opacity:0;width:1px;height:1px}
@@ -3107,6 +3118,16 @@
     const m = document.getElementById('simpleModal'); if (!m) return;
     const box = document.getElementById('sBox'), f = document.getElementById('simpleForm'), smsg = document.getElementById('sMsg'), sbtn = f.querySelector('.s-send');
     let last = null;
+    // Calendar dates (Joe 2026-12-06: "for the travel dates put a user friendly calendar"): the browser's date picker opens on a click
+    // anywhere in the field; no past dates; picking the departure opens the return calendar.
+    const sDep = document.getElementById('sDep'), sRet = document.getElementById('sRet'), sOne = document.getElementById('sOneway'), sFlex = document.getElementById('sFlex');
+    const p2d = n => String(n).padStart(2, '0'), isoD = d => d.getFullYear() + '-' + p2d(d.getMonth() + 1) + '-' + p2d(d.getDate());
+    const tdy = isoD(new Date()), mx = isoD(new Date(Date.now() + 360 * 864e5));
+    sDep.min = tdy; sDep.max = mx; sRet.min = tdy; sRet.max = mx;
+    [sDep, sRet].forEach(el => el.addEventListener('click', () => { try { el.showPicker(); } catch (e) {} }));
+    sDep.addEventListener('change', () => { sRet.min = sDep.value || tdy; if (sRet.value && sRet.value < sDep.value) sRet.value = ''; if (sDep.value && !sOne.checked && !sRet.value) setTimeout(() => { sRet.focus(); try { sRet.showPicker(); } catch (e) {} }, 150); });
+    sOne.addEventListener('change', () => { document.getElementById('sRetWrap').style.visibility = sOne.checked ? 'hidden' : ''; if (sOne.checked) sRet.value = ''; });
+    const niceD = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : '';
     const close = () => {
       m.hidden = true; document.body.classList.remove('modal-open');
       if (!box.classList.contains('sent')) track('simple_closed_unsent');
@@ -3114,7 +3135,7 @@
     };
     window.openSimple = btn => {
       last = btn;
-      if (box.classList.contains('sent')) { box.classList.remove('sent'); f.reset(); }
+      if (box.classList.contains('sent')) { box.classList.remove('sent'); f.reset(); document.getElementById('sRetWrap').style.visibility = ''; }
       smsg.textContent = '';
       if (btn && btn.dataset) {
         if (btn.dataset.from) f.from.value = btn.dataset.from;
@@ -3137,12 +3158,14 @@
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const v = k => ((f.elements[k] && f.elements[k].value) || '').trim();
-      const from = v('from'), to = v('to'), dep = v('depart'), ret = v('return'), name = v('name'), phone = v('phone'), email = v('email');
+      const from = v('from'), to = v('to'), name = v('name'), phone = v('phone'), email = v('email');
+      const flexTxt = sFlex.checked ? ' (flexible)' : '';
+      const dep = sDep.value ? niceD(sDep.value) + flexTxt : '', ret = sOne.checked ? 'One way' : (sRet.value ? niceD(sRet.value) + flexTxt : '');
       const pax = f.travelers.value || '?', cabin = f.cabin.value || 'Business';
       const need = (t, el) => { smsg.textContent = t; el.focus(); };
       if (from.length < 2) return need('Please tell Joe where you are flying from.', f.from);
       if (to.length < 2) return need('Please tell Joe where you would like to go.', f.to);
-      if (dep.length < 2) return need('Please tell Joe roughly when you would like to leave (a month is fine).', f.depart);
+      if (!sDep.value) { need('Please pick your departure date in the calendar.', sDep); try { sDep.showPicker(); } catch (e) {} return; }
       if (name.length < 2) return need('Please tell Joe your name.', f.name);
       if (phone.replace(/\D/g, '').length < 7) return need('Please enter your phone number, so Joe can call you.', f.phone);
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email) || /@(example|test|email|domain)\.(com|org|net)$|^(you|test|asdf|abc)@|@joe\.joe$/i.test(email)) return need('Please enter your email address, so Joe can send you the prices.', f.email);
