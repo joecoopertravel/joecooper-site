@@ -56,7 +56,8 @@
   footer{background:var(--navy);color:#8d97a4;font-size:13px;padding:26px 0;text-align:center}
   footer a{color:#c4ccd6}
   /* Partner accounts (optional) */
-  .navr{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+  .navr{display:flex;align-items:center;gap:18px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap}
+  @media(max-width:600px){.navr{gap:10px}.acct-link{padding:6px 12px;font-size:14px}.navr .call{font-size:14px}}
   .acct-link{color:var(--gold-2);text-decoration:none;font-weight:600;border:1px solid rgba(212,168,83,.55);border-radius:30px;padding:8px 18px}
   .acct-link:hover{background:rgba(212,168,83,.12)}
   .btn2{display:inline-block;margin:12px 0 0 10px;padding:15px 30px;border-radius:5px;border:1px solid var(--gold);color:var(--gold-2);text-decoration:none;
