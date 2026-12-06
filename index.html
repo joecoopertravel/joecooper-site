@@ -3475,6 +3475,9 @@
     });
   })();
 
+  // joecooper.travel/#book (the "Book" menu link on the corporate and agent pages) opens the request form.
+  if (location.hash === '#book') setTimeout(() => { if (window.openSimple) { window.openSimple(null); track('book_link'); } }, 500);
+
   // Promo cards with an end date (data-until="YYYY-MM-DD") hide themselves after that day, e.g. Christmas SANTA150 after Dec 31.
   (function () {
     const p2 = n => String(n).padStart(2, '0'), d = new Date(), today = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());

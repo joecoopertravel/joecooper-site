@@ -67,13 +67,33 @@
   @media(max-width:640px){.oneway{margin-top:14px}}
   footer{background:var(--navy);color:#8d97a4;font-size:13px;padding:26px 0;text-align:center}
   footer a{color:#c4ccd6}
-</style>
+  /* Site menu, same as the homepage (Joe 2026-12-06: "for companies and agent partners keep also the menu") */
+  .mnav{display:flex;align-items:center;gap:22px}
+  .mnav a{color:#eef1f5;text-decoration:none;font-size:15.5px;white-space:nowrap}
+  .mnav a:hover,.mnav a[aria-current]{color:var(--gold-2)}
+  .mnav .nav-book{background:var(--gold);color:var(--navy);font-weight:600;padding:10px 24px;border-radius:40px}
+  .mnav .nav-book:hover{background:var(--gold-2);color:var(--navy)}
+  @media(max-width:1250px){.mnav{gap:16px}.mnav a{font-size:14.5px}}
+  @media(max-width:1100px){
+    nav{flex-wrap:wrap;row-gap:10px}
+    .mnav{order:3;width:100%;flex-wrap:wrap;justify-content:center;gap:10px 18px;padding-top:10px;border-top:1px solid rgba(212,168,83,.25)}
+    .mnav .nav-book{padding:7px 18px}
+  }
+  @media(max-width:600px){.mnav{gap:8px 14px}.mnav a{font-size:14px}}</style>
 </head>
 <body>
 <div class="top">
   <div class="wrap">
     <nav>
       <a class="logo" href="/">Joe <span>Cooper</span><small>Business class travel</small></a>
+      <div class="mnav">
+        <a class="nav-book" href="/#book">Book</a>
+        <a href="/#beat">Beat my price</a>
+        <a href="/#promos">Promos</a>
+        <a href="/#reviews">Reviews</a>
+        <a href="companies.html" aria-current="page">Corporate travel</a>
+        <a href="agents.html">Agent partners</a>
+      </div>
       <a class="call" href="tel:+16305665249">(630) 566-5249</a>
     </nav>
     <div class="hero">
