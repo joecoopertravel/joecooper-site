@@ -55,6 +55,35 @@
   .sent .done{display:block}.sent form{display:none}
   footer{background:var(--navy);color:#8d97a4;font-size:13px;padding:26px 0;text-align:center}
   footer a{color:#c4ccd6}
+  /* Partner accounts (optional) */
+  .navr{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+  .acct-link{color:var(--gold-2);text-decoration:none;font-weight:600;border:1px solid rgba(212,168,83,.55);border-radius:30px;padding:8px 18px}
+  .acct-link:hover{background:rgba(212,168,83,.12)}
+  .btn2{display:inline-block;margin:12px 0 0 10px;padding:15px 30px;border-radius:5px;border:1px solid var(--gold);color:var(--gold-2);text-decoration:none;
+        font:600 16px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+  .btn2:hover{background:rgba(212,168,83,.12)}
+  .hero .opt{font-size:14px;color:#9fb0c4;margin:16px auto 0}
+  .sub{text-align:center;color:var(--muted);max-width:640px;margin:-10px auto 24px;font-size:16px}
+  .tabs{display:flex;gap:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+  .tab{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:12px 8px;font:600 16px Inter,sans-serif;color:var(--muted);cursor:pointer}
+  .tab.on{color:var(--navy);border-bottom-color:var(--gold)}
+  .linkbtn{background:none;border:0;color:var(--navy);text-decoration:underline;font:500 15px Inter,sans-serif;cursor:pointer;padding:6px 0}
+  .showpw{display:flex;align-items:center;gap:8px;font-weight:400;color:var(--muted);margin-top:8px}
+  .showpw input{width:auto}
+  .ok{margin-top:12px;color:#1f7a4d;font-size:15px}
+  .who{font-size:17px;line-height:1.7}
+  .badge{display:inline-block;font-size:13px;font-weight:600;border-radius:20px;padding:2px 12px;vertical-align:middle}
+  .badge.v{background:#e3f4ea;color:#1f7a4d}.badge.p{background:#fdf1dc;color:#8a5a00}
+  .acts{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:18px 0 8px}
+  .acts .btn{width:auto;margin:0}
+  .reqs h3{font:500 26px "Cormorant Garamond",Georgia,serif;margin:22px 0 10px}
+  .rq{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:110px 1fr auto;gap:12px;font-size:15px}
+  .rq small{color:var(--muted)}
+  .rq .st{color:#1f7a4d;font-weight:600;font-size:13px;white-space:nowrap}
+  @media(max-width:640px){.rq{grid-template-columns:1fr}.btn2{margin-left:0}}
+  .as{display:none;background:#f6f1e6;border-radius:6px;padding:12px 14px;margin-bottom:6px;font-size:15px}
+  .signed .as{display:block}.signed .who-rows{display:none}
+  .acct-only{display:none}.signed .acct-only{display:block}
 </style>
 </head>
 <body>
@@ -62,13 +91,17 @@
   <div class="wrap">
     <nav>
       <a class="logo" href="/">Joe <span>Cooper</span><small>Business class travel</small></a>
-      <a class="call" href="tel:+16305665249">(630) 566-5249</a>
+      <div class="navr">
+        <a class="acct-link" href="#account" id="navAcct">Partner sign in</a>
+        <a class="call" href="tel:+16305665249">(630) 566-5249</a>
+      </div>
     </nav>
     <div class="hero">
       <p class="eyebrow">For travel agents</p>
       <h1>Your clients fly business.<br><em>You keep the client.</em></h1>
       <p>Send me your business and first class requests. I quote within an hour, often well below the airlines' published fares, with up to 20% extra discount for travel agents.</p>
-      <a class="btn" href="#send">Send a client request</a>
+      <a class="btn" href="#send">Send a client request</a><a class="btn2" href="#account" id="heroAcct">Create a free partner account</a>
+      <p class="opt">The account is optional. You can send requests without one.</p>
     </div>
   </div>
 </div>
@@ -98,16 +131,79 @@
   </div>
 </section>
 
+<section id="account" style="padding-top:0">
+  <div class="wrap">
+    <h2>Partner <em>account</em></h2>
+    <p class="sub">Optional and free. Your details are filled in for you, all your requests are in one place, and you get your own Partner ID.</p>
+    <div class="formbox">
+      <div id="aOut">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab on" data-tab="fReg" role="tab">Create account</button>
+          <button type="button" class="tab" data-tab="fIn" role="tab">Sign in</button>
+        </div>
+        <form id="fReg" class="af" novalidate>
+          <div class="row">
+            <div><label for="rAgency">Agency name</label><input id="rAgency" name="agency" required autocomplete="organization"></div>
+            <div><label for="rName">Your name</label><input id="rName" name="name" required autocomplete="name"></div>
+          </div>
+          <div class="row">
+            <div><label for="rEmail">Your email</label><input id="rEmail" name="email" type="email" required autocomplete="email"></div>
+            <div><label for="rPhone">Your phone</label><input id="rPhone" name="phone" type="tel" required pattern="[^0-9]*([0-9][^0-9]*){7,}" maxlength="30" autocomplete="tel" placeholder="(555) 123-4567"></div>
+          </div>
+          <div class="row">
+            <div><label for="rCountry">Country <i>(optional)</i></label><input id="rCountry" name="country" autocomplete="country-name"></div>
+            <div><label for="rIata">IATA / ARC / CLIA number <i>(optional)</i></label><input id="rIata" name="iata"></div>
+          </div>
+          <label for="rSite">Agency website <i>(optional)</i></label><input id="rSite" name="site" placeholder="www.youragency.com">
+          <label for="rPw">Choose a password <i>(at least 8 characters)</i></label><input id="rPw" name="password" type="password" required minlength="8" autocomplete="new-password">
+          <label class="showpw"><input type="checkbox" class="pwtoggle"> Show password</label>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Create my free account</button>
+          <p class="msg" role="alert"></p>
+        </form>
+        <form id="fIn" class="af" novalidate hidden>
+          <label for="iEmail">Email</label><input id="iEmail" name="email" type="email" required autocomplete="username">
+          <label for="iPw">Password</label><input id="iPw" name="password" type="password" required autocomplete="current-password">
+          <label class="showpw"><input type="checkbox" class="pwtoggle"> Show password</label>
+          <button class="btn" type="submit">Sign in</button>
+          <p class="msg" role="alert"></p>
+          <p style="text-align:center;margin-top:8px"><button type="button" class="linkbtn" data-tab="fForgot">Forgot your password?</button></p>
+        </form>
+        <form id="fForgot" class="af" novalidate hidden>
+          <p>Enter the email you signed up with. Joe will email you a link to choose a new password.</p>
+          <label for="fgEmail">Email</label><input id="fgEmail" name="email" type="email" required autocomplete="email">
+          <button class="btn" type="submit">Send me a reset link</button>
+          <p class="msg" role="alert"></p>
+          <p style="text-align:center;margin-top:8px"><button type="button" class="linkbtn" data-tab="fIn">Back to sign in</button></p>
+        </form>
+        <form id="fReset" class="af" novalidate hidden>
+          <p>Choose a new password for your partner account.</p>
+          <label for="nPw">New password <i>(at least 8 characters)</i></label><input id="nPw" name="password" type="password" required minlength="8" autocomplete="new-password">
+          <label class="showpw"><input type="checkbox" class="pwtoggle"> Show password</label>
+          <button class="btn" type="submit">Save my new password</button>
+          <p class="msg" role="alert"></p>
+        </form>
+      </div>
+      <div id="aIn" hidden>
+        <div class="who">Welcome, <b id="aName"></b> · <span id="aAgency"></span><br>Partner ID <b id="aId"></b> <span id="aBadge" class="badge"></span></div>
+        <div class="acts"><a class="btn" href="#send">Send a client request</a><button type="button" class="linkbtn" id="aSignOut">Sign out</button></div>
+        <div class="reqs"><h3>Your requests</h3><div id="aList"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="send" style="padding-top:0">
   <div class="wrap">
     <h2>Send a <em>client request</em></h2>
     <div class="formbox" id="box">
       <form id="f" novalidate>
-        <div class="row">
+        <p class="as">Sending as <b id="asWho"></b> · Partner <b id="asId"></b></p>
+        <div class="row who-rows">
           <div><label for="agency">Agency name</label><input id="agency" name="agency" required autocomplete="organization"></div>
           <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
         </div>
-        <div class="row">
+        <div class="row who-rows">
           <div><label for="email">Your email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
           <div><label for="phone">Your phone</label><input id="phone" name="phone" type="tel" required pattern="[^0-9]*([0-9][^0-9]*){7,}" maxlength="30" autocomplete="tel" placeholder="(555) 123-4567"></div>
         </div>
@@ -123,13 +219,15 @@
           <div><label for="cabin">Cabin</label><select id="cabin" name="cabin"><option>Business</option><option>First</option><option>Premium economy</option></select></div>
           <div><label for="budget">Client's budget <i>(optional)</i></label><input id="budget" name="budget" placeholder="e.g. $5,000 per person"></div>
         </div>
+        <div class="acct-only"><label for="client">Your client's name or reference <i>(optional, for your list)</i></label><input id="client" name="client" maxlength="80"></div>
         <label for="notes">Notes <i>(optional: airlines, flexibility, other cities)</i></label>
         <textarea id="notes" name="notes" rows="3"></textarea>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Get my options</button>
         <p class="msg" id="msg" role="alert"></p>
       </form>
-      <div class="done"><h3>Thank you!</h3><p>Your request <b id="ref"></b> is with Joe. Expect options within the hour (US business hours).</p></div>
+      <div class="done"><h3>Thank you!</h3><p>Your request <b id="ref"></b> is with Joe. Expect options within the hour (US business hours).</p>
+        <p style="margin-top:10px"><button type="button" class="linkbtn" id="again">Send another request</button></p></div>
     </div>
     <p style="text-align:center;margin-top:18px;color:var(--muted);font-size:14px">Prefer to talk first? Call <a href="tel:+16305665249">(630) 566-5249</a> or email <a href="mailto:sales@joecooper.travel?subject=Agent%20partnership">sales@joecooper.travel</a>.</p>
   </div>
@@ -148,6 +246,80 @@
 
   const f = document.getElementById('f'), msg = document.getElementById('msg');
   const pad = n => String(n).padStart(2, '0');
+  const $ = id => document.getElementById(id);
+
+  // ===== Partner account (optional; Joe 2026-12-06) =====
+  const API = 'https://joecooper-leads.sales-41f.workers.dev/agent/', TK = 'jcAgent';
+  let me = null;
+  const api = async (action, body) => {
+    const r = await fetch(API + action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (!r.ok || !j.ok) { const err = new Error(j.error || 'Something went wrong. Please try again, or call (630) 566-5249.'); err.status = r.status; throw err; }
+    return j;
+  };
+  const FORMS = ['fReg', 'fIn', 'fForgot', 'fReset'];
+  function showTab(id) {
+    FORMS.forEach(x => { $(x).hidden = x !== id; });
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === (id === 'fReg' ? 'fReg' : 'fIn')));
+  }
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  document.querySelectorAll('.pwtoggle').forEach(c => c.addEventListener('change', () =>
+    c.closest('form').querySelectorAll('input[name=password]').forEach(i => { i.type = c.checked ? 'text' : 'password'; })));
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const nice = s => { const d = new Date(s + 'T12:00:00'); return isNaN(d) ? s : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); };
+  function renderList(list) {
+    $('aList').innerHTML = list && list.length ? list.map(q => `<div class="rq"><div>${escH(nice(q.date))}<br><small>${escH(q.ref)}</small></div>` +
+      `<div><b>${escH(q.from)} → ${escH(q.to)}</b><br><small>${escH(q.dates)} · ${escH(q.travelers)} pax · ${escH(q.cabin)}${q.client ? ' · ' + escH(q.client) : ''}</small></div>` +
+      `<div class="st">${escH(q.status)}</div></div>`).join('') : '<p style="color:var(--muted)">No requests yet. Send your first one below.</p>';
+  }
+  const WHO = ['agency', 'name', 'email', 'phone'];
+  function signedIn(j, token) {
+    if (token) localStorage.setItem(TK, token);
+    me = j.agent;
+    $('aOut').hidden = true; $('aIn').hidden = false;
+    $('aName').textContent = me.name; $('aAgency').textContent = me.agency; $('aId').textContent = me.id;
+    const b = $('aBadge'); b.className = 'badge ' + (me.verified ? 'v' : 'p');
+    b.textContent = me.verified ? '✓ Verified partner' : 'Joe is checking your agency (usually within a day)';
+    renderList(j.requests);
+    WHO.forEach(k => { f.elements[k].value = me[k] || ''; });
+    $('asWho').textContent = `${me.name}, ${me.agency}`; $('asId').textContent = me.id;
+    $('box').classList.add('signed');
+    $('navAcct').textContent = 'My account'; $('heroAcct').textContent = 'My partner account';
+  }
+  function signedOut() {
+    localStorage.removeItem(TK); me = null;
+    $('aOut').hidden = false; $('aIn').hidden = true; showTab('fIn');
+    $('box').classList.remove('signed');
+    WHO.forEach(k => { f.elements[k].value = ''; });
+    $('navAcct').textContent = 'Partner sign in'; $('heroAcct').textContent = 'Create a free partner account';
+  }
+  const resetToken = (location.hash.match(/^#reset=([a-f0-9]{48})$/) || [])[1];
+  function bindForm(id, action, build, after) {
+    const form = $(id), m = form.querySelector('.msg'), btn = form.querySelector('button[type=submit]'), label = btn.textContent;
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); m.textContent = ''; m.className = 'msg';
+      const bad = form.querySelector('input:invalid');
+      if (bad) {
+        m.textContent = bad.type === 'tel' ? 'Please enter your phone number, so Joe can reach you quickly.'
+          : bad.name === 'password' && id !== 'fIn' ? 'Please choose a password of at least 8 characters.'
+          : bad.type === 'email' && bad.value ? 'Please enter a valid email address.' : 'Please fill in the highlighted fields.';
+        bad.focus(); return;
+      }
+      btn.disabled = true; btn.textContent = 'One moment…';
+      try { after(await api(action, build(Object.fromEntries(new FormData(form)))), m); }
+      catch (err) { m.className = 'msg'; m.textContent = err.message; }
+      finally { btn.disabled = false; btn.textContent = label; }
+    });
+  }
+  bindForm('fReg', 'register', v => v, j => { signedIn(j, j.token); $('account').scrollIntoView({ behavior: 'smooth' }); });
+  bindForm('fIn', 'login', v => v, j => signedIn(j, j.token));
+  bindForm('fForgot', 'forgot', v => v, (j, m) => { m.className = 'ok'; m.textContent = 'Thank you. If there is an account with this email, Joe will email you a reset link, usually within a few hours.'; });
+  bindForm('fReset', 'reset', v => ({ reset: resetToken, password: v.password }), j => { history.replaceState(null, '', location.pathname + '#account'); signedIn(j, j.token); });
+  $('aSignOut').addEventListener('click', () => { const t = localStorage.getItem(TK); if (t) api('logout', { token: t }).catch(() => {}); signedOut(); });
+  $('again').addEventListener('click', () => { f.reset(); if (me) WHO.forEach(k => { f.elements[k].value = me[k] || ''; }); $('box').classList.remove('sent'); f.querySelector('#from').focus(); });
+  if (resetToken) { showTab('fReset'); $('account').scrollIntoView(); }
+  else if (localStorage.getItem(TK)) api('me', { token: localStorage.getItem(TK) }).then(j => signedIn(j)).catch(err => { if (err.status === 401) signedOut(); });
+
   f.addEventListener('submit', async e => {
     e.preventDefault();
     msg.textContent = '';
@@ -162,16 +334,28 @@
       const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3',
-          subject: `Agent request ${ref} · ${v.agency} · ${v.from} → ${v.to} (${v.travelers} pax, ${v.cabin})`,
-          from_name: 'joecooper.travel (agents)', replyto: v.email, botcheck: v.website || '', reference: ref }, v))
+          subject: `Agent request ${ref} · ${v.agency}${me ? ' (partner ' + me.id + ')' : ''} · ${v.from} → ${v.to} (${v.travelers} pax, ${v.cabin})`,
+          from_name: 'joecooper.travel (agents)', replyto: v.email, botcheck: v.website || '', reference: ref }, v,
+          me ? { partner_id: me.id + (me.verified ? ' (verified)' : ' (not verified yet)') } : {}))
       });
       if (!(await r.json()).success) throw new Error('web3forms');
-      // Telegram alert, in the worker's inquiry format.
-      fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-        body: JSON.stringify({ reference: ref, from: v.from, to: v.to, trip: 'Agent request', travelers: v.travelers, cabin: v.cabin,
-          depart: v.dates, budget: v.budget, notes: `🤝 AGENT: ${v.agency}${v.notes ? '\n' + v.notes : ''}`, name: `${v.name} (${v.agency})`,
-          email: v.email, phone: v.phone, website: v.website }) }).catch(() => {});
-      beacon(['agent_sent']);
+      // Signed-in partner: saved to their account list, and the worker sends Joe the Telegram alert with the Partner ID.
+      let viaAcct = false;
+      if (me) {
+        try {
+          const j = await api('request', { token: localStorage.getItem(TK), reference: ref, from: v.from, to: v.to, dates: v.dates, travelers: v.travelers,
+            cabin: v.cabin, budget: v.budget, client: v.client, notes: v.notes });
+          renderList(j.requests); viaAcct = true;
+        } catch (err) { if (err.status === 401) signedOut(); }
+      }
+      // No account: Telegram alert, in the worker's inquiry format.
+      if (!viaAcct) {
+        fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+          body: JSON.stringify({ reference: ref, from: v.from, to: v.to, trip: 'Agent request', travelers: v.travelers, cabin: v.cabin,
+            depart: v.dates, budget: v.budget, notes: `🤝 AGENT: ${v.agency}${v.notes ? '\n' + v.notes : ''}`, name: `${v.name} (${v.agency})`,
+            email: v.email, phone: v.phone, website: v.website }) }).catch(() => {});
+        beacon(['agent_sent']);
+      }
       document.getElementById('ref').textContent = ref;
       document.getElementById('box').classList.add('sent');
     } catch (err) {
