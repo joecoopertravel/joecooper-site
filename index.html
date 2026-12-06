@@ -1010,10 +1010,16 @@
   <div class="wrap">
     <nav>
       <a class="logo" href="#">Joe <span>Cooper</span><small>Business Class Travel</small></a>
+      <!-- Joe, 2026-12-06: "remove the picture entirely, get a nice menu instead, with book / beat price / promos / reviews" -->
       <div class="nav-links">
-        <a href="#how">How it works</a>
-        <a href="#about" hidden>About</a>
+        <button type="button" class="nav-book" data-open-quote>Book</button>
+        <a href="#beat">Beat my price</a>
+        <a href="#promos">Promos</a>
         <a href="#reviews">Reviews</a>
+        <!-- Joe, 2026-12-06: "add tabs for corporate travel and travel agents partner" (existing pages) -->
+        <a href="companies.html">Corporate travel</a>
+        <a href="agents.html">Agent partners</a>
+        <a href="#about" hidden>About</a>
       </div>
       <a class="call" href="tel:+16305665249"><small>Speak with Joe</small><strong>(630) 566-5249</strong></a>
     </nav>
@@ -1054,6 +1060,34 @@
     <div><strong>1 hour</strong>to get your options</div>
   </div>
 </div>
+
+<!-- Promos (Joe, 2026-12-06): "$300 coupon code JOE2027 ... all routes qualify as long as US to worldwide or back". Menu link "Promos". -->
+<section id="promos" class="center promos" aria-label="Promotions">
+  <div class="wrap">
+    <div class="eyebrow reveal">Promos</div>
+    <h2 class="reveal">Joe's <em>$300 coupon</em></h2>
+    <div class="pr-grid">
+      <div class="pr-card pr-main reveal">
+        <div class="pr-amt">$300 <span>off</span></div>
+        <p class="pr-what">Any business class or premium economy trip from the US to anywhere in the world, or back to the US.</p>
+        <p class="pr-code">Code <b>JOE2027</b> · added automatically when you ask through this website</p>
+        <button type="button" class="pr-btn" data-open-quote data-promo="JOE2027">Get my $300 off &rarr;</button>
+      </div>
+      <div class="pr-card reveal">
+        <div class="pr-ico" aria-hidden="true">💸</div>
+        <h3>Found a price already?</h3>
+        <p class="pr-what">Send Joe the price you found on the airline's website or anywhere else. He'll try to beat it, and tell you honestly if he can't.</p>
+        <a class="pr-btn pr-ghost" href="#beat">Beat my price &rarr;</a>
+      </div>
+      <div class="pr-card reveal">
+        <div class="pr-ico" aria-hidden="true">📞</div>
+        <h3>Prefer to talk?</h3>
+        <p class="pr-what">Call Joe and tell him your trip. No forms, no apps.</p>
+        <a class="pr-btn pr-ghost" href="tel:+16305665249">Call (630) 566-5249</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 
 
@@ -1348,6 +1382,62 @@
 </div>
 
 <!-- ================= QUOTE MODAL ================= -->
+<!-- Simple request form (Joe, 2026-12-06: "more user friendly, it's aimed for older people who don't excell in tech"):
+     big text, plain questions, no calendars or pop-up lists, a big call button. Same lead channels as the detailed form. -->
+<div class="smodal" id="simpleModal" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden>
+  <div class="sbox" id="sBox">
+    <button class="s-x" type="button" aria-label="Close">&times;</button>
+    <form id="simpleForm" novalidate>
+      <h3 id="sTitle">Tell Joe about your trip</h3>
+      <p class="s-sub">Just a few simple questions. No payment, no account. Joe replies personally, usually within 1 hour.</p>
+      <a class="s-call" href="tel:+16305665249">📞 Rather talk? Call Joe: (630) 566-5249</a>
+      <p class="s-or">or fill in this short form:</p>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <label for="sFrom">Where are you flying from?</label>
+      <input id="sFrom" name="from" placeholder="City, for example Chicago" autocomplete="off" maxlength="80">
+      <label for="sTo">Where would you like to go?</label>
+      <input id="sTo" name="to" placeholder="City, for example London" autocomplete="off" maxlength="80">
+      <div class="s-row">
+        <div><label for="sDep">Leaving around</label><input id="sDep" name="depart" placeholder="For example March 10" autocomplete="off" maxlength="60"></div>
+        <div><label for="sRet">Coming back around</label><input id="sRet" name="return" placeholder="For example March 24" autocomplete="off" maxlength="60"></div>
+      </div>
+      <label>How many travellers?</label>
+      <div class="s-chips" role="radiogroup" aria-label="How many travellers">
+        <label><input type="radio" name="travelers" value="1"><span>1</span></label>
+        <label><input type="radio" name="travelers" value="2" checked><span>2</span></label>
+        <label><input type="radio" name="travelers" value="3"><span>3</span></label>
+        <label><input type="radio" name="travelers" value="4"><span>4</span></label>
+        <label><input type="radio" name="travelers" value="5"><span>5</span></label>
+        <label><input type="radio" name="travelers" value="6+"><span>6+</span></label>
+      </div>
+      <label>Which cabin?</label>
+      <div class="s-chips" role="radiogroup" aria-label="Cabin">
+        <label><input type="radio" name="cabin" value="Business" checked><span>Business</span></label>
+        <label><input type="radio" name="cabin" value="Premium economy"><span>Premium economy</span></label>
+        <label><input type="radio" name="cabin" value="First"><span>First</span></label>
+      </div>
+      <label for="sName">Your name</label>
+      <input id="sName" name="name" autocomplete="name" maxlength="80">
+      <div class="s-row">
+        <div><label for="sPhone">Your phone</label><input id="sPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567"></div>
+        <div><label for="sEmail">Your email</label><input id="sEmail" name="email" type="email" autocomplete="email" maxlength="120"></div>
+      </div>
+      <p class="s-coupon">🎁 Your <b>$300 coupon JOE2027</b> is added automatically for trips from or to the US.</p>
+      <p class="s-msg" id="sMsg" role="alert"></p>
+      <button class="s-send" type="submit">Send my request</button>
+      <p class="s-fine">Joe will call or email you about this trip only. See the <a href="#privacy">privacy note</a>.</p>
+      <button type="button" class="s-detail" id="sDetail">Prefer the detailed form with calendars?</button>
+    </form>
+    <div class="s-done">
+      <div class="s-tick" aria-hidden="true">✅</div>
+      <h3>Thank you<span id="sDoneName"></span>!</h3>
+      <p class="s-sub">Joe has your request (reference <b id="sRef"></b>) and will call or email you, usually within 1 hour.</p>
+      <a class="s-call" href="tel:+16305665249">📞 Urgent? Call Joe: (630) 566-5249</a>
+      <button type="button" class="s-send s-close2">Close</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="qTitle" hidden>
   <div class="sheet" id="sheet">
     <div class="sheet-head">
@@ -1469,7 +1559,14 @@
   const msg = document.getElementById('formMsg');
   let lastFocus = null;
 
+  // Joe, 2026-12-06: "get the requesting quotes process more user friendly, it's aimed for older people who don't excel in tech".
+  // Every "Request a quote" / "Book" button now opens the simple request form (#simpleModal, script at the end of the page);
+  // the detailed form stays available from a link inside it.
   function openQuote(btn) {
+    if (window.openSimple) return window.openSimple(btn);
+    return openQuoteDetailed(btn);
+  }
+  function openQuoteDetailed(btn) {
     lastFocus = btn;
     if (sheet.classList.contains('sent')) { sheet.classList.remove('sent'); form.reset(); resetDates(); syncTrip(); }
     if (btn && btn.dataset.from) form.from.value = btn.dataset.from;
@@ -1591,7 +1688,8 @@
       // Joe, 2026-11-29: the British Airways deal (any BA destination, trips back by Jan 31) is the main banner from Dec 1;
       // SANTA150 is its second line in December. To bring back the Christmas banner, put the xmas line back first.
       // Joe, 2026-12-06: the same banner now carries the $300 coupon JOE2027 (no more BA promo). Key 'ba' kept for the stats.
-      { el: document.getElementById('baBanner'), on: true, key: 'ba' },
+      // Joe, 2026-12-06 later: "remove the picture entirely, get a nice menu instead" -> banner off; JOE2027 lives in the menu (Promos).
+      { el: document.getElementById('baBanner'), on: false, key: 'ba' },
       { el: document.getElementById('xmasBanner'), on: false, key: 'xmas' }
     ];
     const b = banners.find(x => x.on);
@@ -1654,8 +1752,8 @@
         const d = new Date(), p2 = n => String(n).padStart(2, '0');
         const ref = 'BA-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
         const fields = isBa
-          ? { reference: ref, from: 'See trip', to: 'See trip', trip: 'See trip', travelers: '?', cabin: 'Business or premium economy',
-              depart: 'See trip', name: 'JOE2027 coupon lead', email, phone: phone || '(not given)', promo: 'JOE2027 ($300 off selected routes)',
+          ? { reference: ref, from: '?', to: '?', trip: 'See notes', travelers: '?', cabin: 'Business or premium economy',
+              depart: '?', name: 'JOE2027 coupon lead', email, phone: phone || '(not given)', promo: 'JOE2027 ($300 off selected routes)',
               notes: `✈️ TRIP: ${trip} · 🎟 JOE2027 $300 coupon (website banner, short form): email them the fare${phone ? ' or call' : ''}` }
           : { reference: ref, from: 'Any US city', to: 'London / Dublin / Europe (BA promo)', trip: 'Round trip', travelers: '?', cabin: 'Business',
               depart: 'Flexible, back by Jan 31', name: 'BA promo lead', email, phone: phone || '(not given)', promo: 'THANKS500 ($500 off BA business, book by Nov 30)',
@@ -2186,7 +2284,8 @@
       document.querySelectorAll('.hero, .how, .final').forEach(s => io2.observe(s));
     }
 
-    if (!reduce && matchMedia('(hover:hover)').matches) {
+    // Joe, 2026-12-06: "remove the light arround the coursor" -> cursor glow off.
+    if (false && !reduce && matchMedia('(hover:hover)').matches) {
       const glow = document.createElement('div'); glow.className = 'cursor-glow'; document.body.appendChild(glow);
       let gx = 0, gy = 0, tx = 0, ty = 0, raf = 0;
       const loop = () => { gx += (tx - gx) * 0.15; gy += (ty - gy) * 0.15; glow.style.transform = `translate(${gx}px,${gy}px)`;
@@ -2922,6 +3021,152 @@
         open.parentNode.after(thanks); grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) { msg.textContent = err.message; }
       finally { send.disabled = false; send.textContent = 'Post my review'; }
+    });
+  })();
+</script>
+<style>
+  /* 2026-12-06 (Joe): one solid menu bar that never changes colour while scrolling ("doesn't look good how the colors change"),
+     menu Book / Beat my price / Promos / Reviews / Corporate travel / Agent partners, no cursor glow, Promos section, simple request form. */
+  header,header.solid{background:var(--navy);box-shadow:0 1px 0 rgba(212,168,83,.45)}
+  header nav,header.solid nav{padding:14px 0}
+  .hero{padding-top:84px}
+  .hero .frame{top:calc(84px + clamp(12px,2.2vw,28px))}
+  .nav-links{gap:26px}
+  .nav-links a{font-size:15.5px;color:#e6eaf0;font-weight:500;white-space:nowrap}
+  .nav-links a:hover{color:var(--gold-2)}
+  .nav-book{border:0;cursor:pointer;background:var(--gold);color:var(--navy);font:600 15.5px Inter,sans-serif;padding:10px 24px;border-radius:40px;white-space:nowrap}
+  .nav-book:hover{background:var(--gold-2)}
+  .cursor-glow{display:none !important}
+  @media(max-width:1100px){.nav-links{gap:18px}.nav-links a{font-size:14.5px}.call small{display:none}}
+  @media(max-width:960px){
+    nav{flex-wrap:wrap;row-gap:10px}
+    .nav-links{display:flex;order:3;width:100%;flex-wrap:wrap;justify-content:center;gap:10px 18px;padding-top:10px;border-top:1px solid rgba(212,168,83,.25)}
+    .nav-links a{font-size:15px}
+    .nav-book{padding:7px 18px;font-size:15px}
+    .hero{padding-top:150px}
+    .hero .frame{top:150px}
+  }
+  @media(max-width:600px){.nav-links{gap:8px 14px}.nav-links a{font-size:14px}.hero{padding-top:170px}.hero .frame{top:172px}}
+
+  .promos{background:linear-gradient(180deg,var(--navy-2),var(--navy));color:#fff;padding:90px 0;scroll-margin-top:90px}
+  .promos h2{color:#fff}
+  .pr-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px;margin-top:34px;text-align:left}
+  .pr-card{background:rgba(255,255,255,.04);border:1px solid rgba(212,168,83,.28);border-radius:14px;padding:30px 28px;display:flex;flex-direction:column;gap:12px}
+  .pr-main{background:linear-gradient(160deg,#1a2f52,#0f1f36);border-color:rgba(212,168,83,.65)}
+  .pr-amt{font:600 64px/1 Oswald,sans-serif;color:var(--gold-2)}
+  .pr-amt span{font-size:30px;color:#fff;margin-left:6px}
+  .pr-card h3{font:500 27px/1.15 "Cormorant Garamond",Georgia,serif;text-transform:none;color:#fff}
+  .pr-ico{font-size:34px;line-height:1}
+  .pr-what{font-size:17px;color:#dbe3ec;line-height:1.55}
+  .pr-code{font-size:15px;color:#b9c6d6}
+  .pr-code b{color:var(--gold-2);letter-spacing:.12em;border:1px dashed var(--gold-2);padding:2px 8px;border-radius:4px}
+  .pr-btn{margin-top:auto;align-self:flex-start;border:0;cursor:pointer;background:var(--gold);color:var(--navy);font:600 17px Inter,sans-serif;padding:15px 28px;border-radius:40px;text-decoration:none}
+  .pr-btn:hover{background:var(--gold-2)}
+  .pr-btn.pr-ghost{background:transparent;color:#fff;border:1px solid rgba(212,168,83,.7)}
+  .pr-btn.pr-ghost:hover{background:rgba(212,168,83,.15)}
+  #beat,#reviews{scroll-margin-top:90px}
+  @media(max-width:900px){.pr-grid{grid-template-columns:1fr}.promos{scroll-margin-top:160px}#beat,#reviews{scroll-margin-top:160px}}
+
+  .smodal{position:fixed;inset:0;z-index:90;background:rgba(5,12,22,.72);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:28px 14px}
+  .smodal[hidden]{display:none}
+  .sbox{position:relative;background:#fff;color:var(--ink);width:100%;max-width:640px;border-radius:16px;padding:34px 34px 26px;box-shadow:0 30px 80px rgba(0,0,0,.45);font-size:18px;margin:auto 0}
+  .sbox h3{font:500 34px/1.15 "Cormorant Garamond",Georgia,serif;text-transform:none;color:var(--navy);margin:0 30px 6px 0}
+  .sbox .s-sub{color:#4b5563;font-size:17px;margin-bottom:16px}
+  .s-call{display:flex;align-items:center;justify-content:center;gap:10px;background:#1f7a4d;color:#fff !important;text-decoration:none;font:600 19px Inter,sans-serif;padding:15px;border-radius:12px}
+  .s-call:hover{background:#18653f}
+  .s-or{text-align:center;color:#6b7280;font-size:16px;margin:14px 0 2px}
+  .sbox label{display:block;font-weight:600;font-size:18px;color:var(--navy);margin:16px 0 6px}
+  .sbox input{width:100%;font:18px Inter,sans-serif;padding:14px 16px;border:2px solid #cfd6df;border-radius:10px;color:var(--ink);background:#fff}
+  .sbox input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,168,83,.2)}
+  .s-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .s-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .s-chips label{margin:0;font-weight:500;position:relative}
+  .s-chips input{position:absolute;opacity:0;width:1px;height:1px}
+  .s-chips span{display:inline-block;min-width:58px;text-align:center;padding:12px 18px;border:2px solid #cfd6df;border-radius:10px;font-size:18px;cursor:pointer;background:#fff;color:var(--ink)}
+  .s-chips input:checked+span{border-color:var(--gold);background:#fbf3e1;font-weight:700;color:var(--navy)}
+  .s-chips input:focus-visible+span{outline:3px solid var(--gold-2);outline-offset:2px}
+  .s-coupon{margin-top:18px;background:#fbf3e1;border:1px solid #ecd9a8;border-radius:10px;padding:12px 14px;font-size:16px;color:#5a4a26}
+  .s-send{width:100%;margin-top:18px;border:0;cursor:pointer;background:var(--gold);color:var(--navy);font:700 21px Inter,sans-serif;padding:18px;border-radius:12px}
+  .s-send:hover{background:var(--gold-2)}
+  .s-send:disabled{opacity:.6;cursor:wait}
+  .s-msg{color:#b42318;font-size:17px;margin-top:12px;font-weight:600}
+  .s-msg:empty{display:none}
+  .s-x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:36px;line-height:1;color:#5d6675;cursor:pointer;padding:4px 10px}
+  .s-fine{font-size:14px;color:#6b7280;margin-top:14px;text-align:center}
+  .s-detail{display:block;margin:10px auto 0;background:none;border:0;color:#6b7280;text-decoration:underline;font:15px Inter,sans-serif;cursor:pointer}
+  .s-done{display:none;text-align:center;padding:10px 0}
+  .s-done .s-call{margin-top:6px}
+  .sbox.sent form{display:none}
+  .sbox.sent .s-done{display:block}
+  .s-tick{font-size:54px;line-height:1;margin-bottom:10px}
+  @media(max-width:600px){.sbox{padding:26px 18px 22px}.s-row{grid-template-columns:1fr;gap:0}.sbox h3{font-size:28px}.s-chips span{padding:11px 14px}}
+</style>
+<script>
+  // Simple request form (see #simpleModal). openQuote() in the main script calls window.openSimple when it exists.
+  (function () {
+    const m = document.getElementById('simpleModal'); if (!m) return;
+    const box = document.getElementById('sBox'), f = document.getElementById('simpleForm'), smsg = document.getElementById('sMsg'), sbtn = f.querySelector('.s-send');
+    let last = null;
+    const close = () => {
+      m.hidden = true; document.body.classList.remove('modal-open');
+      if (!box.classList.contains('sent')) track('simple_closed_unsent');
+      if (last && last.focus) { try { last.focus({ preventScroll: true }); } catch (e) {} }
+    };
+    window.openSimple = btn => {
+      last = btn;
+      if (box.classList.contains('sent')) { box.classList.remove('sent'); f.reset(); }
+      smsg.textContent = '';
+      if (btn && btn.dataset) {
+        if (btn.dataset.from) f.from.value = btn.dataset.from;
+        if (btn.dataset.to) f.to.value = btn.dataset.to;
+        if ('pe' in btn.dataset) f.cabin.value = 'Premium economy';
+      }
+      track('quote_open'); track('simple_open');
+      m.hidden = false; document.body.classList.add('modal-open'); m.scrollTop = 0;
+      setTimeout(() => { try { (f.from.value ? (f.to.value ? f.depart : f.to) : f.from).focus({ preventScroll: true }); } catch (e) {} }, 80);
+    };
+    m.addEventListener('click', e => {
+      if (e.target === m || e.target.closest('.s-x') || e.target.closest('.s-close2') || e.target.closest('a[href="#privacy"]')) close();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
+    document.getElementById('sDetail').addEventListener('click', () => {
+      const b = last; close(); track('simple_to_detailed');
+      if (typeof loadAirports === 'function') { try { loadAirports(); } catch (e) {} }
+      openQuoteDetailed(b && b.dataset ? b : null);
+    });
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = k => ((f.elements[k] && f.elements[k].value) || '').trim();
+      const from = v('from'), to = v('to'), dep = v('depart'), ret = v('return'), name = v('name'), phone = v('phone'), email = v('email');
+      const pax = f.travelers.value || '?', cabin = f.cabin.value || 'Business';
+      const need = (t, el) => { smsg.textContent = t; el.focus(); };
+      if (from.length < 2) return need('Please tell Joe where you are flying from.', f.from);
+      if (to.length < 2) return need('Please tell Joe where you would like to go.', f.to);
+      if (dep.length < 2) return need('Please tell Joe roughly when you would like to leave (a month is fine).', f.depart);
+      if (name.length < 2) return need('Please tell Joe your name.', f.name);
+      if (phone.replace(/\D/g, '').length < 7) return need('Please enter your phone number, so Joe can call you.', f.phone);
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email) || /@(example|test|email|domain)\.(com|org|net)$|^(you|test|asdf|abc)@|@joe\.joe$/i.test(email)) return need('Please enter your email address, so Joe can send you the prices.', f.email);
+      if (f.website.value) { box.classList.add('sent'); return; }   // bot
+      smsg.textContent = ''; sbtn.disabled = true; sbtn.textContent = 'Sending…';
+      const d = new Date(), p2 = n => String(n).padStart(2, '0');
+      const ref = 'JC-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
+      const fields = {
+        reference: ref, trip: /one.?way/i.test(ret) ? 'One way' : (ret ? 'Round trip' : '?'), from, to, depart: dep, return: ret || '(not given)',
+        travelers: pax, cabin, name, email, phone, promo: 'JOE2027 ($300 off, US to/from anywhere)',
+        notes: '📝 Simple form · 🎟 JOE2027 $300 coupon' + (last && last.dataset && last.dataset.promo ? ' (clicked in Promos)' : '')
+      };
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject: `New inquiry ${ref} · ${name} · ${from} → ${to} (${pax} pax, ${cabin})`, from_name: 'joecooper.travel', replyto: email }, fields)) });
+        const j = await r.json(); if (!j.success) throw new Error('web3forms');
+        fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields), keepalive: true }).catch(() => {});
+        track('quote_sent'); track('simple_sent'); flushEv();
+        document.getElementById('sRef').textContent = ref;
+        document.getElementById('sDoneName').textContent = ', ' + name.split(/\s+/)[0];
+        box.classList.add('sent'); m.scrollTop = 0;
+      } catch (err) {
+        smsg.textContent = 'Sorry, something went wrong. Please call Joe at (630) 566-5249.';
+      } finally { sbtn.disabled = false; sbtn.textContent = 'Send my request'; }
     });
   })();
 </script>
