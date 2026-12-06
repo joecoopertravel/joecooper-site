@@ -3017,7 +3017,7 @@
         if (!res.ok || !out.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
         if (out.review) { out.review._new = true; all.unshift(out.review); shown = Math.max(shown, 6); render(); }
         form.reset(); form.hidden = true; open.hidden = true;   // the worker counts review_sent itself
-        const thanks = document.createElement('p'); thanks.className = 'rv-empty'; thanks.textContent = 'Thank you! Your review is live.';
+        const thanks = document.createElement('p'); thanks.className = 'rv-empty'; thanks.textContent = out.held ? 'Thank you! Your review will appear on the site after a quick check.' : 'Thank you! Your review is live.';
         open.parentNode.after(thanks); grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) { msg.textContent = err.message; }
       finally { send.disabled = false; send.textContent = 'Post my review'; }
