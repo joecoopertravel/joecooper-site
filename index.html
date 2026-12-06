@@ -1697,7 +1697,9 @@
   // form (when the banner is on) with the city filled in; otherwise the quote window with the destination.
   (function () {
     const sec = document.getElementById('winterDeals');
-    if (!sec || true) return;   // Joe, 2026-12-06: "no more BA promo on the website" (BA city fares off; fare alerts back)
+    // Joe, 2026-12-06: "no more BA promo on the website": the BA city fares are hidden for normal visitors (fare alerts back).
+    // Only people who click the #winterDeals link in the BA emails (L2, N3) still see the fares those emails promised.
+    if (!sec || today > '2027-01-24' || location.hash !== '#winterDeals') return;
     sec.hidden = false;
     const al = document.getElementById('alerts'); if (al) al.hidden = true;
     // Direct link joecooper.travel/#winterDeals (for emails): the section is shown by this script, so scroll to it once visible.
