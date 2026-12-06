@@ -738,6 +738,20 @@
   .beat-note a,.alert-card .ok a{color:var(--gold-2)}
   .alert-card.sent .beat-form,.alert-card.sent .beat-note,.alert-card.sent .beat-proof{display:none}
   @media(max-width:700px){.beat-form{grid-template-columns:1fr}}
+  /* screenshot upload (2026-12-06) */
+  .beat-form label.shot-drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 18px;border:2px dashed rgba(212,168,83,.7);border-radius:12px;
+    background:rgba(212,168,83,.07);cursor:pointer;text-align:center;text-transform:none;letter-spacing:0;color:#fff;margin:0;transition:background .2s,border-color .2s}
+  .beat-form label.shot-drop:hover,.beat-form label.shot-drop.drag{background:rgba(212,168,83,.16);border-color:var(--gold-2)}
+  .shot-drop .shot-ico{font-size:38px;line-height:1}
+  .shot-drop b{font-size:18px;font-weight:600;color:#fff}
+  .shot-drop small{font-size:14.5px;color:#b9c6d6;max-width:520px}
+  .shot-drop img{max-width:100%;max-height:300px;border-radius:8px;margin-top:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .shot-drop.has b{color:var(--gold-2)}
+  .beat-form .shot-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .shot-how{margin-top:10px;font-size:14.5px;color:#c9d3df}
+  .shot-how summary{cursor:pointer;color:var(--gold-2);font-weight:600}
+  .shot-how p{margin-top:8px;line-height:1.6}
+  .beat-form label i{text-transform:none;letter-spacing:0;font-style:normal;color:#8696a8}
   /* "not ready yet?" nudge after someone closes the request window without sending */
   /* fare-alert banner: slides in from the left side */
   .nudge{position:fixed;left:24px;bottom:24px;z-index:45;width:300px;max-width:calc(100% - 32px);transform:translateX(calc(-100% - 40px));
@@ -1121,20 +1135,34 @@
   <div class="wrap">
     <div class="alert-card reveal" id="beatCard">
       <div class="bell" aria-hidden="true">💸</div>
-      <div class="eyebrow">Already have a quote or booking?</div>
-      <h2>Send it to Joe. <em>He'll try to beat it.</em></h2>
-      <p class="lead">Business class, premium economy or first, on any airline. Paste your booking or quote below and Joe checks it within a few hours. If he can't beat it, he'll tell you honestly.</p>
+      <div class="eyebrow">Found a price already?</div>
+      <h2>Show Joe the price. <em>He'll try to beat it.</em></h2>
+      <p class="lead">Found a flight on the airline's website or anywhere else? Send Joe a screenshot, or a phone photo of the screen, showing the flights and the price. He checks the same flights and replies within a few hours. If he can't beat it, he'll tell you honestly.</p>
       <p class="beat-proof">Recently: a refundable business class booking for two to Munich. Joe beat it, and the client rebooked the same evening.</p>
+      <!-- Joe, 2026-12-06: "make it easy for users to do and add a printscreen of the flight they found ... make sure I see the itinerary and price".
+           The picture goes to the worker (/beat): kept privately, sent to Joe's Telegram; the email to sales@ carries its link. -->
       <form class="beat-form" id="beatForm" novalidate>
         <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-        <div class="bk"><label for="bBooking">Your booking or quote</label><textarea id="bBooking" name="booking" maxlength="1500" placeholder="e.g. Delta business, Boston to Rome, Mar 10–24, 2 people, $9,840 total"></textarea></div>
+        <div class="bk">
+          <label class="shot-drop" id="shotDrop" for="bShot">
+            <input type="file" id="bShot" accept="image/*" class="shot-input">
+            <span class="shot-ico" aria-hidden="true">📷</span>
+            <b id="shotTitle">Add a screenshot or photo of the flight and price</b>
+            <small id="shotHint">Tap here to choose it. On a computer you can also drag it here, or press Ctrl+V to paste it.</small>
+            <img id="shotPrev" alt="Your screenshot" hidden>
+          </label>
+          <details class="shot-how"><summary>How do I take a screenshot?</summary>
+            <p><b>iPhone:</b> press the side button and the volume-up button together. <b>Android:</b> press the power and volume-down buttons together. <b>Windows:</b> press the Windows key + Shift + S, then select the area. <b>Mac:</b> press Shift + Command + 4, then select the area. Or simply take a photo of the screen with your phone.</p>
+          </details>
+        </div>
+        <div class="bk"><label for="bBooking">Or type it: airline, cities, dates, travellers and price <i>(not needed if you added a screenshot)</i></label><textarea id="bBooking" name="booking" maxlength="1500" placeholder="e.g. Delta business, Boston to Rome, Mar 10–24, 2 people, $9,840 total"></textarea></div>
         <div><label for="bName">Name</label><input id="bName" name="name" autocomplete="name" maxlength="80" placeholder="Your name"></div>
         <div><label for="bEmail">Email</label><input id="bEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="Your email"></div>
         <div><label for="bPhone">Phone</label><input id="bPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567"></div>
         <button class="btn btn-gold" type="submit">Beat my price &rarr;</button>
       </form>
       <p class="err" id="beatMsg" role="alert"></p>
-      <p class="beat-note">Prefer email? Forward your booking to <a href="mailto:sales@joecooper.travel?subject=Beat%20my%20booking">sales@joecooper.travel</a>.</p>
+      <p class="beat-note">No screenshot? Forward the airline's email to <a href="mailto:sales@joecooper.travel?subject=Beat%20my%20price">sales@joecooper.travel</a>, or call Joe and read it to him: <a href="tel:+16305665249">(630) 566-5249</a>.</p>
       <p class="ok" id="beatOk"><b>Thank you!</b> Joe is checking your booking and will reply within a few hours. Urgent? Call <a href="tel:+16305665249">(630) 566-5249</a>.</p>
     </div>
   </div>
@@ -2945,10 +2973,46 @@
     const card = document.getElementById('beatCard'), f = document.getElementById('beatForm'), msg = document.getElementById('beatMsg');
     const btn = f.querySelector('button[type=submit]'), label = btn.innerHTML;
     f.addEventListener('focusin', () => track('beat_start'), { once: true });
+
+    // Screenshot: choose (tap), drag & drop, or paste (Ctrl+V). Big pictures are shrunk in the browser (max 2600 px, JPEG) so they send fast.
+    let shot = null;
+    const drop = document.getElementById('shotDrop'), inp = document.getElementById('bShot'), prev = document.getElementById('shotPrev');
+    const shrink = file => new Promise(res => {
+      if (!/^image\/(jpeg|png|webp)$/i.test(file.type) || (file.size < 2.5e6)) return res(file);
+      const url = URL.createObjectURL(file), im = new Image();
+      im.onload = () => {
+        const sc = Math.min(1, 2600 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob(b => res(b && b.size < file.size ? new File([b], 'screenshot.jpg', { type: 'image/jpeg' }) : file), 'image/jpeg', 0.88);
+      };
+      im.onerror = () => { URL.revokeObjectURL(url); res(file); };
+      im.src = url;
+    });
+    const setShot = async file => {
+      if (!file || !/^image\//i.test(file.type)) { msg.textContent = 'Please choose a picture: a screenshot or a photo of the screen.'; return; }
+      msg.textContent = ''; shot = await shrink(file);
+      if (shot.size > 9.5e6) { shot = null; msg.textContent = 'That picture is too large. Please try a smaller screenshot.'; return; }
+      prev.src = URL.createObjectURL(shot); prev.hidden = false; drop.classList.add('has');
+      document.getElementById('shotTitle').textContent = '✅ Screenshot added';
+      document.getElementById('shotHint').textContent = 'Tap here to change it.';
+      track('beat_shot_added');
+    };
+    inp.addEventListener('change', () => { if (inp.files[0]) setShot(inp.files[0]); });
+    ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('drag'); }));
+    ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('drag'); }));
+    drop.addEventListener('drop', e => { const fl = e.dataTransfer && e.dataTransfer.files[0]; if (fl) setShot(fl); });
+    document.addEventListener('paste', e => {
+      const it = [...((e.clipboardData && e.clipboardData.items) || [])].find(i => i.type.startsWith('image/'));
+      if (!it) return;
+      const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;   // only while the section is on screen
+      e.preventDefault(); setShot(it.getAsFile());
+    });
+
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const booking = f.booking.value.trim(), name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim();
-      if (booking.length < 10) { msg.textContent = 'Please paste your booking or quote: airline, route, dates, travellers and price.'; f.booking.focus(); return; }
+      if (!shot && booking.length < 10) { msg.textContent = 'Please add a screenshot of the flight and price, or type the airline, cities, dates and price.'; drop.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email) || /@(example|test|email|domain)\.(com|org|net)$|^(you|test|asdf|abc|name)@|@joe\.joe$/i.test(email)) { msg.textContent = 'Please enter your real email, so Joe can send you his price.'; f.email.focus(); return; }
       if (phone.replace(/\D/g, '').length < 7) { msg.textContent = 'Please enter your phone number, so Joe can reach you quickly.'; f.phone.focus(); return; }
       if (f.website.value) { card.classList.add('sent'); return; }   // bot
@@ -2956,14 +3020,28 @@
       const d = new Date(), p2 = n => String(n).padStart(2, '0');
       const ref = 'BB-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
       const one = booking.replace(/\s+/g, ' ').replace(/·/g, '-');
+      // 1) The screenshot goes to the worker first (Telegram photo + private link). If that fails, the request still goes by email.
+      let img = '';
+      if (shot) {
+        try {
+          const fd = new FormData();
+          fd.append('shot', shot, shot.name || 'screenshot.jpg'); fd.append('reference', ref); fd.append('name', name); fd.append('email', email); fd.append('phone', phone); fd.append('booking', booking);
+          const ur = await fetch('https://joecooper-leads.sales-41f.workers.dev/beat', { method: 'POST', body: fd });
+          const uj = await ur.json(); if (uj.ok && uj.img) img = uj.img; else if (uj.error && ur.status !== 503) { msg.textContent = uj.error; btn.disabled = false; btn.innerHTML = label; return; }
+        } catch (err) {}
+      }
       // "Website lead" as the name when none is given: the follow-up email then says "Hi," instead of a wrong first name.
+      // With a screenshot the notes say SCREENSHOT, so the reply watcher does not email the client asking for trip details.
       const fields = { reference: ref, from: '?', to: '?', trip: 'Beat my booking', travelers: '?', cabin: 'See their booking', depart: '',
-        name: name || 'Website lead', email, phone, notes: `✈️ TRIP: ${one} · 💸 BEAT MY BOOKING (website): compare and send a better price, or call` };
+        name: name || 'Website lead', email, phone,
+        notes: (shot ? `🖼 SCREENSHOT of the flight and price: ${img || '(upload failed, ask the client to email it)'}` + (one ? ` · ✈️ TRIP: ${one}` : '') : `✈️ TRIP: ${one}`) + ' · 💸 BEAT MY BOOKING (website): compare and send a better price, or call' };
+      if (img) fields.screenshot = img;
       try {
         const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject: `Fare request ${ref} · Beat my booking · ${one.slice(0, 60)}`, from_name: 'joecooper.travel', replyto: email }, fields)) });
+          body: JSON.stringify(Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject: `Fare request ${ref} · Beat my booking · ${shot ? 'screenshot' : ''}${one ? ' ' + one.slice(0, 60) : ''}`, from_name: 'joecooper.travel', replyto: email }, fields)) });
         const j = await r.json(); if (!j.success) throw new Error('web3forms');
-        fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields), keepalive: true }).catch(() => {});
+        // Telegram text alert only when no picture reached Telegram (the worker already sent the photo with the details).
+        if (!img) fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields), keepalive: true }).catch(() => {});
         track('beat_sent'); flushEv();
         card.classList.add('sent');
       } catch { msg.textContent = 'Something went wrong. Please call (630) 566-5249 or email sales@joecooper.travel.'; }
