@@ -1088,7 +1088,7 @@
       <div class="pr-card pr-main reveal">
         <p class="pr-tag">Joe's coupon</p>
         <div class="pr-amt">$300 <span>off</span></div>
-        <p class="pr-what">Any business class or premium economy trip from the US to anywhere in the world, or back to the US.</p>
+        <p class="pr-what">Any business class trip from the US to anywhere in the world, or back to the US. Premium economy: $100 off.</p>
         <p class="pr-code">Code <b>JOE2027</b> · added automatically when you ask through this website</p>
         <button type="button" class="pr-btn" data-open-quote data-promo="JOE2027">Get my $300 off &rarr;</button>
       </div>
@@ -1110,7 +1110,7 @@
         <p class="pr-tag">Europe</p>
         <div class="pr-amt pr-word">Premium economy</div>
         <p class="pr-what">A wider seat, more legroom and better meals, for much less than business class. Joe has especially good premium economy fares from the US to Europe right now.</p>
-        <p class="pr-code">Your <b>JOE2027</b> $300 coupon applies too</p>
+        <p class="pr-code"><b>$100 off</b> with your coupon <b>JOE2027</b></p>
         <button type="button" class="pr-btn" data-open-quote data-to="Europe" data-pe data-promo="Europe premium economy">Get Europe fares &rarr;</button>
       </div>
       <div class="pr-card pr-main reveal" data-until="2026-12-31">
@@ -1124,7 +1124,7 @@
         <p class="pr-tag">Early booking</p>
         <div class="pr-amt">2027</div>
         <p class="pr-what">Spring, summer or Christmas 2027? The best business class seats and fares go first. Tell Joe your dates now. He watches the prices and tells you when it's the right moment to book.</p>
-        <p class="pr-code">Your <b>JOE2027</b> $300 coupon applies for trips from or to the US</p>
+        <p class="pr-code">Your coupon <b>JOE2027</b> applies for trips from or to the US</p>
         <button type="button" class="pr-btn" data-open-quote data-promo="Early booking 2027">Plan my 2027 trip &rarr;</button>
       </div>
     </div>
@@ -1488,7 +1488,7 @@
         <div><label for="sPhone">Your phone</label><input id="sPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567"></div>
         <div><label for="sEmail">Your email</label><input id="sEmail" name="email" type="email" autocomplete="email" maxlength="120"></div>
       </div>
-      <p class="s-coupon">🎁 Your <b>$300 coupon JOE2027</b> is added automatically for trips from or to the US.</p>
+      <p class="s-coupon">🎁 Your coupon <b>JOE2027</b> ($300 off business class, $100 off premium economy) is added automatically for trips from or to the US.</p>
       <p class="s-msg" id="sMsg" role="alert"></p>
       <button class="s-send" type="submit">Send my request</button>
       <p class="s-fine">Joe will call or email you about this trip only. See the <a href="#privacy">privacy note</a>.</p>
@@ -1527,6 +1527,27 @@
       <p class="s-sub">Joe will call you at <b id="cbDonePhone"></b>, usually within a few hours. Please keep your phone nearby.</p>
       <button type="button" class="s-send s-close2">Close</button>
     </div>
+  </div>
+</div>
+
+<!-- Email button (Joe 2026-12-06: "add here a button for email"), above the chat bubble. Opens "Email Joe": the address in big type,
+     plus mail app / Gmail / Outlook / copy, because a bare mailto link does nothing on computers without a mail app. -->
+<button type="button" class="em-btn" id="emBtn" aria-label="Email Joe">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+  <span class="tip">Email Joe</span>
+</button>
+<div class="smodal" id="emModal" role="dialog" aria-modal="true" aria-labelledby="emTitle" hidden>
+  <div class="sbox embox">
+    <button class="s-x" type="button" aria-label="Close">&times;</button>
+    <h3 id="emTitle">Email <em>Joe</em></h3>
+    <p class="s-sub">Write to Joe at:</p>
+    <div class="em-addr"><span id="emAddr">sales@joecooper.travel</span><button type="button" class="em-copy" id="emCopy">Copy</button></div>
+    <a class="s-send em-go" id="emMail" href="mailto:sales@joecooper.travel?subject=Trip%20request">✉️ Open my email app</a>
+    <div class="em-web">
+      <a id="emGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sales@joecooper.travel&amp;su=Trip%20request" target="_blank" rel="noopener">Write in Gmail</a>
+      <a id="emOutlook" href="https://outlook.live.com/mail/0/deeplink/compose?to=sales@joecooper.travel&amp;subject=Trip%20request" target="_blank" rel="noopener">Write in Outlook</a>
+    </div>
+    <p class="s-fine">Tell Joe where you'd fly from and to, your dates and how many are travelling. He replies personally, usually within a few hours.</p>
   </div>
 </div>
 
@@ -1822,7 +1843,7 @@
         tg.classList.add('santa');
         lead.querySelector('.balead-tag').textContent = '✈️ Code JOE2027 · $300 off';
         document.getElementById('baLeadTitle').innerHTML = '<b>$300 off</b> selected routes';
-        lead.querySelector('.balead-sub').innerHTML = 'Business class &amp; premium economy with code JOE2027.<br>Tell Joe your trip, and he\'ll send you the fare today and confirm your $300 off.';
+        lead.querySelector('.balead-sub').innerHTML = 'Business class with code JOE2027 (premium economy: $100 off).<br>Tell Joe your trip, and he\'ll send you the fare today and confirm your discount.';
         lbtn.textContent = btnText;
         lead.querySelector('.balead-ok').innerHTML = '<b>Thank you!</b><br>Joe will contact you shortly with your fare. Your code <b>JOE2027</b> is saved with your request.';
       }
@@ -3323,6 +3344,28 @@
   .sbox .ac-list .tx small{font-size:14px;color:#5d6675}
   .sbox .ac-list .code{font-size:15px}
   .sbox .ac-list li{padding:11px 12px}
+
+  /* ===== Email button + "Email Joe" (Joe 2026-12-06) ===== */
+  .em-btn{position:fixed;right:45px;bottom:215px;z-index:41;width:64px;height:64px;border-radius:50%;cursor:pointer;
+    background:var(--navy);color:var(--gold-2);border:2px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.35);
+    display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s;padding:0}
+  .em-btn:hover{transform:scale(1.07);background:#13243a}
+  .em-btn svg{width:30px;height:30px}
+  .em-btn .tip{position:absolute;right:78px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;background:var(--navy);color:#fff;
+    font:500 13px Inter,sans-serif;padding:8px 12px;border-radius:6px;border:1px solid rgba(212,168,83,.35);opacity:0;pointer-events:none;transition:.25s}
+  .em-btn:hover .tip,.em-btn:focus-visible .tip{opacity:1;transform:translateY(-50%)}
+  body.modal-open .em-btn{display:none}
+  @media(max-width:600px){.em-btn{right:16px;bottom:calc(140px + env(safe-area-inset-bottom));width:48px;height:48px}.em-btn svg{width:23px;height:23px}.em-btn .tip{display:none}}
+  .embox{max-width:520px}
+  .em-addr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;background:rgba(255,255,255,.06);border:2px solid rgba(212,168,83,.45);
+    border-radius:12px;padding:14px 16px;margin:4px 0 6px}
+  .em-addr span{font:600 clamp(19px,4.6vw,24px) Inter,sans-serif;color:#fff;word-break:break-all;user-select:all}
+  .em-copy{border:1px solid var(--gold);background:transparent;color:var(--gold-2);font:600 16px Inter,sans-serif;padding:9px 18px;border-radius:30px;cursor:pointer}
+  .em-copy:hover{background:rgba(212,168,83,.15)}
+  a.s-send.em-go{display:block;text-align:center;text-decoration:none}
+  .em-web{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .em-web a{display:block;text-align:center;text-decoration:none;color:#fff;border:2px solid rgba(212,168,83,.45);border-radius:12px;padding:13px 8px;font:600 17px Inter,sans-serif}
+  .em-web a:hover{border-color:var(--gold);background:rgba(212,168,83,.1)}
 </style>
 <script>
   // Simple request form (see #simpleModal). openQuote() in the main script calls window.openSimple when it exists.
@@ -3395,7 +3438,7 @@
       const pr = (last && last.dataset && last.dataset.promo) || '';
       const fields = {
         reference: ref, trip: /one.?way/i.test(ret) ? 'One way' : (ret ? 'Round trip' : '?'), from, to, depart: dep, return: ret || '(not given)',
-        travelers: pax, cabin, name, email, phone, promo: pr && pr !== 'JOE2027' ? `${pr} (clicked in Promos)` : 'JOE2027 ($300 off, US to/from anywhere)',
+        travelers: pax, cabin, name, email, phone, promo: pr && pr !== 'JOE2027' ? `${pr} (clicked in Promos)` : 'JOE2027 ($300 off business / $100 off premium economy, US to/from anywhere)',
         notes: '📝 Simple form · ' + (pr && pr !== 'JOE2027' ? `🏷 PROMO CLICKED: ${pr}` : '🎟 JOE2027 $300 coupon' + (pr ? ' (clicked in Promos)' : ''))
       };
       try {
@@ -3410,6 +3453,24 @@
       } catch (err) {
         smsg.textContent = 'Sorry, something went wrong. Please call Joe at (630) 566-5249.';
       } finally { sbtn.disabled = false; sbtn.textContent = 'Send my request'; }
+    });
+  })();
+
+  // "Email Joe" window (email button above the chat bubble).
+  (function () {
+    const m = document.getElementById('emModal'), b = document.getElementById('emBtn'); if (!m || !b) return;
+    const close = () => { m.hidden = true; document.body.classList.remove('modal-open'); try { b.focus({ preventScroll: true }); } catch (e) {} };
+    b.addEventListener('click', () => { m.hidden = false; document.body.classList.add('modal-open'); track('em_open'); });
+    m.addEventListener('click', e => { if (e.target === m || e.target.closest('.s-x')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
+    document.getElementById('emMail').addEventListener('click', () => { track('em_app'); flushEv(); });
+    document.getElementById('emGmail').addEventListener('click', () => { track('em_gmail'); flushEv(); });
+    document.getElementById('emOutlook').addEventListener('click', () => { track('em_outlook'); flushEv(); });
+    const cp = document.getElementById('emCopy');
+    cp.addEventListener('click', async () => {
+      const a = 'sales@joecooper.travel';
+      try { await navigator.clipboard.writeText(a); } catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('emAddr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); } catch (x) {} }
+      cp.textContent = 'Copied ✓'; track('em_copy'); setTimeout(() => { cp.textContent = 'Copy'; }, 2500);
     });
   })();
 
