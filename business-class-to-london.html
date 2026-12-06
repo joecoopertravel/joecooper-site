@@ -45,7 +45,22 @@
   @media(max-width:1250px){.mnav{gap:16px}.mnav a{font-size:14.5px}}
   @media(max-width:1100px){nav{flex-wrap:wrap;row-gap:10px}.mnav{order:3;width:100%;flex-wrap:wrap;justify-content:center;gap:10px 18px;padding-top:10px;border-top:1px solid rgba(212,168,83,.25)}.mnav .nav-book{padding:7px 18px}}
   @media(max-width:600px){.mnav{gap:8px 14px}.mnav a{font-size:14px}}
-  .hero{padding:44px 0 60px;text-align:center}
+  .hero{max-width:1400px;margin:0 auto;padding:40px 28px 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,680px) minmax(0,1fr);gap:44px;align-items:center;text-align:center}
+  .hero-txt{grid-column:2;grid-row:1}
+  .side{grid-row:1;width:100%;max-width:300px;aspect-ratio:3/4;margin:0;border-radius:12px;overflow:hidden;border:1px solid rgba(212,168,83,.55);box-shadow:0 18px 50px rgba(0,0,0,.45);position:relative}
+  .side.l{grid-column:1;justify-self:end}
+  .side.r{grid-column:3;justify-self:start}
+  .side img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 22s ease-in-out infinite alternate}
+  .side.r img{animation-delay:-11s}
+  .side:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 6px rgba(11,23,38,.35);border-radius:12px;pointer-events:none}
+  @keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+  @media(prefers-reduced-motion:reduce){.side img{animation:none}}
+  @media(max-width:980px){
+    .hero{grid-template-columns:1fr 1fr;gap:14px;padding:32px 20px 48px}
+    .hero-txt{grid-column:1 / 3;grid-row:1}
+    .side{grid-row:2;max-width:none;aspect-ratio:4/5}
+    .side.l{grid-column:1;justify-self:stretch}.side.r{grid-column:2;justify-self:stretch}
+  }
   .eyebrow{text-transform:uppercase;letter-spacing:.26em;font-size:12px;color:var(--gold-2);font-weight:600;margin-bottom:14px}
   h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(38px,6vw,66px);line-height:1.05;margin-bottom:18px}
   h1 em,h2 em{color:var(--gold);font-style:italic}
@@ -100,13 +115,17 @@
       </div>
       <a class="call" href="tel:+16305665249">(630) 566-5249</a>
     </nav>
-    <div class="hero">
+  </div>
+  <div class="hero">
+    <figure class="side l"><img src="https://images.unsplash.com/photo-1773665230277-3304cfcf0c48?fit=crop&amp;auto=format&amp;q=85&amp;w=600&amp;h=800" srcset="https://images.unsplash.com/photo-1773665230277-3304cfcf0c48?fit=crop&amp;auto=format&amp;q=85&amp;w=600&amp;h=800 600w, https://images.unsplash.com/photo-1773665230277-3304cfcf0c48?fit=crop&amp;auto=format&amp;q=85&amp;w=900&amp;h=1200 900w" sizes="(max-width:980px) 46vw, 300px" width="600" height="800" alt="Big Ben and a red double-decker bus in London" fetchpriority="high"></figure>
+    <div class="hero-txt">
       <p class="eyebrow">Business class from the US</p>
       <h1>Business class to <em>London</em></h1>
       <p>British Airways, Virgin Atlantic, American, United and Delta all fly business class nonstop from the US to London. I find the right flight for your dates, often below the airline&rsquo;s own price, and send you 2&ndash;3 real options within hours.</p>
       <a class="btn" data-cta href="/?quote=1&amp;to=London">Get my London options</a><a class="btn2" href="tel:+16305665249">Call (630) 566-5249</a>
       <p class="opt">No fee for a quote, no obligation.</p>
     </div>
+    <figure class="side r"><img src="https://images.unsplash.com/photo-1535912852591-fd8300cf52db?fit=crop&amp;auto=format&amp;q=85&amp;w=600&amp;h=800" srcset="https://images.unsplash.com/photo-1535912852591-fd8300cf52db?fit=crop&amp;auto=format&amp;q=85&amp;w=600&amp;h=800 600w, https://images.unsplash.com/photo-1535912852591-fd8300cf52db?fit=crop&amp;auto=format&amp;q=85&amp;w=900&amp;h=1200 900w" sizes="(max-width:980px) 46vw, 300px" width="600" height="800" alt="Tower Bridge in London at dusk" fetchpriority="high"></figure>
   </div>
 </div>
 
@@ -178,7 +197,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Joe Cooper Travel &middot; <a href="tel:+16305665249">(630) 566-5249</a> &middot; <a href="mailto:sales@joecooper.travel">sales@joecooper.travel</a> &middot; <a href="/">joecooper.travel</a> &middot; <a href="/companies.html">For companies</a> &middot; <a href="/agents.html">For travel agents</a></div>
+  <div class="wrap">Photos: Unsplash &middot; Joe Cooper Travel &middot; <a href="tel:+16305665249">(630) 566-5249</a> &middot; <a href="mailto:sales@joecooper.travel">sales@joecooper.travel</a> &middot; <a href="/">joecooper.travel</a> &middot; <a href="/companies.html">For companies</a> &middot; <a href="/agents.html">For travel agents</a></div>
 </footer>
 
 <script>
