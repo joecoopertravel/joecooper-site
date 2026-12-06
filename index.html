@@ -1060,6 +1060,7 @@
       <button class="cta-big" type="button" data-open-quote>Request a quote
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
+      <button class="cb-hero" type="button" data-callback>📞 Joe calls me back</button>
     </div>
     <p class="note rise d5">Complimentary &amp; discreet · Prefer to talk? <a href="tel:+16305665249">Call (630) 566-5249</a></p>
   </div>
@@ -1096,8 +1097,9 @@
       <div class="pr-card reveal">
         <div class="pr-ico" aria-hidden="true">📞</div>
         <h3>Prefer to talk?</h3>
-        <p class="pr-what">Call Joe and tell him your trip. No forms, no apps.</p>
+        <p class="pr-what">Call Joe and tell him your trip, or leave your name and phone and Joe calls you. No forms, no apps.</p>
         <a class="pr-btn pr-ghost" href="tel:+16305665249">Call (630) 566-5249</a>
+        <button type="button" class="pr-btn" data-callback>Joe calls me back</button>
       </div>
     </div>
   </div>
@@ -1162,7 +1164,7 @@
         <button class="btn btn-gold" type="submit">Beat my price &rarr;</button>
       </form>
       <p class="err" id="beatMsg" role="alert"></p>
-      <p class="beat-note">No screenshot? Forward the airline's email to <a href="mailto:sales@joecooper.travel?subject=Beat%20my%20price">sales@joecooper.travel</a>, or call Joe and read it to him: <a href="tel:+16305665249">(630) 566-5249</a>.</p>
+      <p class="beat-note">No screenshot? Forward the airline's email to <a href="mailto:sales@joecooper.travel?subject=Beat%20my%20price">sales@joecooper.travel</a>, call Joe and read it to him: <a href="tel:+16305665249">(630) 566-5249</a>, or <button type="button" class="cb-link" data-callback>ask Joe to call you</button>.</p>
       <p class="ok" id="beatOk"><b>Thank you!</b> Joe is checking your booking and will reply within a few hours. Urgent? Call <a href="tel:+16305665249">(630) 566-5249</a>.</p>
     </div>
   </div>
@@ -1382,10 +1384,11 @@
   </div>
 </footer>
 
-<a class="call-fab" href="tel:+16305665249" aria-label="Call Joe at (630) 566-5249">
+<!-- Joe 2026-12-06 ("imagine you are a 75 old granny"): the green button opens "Talk to Joe": call now, or leave name + phone for a call back. -->
+<button type="button" class="call-fab" data-callback aria-label="Talk to Joe: call now, or Joe calls you back">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
-  <span class="tip">Call Joe · (630) 566-5249</span>
-</a>
+  <span class="tip">Talk to Joe · call now or Joe calls you</span>
+</button>
 
 <div class="nudge" id="nudge" role="status" hidden>
   <button class="nx" type="button" id="nudgeX" aria-label="Dismiss">×</button>
@@ -1419,6 +1422,7 @@
       <h3 id="sTitle">Tell Joe about your trip</h3>
       <p class="s-sub">Just a few simple questions. No payment, no account. Joe replies personally, usually within 1 hour.</p>
       <a class="s-call" href="tel:+16305665249">📞 Rather talk? Call Joe: (630) 566-5249</a>
+      <button type="button" class="s-cb" data-callback>☎️ Or Joe calls you. Just your name and phone, nothing else.</button>
       <p class="s-or">or fill in this short form:</p>
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <label for="sFrom">Where are you flying from?</label>
@@ -1465,6 +1469,32 @@
       <h3>Thank you<span id="sDoneName"></span>!</h3>
       <p class="s-sub">Joe has your request (reference <b id="sRef"></b>) and will call or email you, usually within 1 hour.</p>
       <a class="s-call" href="tel:+16305665249">📞 Urgent? Call Joe: (630) 566-5249</a>
+      <button type="button" class="s-send s-close2">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- "Talk to Joe" / call me back (Joe 2026-12-06): only name + phone, instant Telegram alert with the caller's local time. -->
+<div class="smodal" id="cbModal" role="dialog" aria-modal="true" aria-labelledby="cbTitle" hidden>
+  <div class="sbox cbbox" id="cbBox">
+    <button class="s-x" type="button" aria-label="Close">&times;</button>
+    <form id="cbForm" novalidate>
+      <h3 id="cbTitle">Talk to Joe</h3>
+      <a class="s-call" href="tel:+16305665249">📞 Call Joe now: (630) 566-5249</a>
+      <p class="s-or">or let Joe call you. Just two things:</p>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <label for="cbName">Your name</label>
+      <input id="cbName" name="name" autocomplete="name" maxlength="80">
+      <label for="cbPhone">Your phone number</label>
+      <input id="cbPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567">
+      <p class="s-msg" id="cbMsg" role="alert"></p>
+      <button class="s-send" type="submit">Please call me</button>
+      <p class="s-fine">Joe calls you back personally, usually within a few hours. No email needed.</p>
+    </form>
+    <div class="s-done">
+      <div class="s-tick" aria-hidden="true">✅</div>
+      <h3>Thank you<span id="cbDoneName"></span>!</h3>
+      <p class="s-sub">Joe will call you at <b id="cbDonePhone"></b>, usually within a few hours. Please keep your phone nearby.</p>
       <button type="button" class="s-send s-close2">Close</button>
     </div>
   </div>
@@ -3189,6 +3219,40 @@
   .sbox.sent .s-done{display:block}
   .s-tick{font-size:54px;line-height:1;margin-bottom:10px}
   @media(max-width:600px){.sbox{padding:26px 18px 22px}.s-row{grid-template-columns:1fr;gap:0}.sbox h3{font-size:28px}.s-chips span{padding:11px 14px}}
+
+  /* ===== Call me back (Joe 2026-12-06 granny test) ===== */
+  button.call-fab{border:0;cursor:pointer;padding:0;font:inherit}
+  .cb-hero{display:inline-block;margin:14px 0 0 14px;cursor:pointer;background:#1f7a4d;color:#fff;border:0;border-radius:8px;
+           font:600 clamp(17px,2vw,20px) Inter,sans-serif;padding:clamp(16px,2vw,20px) 28px;box-shadow:0 10px 30px rgba(31,122,77,.35);vertical-align:top}
+  .cb-hero:hover{background:#18653f}
+  @media(max-width:700px){.cb-hero{display:block;width:100%;max-width:340px;margin:14px auto 0}}
+  .s-cb{display:block;width:100%;margin-top:10px;cursor:pointer;background:#fff;color:#1f7a4d;border:2px solid #1f7a4d;border-radius:12px;font:600 17px Inter,sans-serif;padding:13px}
+  .s-cb:hover{background:#eef7f1}
+  .cb-link{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
+  .cbbox{max-width:520px}
+  .cbbox .s-call{font-size:20px;padding:18px}
+  .cbbox .s-or{font-size:18px;color:#374151;margin-top:18px}
+  .pr-card .pr-btn + .pr-btn{margin-top:0}
+
+  /* ===== Readability (Joe 2026-12-06: "imagine you are a 75 old granny"): bigger, darker text ===== */
+  :root{--muted:#3f4754}
+  .lead{font-size:19px}
+  .card p{font-size:17px}
+  details p,.faq-sec details p{font-size:17px}
+  .how .lead,.lead,.faq-sec details p,.how .card p{color:#d3dbe4}
+  .hero .note{font-size:16px;color:#dde4ec}
+  .hero p.sub{color:#e6ebf1}
+  .strip div{font-size:14px;color:#cdd7e2}
+  .beat-note{font-size:16px;color:#cdd7e2}
+  .rv-note,.rv-who{font-size:15px;color:#cdd7e2}
+  .pr-code{color:#d7e0ea}
+  .nav-links a{font-size:15.5px;color:#eef1f5}
+  .fine,.chat .fine-c{font-size:14px;color:#4b5563}
+  .f label{font-size:15px;color:#2b3340}
+  .sbox .s-sub,.s-fine,.s-detail,.s-or{color:#374151}
+  .s-fine,.s-detail{font-size:16px}
+  footer{font-size:15px;color:#b3bdc9}
+  @media(max-width:600px){.hero .note{font-size:15px}.lead{font-size:18px}}
 </style>
 <script>
   // Simple request form (see #simpleModal). openQuote() in the main script calls window.openSimple when it exists.
@@ -3268,6 +3332,57 @@
       } catch (err) {
         smsg.textContent = 'Sorry, something went wrong. Please call Joe at (630) 566-5249.';
       } finally { sbtn.disabled = false; sbtn.textContent = 'Send my request'; }
+    });
+  })();
+
+  // "Talk to Joe" / call me back (Joe 2026-12-06): name + phone only. Any element with data-callback opens it.
+  (function () {
+    const m = document.getElementById('cbModal'); if (!m) return;
+    const box = document.getElementById('cbBox'), f = document.getElementById('cbForm'), msg = document.getElementById('cbMsg'), btn = f.querySelector('.s-send');
+    let last = null;
+    const close = () => {
+      m.hidden = true; document.body.classList.remove('modal-open');
+      if (!box.classList.contains('sent')) track('cb_closed_unsent');
+      if (last && last.focus) { try { last.focus({ preventScroll: true }); } catch (e) {} }
+    };
+    const open = el => {
+      last = el;
+      const sm = document.getElementById('simpleModal'); if (sm && !sm.hidden) sm.hidden = true;   // coming from the simple form
+      if (box.classList.contains('sent')) { box.classList.remove('sent'); f.reset(); }
+      msg.textContent = '';
+      track('cb_open');
+      m.hidden = false; document.body.classList.add('modal-open'); m.scrollTop = 0;
+      setTimeout(() => { try { f.name.focus({ preventScroll: true }); } catch (e) {} }, 80);
+    };
+    document.addEventListener('click', e => { const el = e.target.closest('[data-callback]'); if (el) { e.preventDefault(); open(el); } });
+    m.addEventListener('click', e => { if (e.target === m || e.target.closest('.s-x') || e.target.closest('.s-close2')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = f.name.value.trim(), phone = f.phone.value.trim();
+      if (name.length < 2) { msg.textContent = 'Please write your name.'; f.name.focus(); return; }
+      if (phone.replace(/\D/g, '').length < 7) { msg.textContent = 'Please write your phone number, so Joe can call you.'; f.phone.focus(); return; }
+      if (f.website.value) { box.classList.add('sent'); return; }   // bot
+      msg.textContent = ''; btn.disabled = true; btn.textContent = 'Sending…';
+      const d = new Date(), p2 = n => String(n).padStart(2, '0');
+      const ref = 'CB-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
+      let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      const local = d.toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+      const where = last && last.closest ? (last.closest('#simpleModal') ? 'request form' : last.closest('#beat') ? 'Beat my price' : last.closest('#promos') ? 'Promos' : last.classList.contains('call-fab') ? 'green call button' : last.classList.contains('cb-hero') ? 'top of page' : 'website') : 'website';
+      const fields = { kind: 'callback', reference: ref, name, phone, local: `${local}${tz ? ' (' + tz + ')' : ''}`, where };
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject: `Call me back ${ref} · ${name} · ${phone}`, from_name: 'joecooper.travel',
+            reference: ref, name, phone, their_local_time: fields.local, clicked_on: where, notes: '📞 Please call this person back.' }) });
+        const j = await r.json(); if (!j.success) throw new Error('web3forms');
+        fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields), keepalive: true }).catch(() => {});
+        track('cb_sent'); flushEv();
+        document.getElementById('cbDoneName').textContent = ', ' + name.split(/\s+/)[0];
+        document.getElementById('cbDonePhone').textContent = phone;
+        box.classList.add('sent'); m.scrollTop = 0;
+      } catch (err) {
+        msg.textContent = 'Sorry, something went wrong. Please call Joe at (630) 566-5249.';
+      } finally { btn.disabled = false; btn.textContent = 'Please call me'; }
     });
   })();
 </script>
