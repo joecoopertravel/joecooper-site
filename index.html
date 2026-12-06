@@ -992,41 +992,17 @@
 <!-- British Airways deal (Joe, 2026-11-29): every BA ticket from the US, to London or anywhere BA flies, business or premium economy,
      main BA gateways, trips back by Jan 31. Main banner from Dec 1 to Jan 24 (replaces the Christmas banner); the Santa voucher
      becomes its second line in December. The button opens the short email + phone form. -->
-<div class="tg" id="baBanner" hidden role="region" aria-label="British Airways offer">
+<!-- Joe, 2026-12-06: "no more BA promo on the website, instead a $300 coupon code JOE2027, this will assure clients with a $300
+     discount on selected routes". Same banner and short form (trip + email + phone); the code travels with the lead. -->
+<div class="tg" id="baBanner" hidden role="region" aria-label="$300 coupon JOE2027">
   <button class="tg-x" type="button" aria-label="Close offer">&times;</button>
   <div class="tg-in ba-in">
     <span class="tg-leaf" aria-hidden="true">✈️</span>
     <div class="ba-copy">
-      <div class="tg-eyebrow">Best deal right now</div>
-      <h2>British Airways to <b>Europe</b></h2>
-      <p>Business class &amp; premium economy to every BA city in Europe · trips back by Jan 31</p>
-      <p class="tg-pe" data-santa>🎅 Plus $150 off with code <span class="tg-code">SANTA150</span> · book by Dec 31</p>
-      <button class="tg-go" type="button">Get my BA fare &rarr;</button>
-    </div>
-    <!-- Santa animation (Joe, 2026-11-30: "put this video instead of BA fare banner, on top", plays nonstop): Santa's sleigh flies
-         over, the airline price is crossed out, a gift drops and opens to Joe's price. Shown only with the Santa look (until Dec 31). -->
-    <div class="sd-stage" aria-hidden="true">
-      <div class="sd-sleigh"><div class="sd-bob"><span class="sd-trail"></span><svg viewBox="0 0 300 90" width="240" height="72">
-        <g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 80 Q-2 70 10 72 H98 Q112 72 114 62" fill="none" stroke-width="3"/>
-          <path d="M26 72 V65 M80 72 V65" fill="none" stroke-width="2.5"/>
-          <path d="M16 66 L22 44 Q24 38 32 38 H64 L74 28 Q82 24 88 30 L94 46 Q96 66 82 66 Z" stroke="none"/>
-          <circle cx="33" cy="31" r="9" stroke="none"/>
-          <circle cx="56" cy="30" r="9" stroke="none"/>
-          <circle cx="58" cy="17" r="5.5" stroke="none"/>
-          <path d="M53 14 L64 12 L71 3 Z" stroke="none"/>
-          <circle cx="71" cy="3" r="2.3" stroke="none"/>
-          <path d="M64 27 Q160 4 262 22" fill="none" stroke-width="1.2"/>
-          <g transform="translate(118,12)"><ellipse cx="34" cy="40" rx="20" ry="9" stroke="none"/><path d="M48 36 L58 18 L64 20 L56 40 Z" stroke="none"/><ellipse cx="64" cy="17" rx="8" ry="4.5" stroke="none"/><path d="M60 13 L56 3 M57 7 L51 4 M63 13 L66 2 M65 6 L71 2" fill="none" stroke-width="2"/><path d="M46 46 L60 55 M42 47 L53 59 M22 46 L8 54 M26 47 L14 60 M14 38 L8 34" fill="none" stroke-width="3"/></g>
-          <g transform="translate(200,6)"><ellipse cx="34" cy="40" rx="20" ry="9" stroke="none"/><path d="M48 36 L58 18 L64 20 L56 40 Z" stroke="none"/><ellipse cx="64" cy="17" rx="8" ry="4.5" stroke="none"/><path d="M60 13 L56 3 M57 7 L51 4 M63 13 L66 2 M65 6 L71 2" fill="none" stroke-width="2"/><path d="M46 46 L60 55 M42 47 L53 59 M22 46 L8 54 M26 47 L14 60 M14 38 L8 34" fill="none" stroke-width="3"/></g>
-        </g></svg></div></div>
-      <div class="sd-old"><small>Airline price</small><span>$4,723.12</span></div>
-      <div class="sd-gift"><svg class="sd-giftsvg" viewBox="0 0 60 64" width="64" height="68">
-        <g class="sd-box"><rect x="6" y="26" width="48" height="36" rx="3" fill="#fff"/><rect x="27" y="26" width="6" height="36" fill="#d4a853"/></g>
-        <g class="sd-lid"><rect x="3" y="15" width="54" height="12" rx="3" fill="#fff"/><rect x="27" y="15" width="6" height="12" fill="#d4a853"/><path d="M30 15 C21 2 9 7 17 15 Z M30 15 C39 2 51 7 43 15 Z" fill="#d4a853"/></g>
-      </svg></div>
-      <div class="sd-new"><small>Santa's price with Joe</small><span>$3,456.62</span><em>You save $1,266.50</em>
-        <i class="sd-spark s1">✨</i><i class="sd-spark s2">✨</i><i class="sd-spark s3">⭐</i></div>
+      <div class="tg-eyebrow">Joe's coupon</div>
+      <h2><b>$300 off</b> selected routes</h2>
+      <p>Business class &amp; premium economy · code <span class="tg-code">JOE2027</span> · Joe confirms your route with the fare</p>
+      <button class="tg-go" type="button">Get my $300 off &rarr;</button>
     </div>
   </div>
 </div>
@@ -1614,7 +1590,8 @@
       { el: document.getElementById('tgBanner'), on: false, key: 'tg' },
       // Joe, 2026-11-29: the British Airways deal (any BA destination, trips back by Jan 31) is the main banner from Dec 1;
       // SANTA150 is its second line in December. To bring back the Christmas banner, put the xmas line back first.
-      { el: document.getElementById('baBanner'), on: today <= '2027-01-24', key: 'ba' },
+      // Joe, 2026-12-06: the same banner now carries the $300 coupon JOE2027 (no more BA promo). Key 'ba' kept for the stats.
+      { el: document.getElementById('baBanner'), on: true, key: 'ba' },
       { el: document.getElementById('xmasBanner'), on: false, key: 'xmas' }
     ];
     const b = banners.find(x => x.on);
@@ -1648,21 +1625,16 @@
       // BA promo: a short form with email + phone only (Joe, 2026-11-26), sent to email (Web3Forms) and Telegram (worker).
       // From Dec 1 the same form serves the British Airways deal (any BA destination, trips back by Jan 31; Joe, 2026-11-29).
       const lead = document.getElementById('baLead'), lf = document.getElementById('baLeadForm'), lmsg = lf.querySelector('.balead-msg'), lbtn = lf.querySelector('.balead-go');
-      const isBa = b.key === 'ba', santaOn = today >= '2026-12-01' && today <= '2026-12-31';
-      const btnText = isBa ? 'Get my BA fare →' : 'Claim my $500 off →';
+      const isBa = b.key === 'ba';
+      const btnText = isBa ? 'Claim my $300 off →' : 'Claim my $500 off →';
       if (isBa) {
-        lead.querySelector('.balead-tag').textContent = '✈️ British Airways · trips back by Jan 31';
-        document.getElementById('baLeadTitle').innerHTML = 'British Airways to <b>Europe</b>';
-        lead.querySelector('.balead-sub').innerHTML = 'Business class &amp; premium economy from the US · London, Paris, Rome, Madrid, Stockholm &amp; every BA city · trips back by Jan 31.<br>Tell Joe your trip and email, and he\'ll send you the fare today.';
-        // Santa look for the BA banner until Dec 31 (Joe, 2026-11-29 "plus christmas"; 2026-11-30 "add some red white and santa style").
-        if (today <= '2026-12-31') {
-          tg.classList.add('santa');
-          tg.querySelector('.tg-leaf').textContent = '🎅';
-          tg.querySelector('.tg-eyebrow').textContent = santaOn ? '❄ Merry Christmas · best winter deal' : '❄ Best winter deal right now';
-          lead.querySelector('.balead-tag').textContent = '❄ British Airways · trips back by Jan 31';
-        }
+        // $300 coupon JOE2027 on selected routes (Joe, 2026-12-06). Navy/gold photo look ('santa' class = the photo banner style).
+        tg.classList.add('santa');
+        lead.querySelector('.balead-tag').textContent = '✈️ Code JOE2027 · $300 off';
+        document.getElementById('baLeadTitle').innerHTML = '<b>$300 off</b> selected routes';
+        lead.querySelector('.balead-sub').innerHTML = 'Business class &amp; premium economy with code JOE2027.<br>Tell Joe your trip, and he\'ll send you the fare today and confirm your $300 off.';
         lbtn.textContent = btnText;
-        lead.querySelector('.balead-ok').innerHTML = '<b>Thank you!</b><br>Joe will contact you shortly with your British Airways fare.' + (santaOn ? ' Your Santa voucher <b>SANTA150</b> is saved with your request.' : '');
+        lead.querySelector('.balead-ok').innerHTML = '<b>Thank you!</b><br>Joe will contact you shortly with your fare. Your code <b>JOE2027</b> is saved with your request.';
       }
       const openLead = () => { track(b.key + '_click'); lead.hidden = false; document.body.classList.add('modal-open'); setTimeout(() => lf.email.focus(), 50); };
       const closeLead = () => { lead.hidden = true; document.body.classList.remove('modal-open'); };
@@ -1682,13 +1654,13 @@
         const d = new Date(), p2 = n => String(n).padStart(2, '0');
         const ref = 'BA-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
         const fields = isBa
-          ? { reference: ref, from: 'Any US city (BA gateway)', to: 'London or anywhere BA flies (BA deal)', trip: 'Round trip', travelers: '?', cabin: 'Business or premium economy',
-              depart: 'Flexible, back by Jan 31', name: 'BA deal lead', email, phone: phone || '(not given)', promo: santaOn ? 'SANTA150 ($150 Santa voucher, book by Dec 31)' : '',
-              notes: `✈️ TRIP: ${trip} · British Airways deal (website banner, short form): email them the fare${phone ? ' or call' : ''}` }
+          ? { reference: ref, from: 'See trip', to: 'See trip', trip: 'See trip', travelers: '?', cabin: 'Business or premium economy',
+              depart: 'See trip', name: 'JOE2027 coupon lead', email, phone: phone || '(not given)', promo: 'JOE2027 ($300 off selected routes)',
+              notes: `✈️ TRIP: ${trip} · 🎟 JOE2027 $300 coupon (website banner, short form): email them the fare${phone ? ' or call' : ''}` }
           : { reference: ref, from: 'Any US city', to: 'London / Dublin / Europe (BA promo)', trip: 'Round trip', travelers: '?', cabin: 'Business',
               depart: 'Flexible, back by Jan 31', name: 'BA promo lead', email, phone: phone || '(not given)', promo: 'THANKS500 ($500 off BA business, book by Nov 30)',
               notes: `✈️ TRIP: ${trip} · 🦃 THANKS500 $500 off British Airways business (short form): email them the fare${phone ? ' or call' : ''}` };
-        const subject = (isBa ? `BA deal lead ${ref}` : `BA promo lead ${ref} · THANKS500`) + ` · ${trip.slice(0, 60)}`;
+        const subject = (isBa ? `JOE2027 lead ${ref}` : `BA promo lead ${ref} · THANKS500`) + ` · ${trip.slice(0, 60)}`;
         try {
           const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify(Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject, from_name: 'joecooper.travel', replyto: email }, fields)) });
@@ -1709,7 +1681,7 @@
     mini.className = 'tg-mini' + (b.key === 'xmas' || tg.classList.contains('xmas') ? ' xmas' : tg.classList.contains('santa') ? ' santa' : '');
     mini.setAttribute('role', 'region'); mini.setAttribute('aria-label', tg.getAttribute('aria-label'));
     mini.innerHTML = b.key === 'ba'
-      ? '<span>✈️ <b>British Airways</b><span class="hide-sm"> to Europe</span> · back by Jan 31</span><button class="go" type="button">Get my fare &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>'
+      ? '<span>✈️ <b>$300 off</b><span class="hide-sm"> selected routes</span> · <span class="tg-code">JOE2027</span></span><button class="go" type="button">Get it &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>'
       : b.key === 'xmas'
       ? '<span>🎅 <b>$150 Santa voucher</b><span class="hide-sm"> on business class</span> · <span class="tg-code">SANTA150</span></span><button class="go" type="button">Use it &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>'
       : '<span>🦃 <b>$500 OFF</b> British Airways<span class="hide-sm"> business class</span> · <span class="tg-code">THANKS500</span></span><button class="go" type="button">Get my fare &rarr;</button><button class="x" type="button" aria-label="Close offer">&times;</button>';
@@ -1725,7 +1697,7 @@
   // form (when the banner is on) with the city filled in; otherwise the quote window with the destination.
   (function () {
     const sec = document.getElementById('winterDeals');
-    if (!sec || today > '2027-01-24') return;
+    if (!sec || true) return;   // Joe, 2026-12-06: "no more BA promo on the website" (BA city fares off; fare alerts back)
     sec.hidden = false;
     const al = document.getElementById('alerts'); if (al) al.hidden = true;
     // Direct link joecooper.travel/#winterDeals (for emails): the section is shown by this script, so scroll to it once visible.
