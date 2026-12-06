@@ -903,36 +903,40 @@
   @media(prefers-reduced-motion:reduce){.sd-sleigh,.sd-gift,.sd-spark{display:none}.sd-old,.sd-old span::after,.sd-new{animation:none}.sd-old{opacity:.6}.sd-old span::after{transform:scaleX(1)}.sd-new{transform:none;opacity:1}}
   @media(max-width:600px){.tg{padding:16px 40px 16px 16px}.tg .tg-leaf{display:none}.tg .tg-go{width:100%}}
   /* ===== Client reviews (2026-12-06) ===== */
-  .rv-sec{background:#fff}
-  .rv-sum{display:inline-flex;align-items:center;gap:12px;margin:6px auto 0;color:var(--muted);font-size:15px}
-  .rv-sum b{font:500 34px/1 "Cormorant Garamond",Georgia,serif;color:var(--navy)}
+  .rv-sec{background:linear-gradient(180deg,var(--navy),#0e1e31);color:#fff;padding-top:72px}
+  #reviews{scroll-margin-top:150px}
+  .rv-sec h2{color:#fff}
+  .rv-sum{display:inline-flex;align-items:center;gap:12px;margin:6px auto 0;color:#aeb9c6;font-size:15px}
+  .rv-sum b{font:500 34px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold-2)}
   .rv-stars{color:var(--gold);letter-spacing:2px;font-size:18px;white-space:nowrap}
   .rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:40px;text-align:left}
-  .rv-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:10px}
-  .rv-card p{color:var(--ink);font-size:15.5px;white-space:pre-line}
-  .rv-who{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-  .rv-who b{color:var(--navy)}
+  .rv-grid:empty{display:none}
+  .rv-card{background:rgba(255,255,255,.035);border:1px solid rgba(212,168,83,.25);border-radius:10px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:10px}
+  .rv-card p{color:#e6ebf1;font-size:15.5px;white-space:pre-line}
+  .rv-who{margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:14px;color:#aeb9c6}
+  .rv-who b{color:var(--gold-2)}
   .rv-new{animation:rvIn .6s ease}
   @keyframes rvIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .rv-empty{margin:30px auto 0;color:var(--muted);max-width:520px}
-  .rv-actions{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .rv-btn{background:var(--navy);color:var(--white);border:0;border-radius:40px;padding:15px 34px;font:600 15px Inter,sans-serif;cursor:pointer}
-  .rv-btn:hover{background:var(--navy-3)}
-  .rv-more{background:transparent;color:var(--navy);border:1px solid var(--navy)}
-  .rv-more:hover{background:var(--navy);color:var(--white)}
-  .rv-form{max-width:620px;margin:34px auto 0;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:28px}
-  .rv-form label{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--navy);margin:14px 0 6px}
-  .rv-form input,.rv-form textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  .rv-empty{margin:22px auto 0;color:#aeb9c6;max-width:520px}
+  .rv-actions{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .rv-btn{background:var(--gold);color:var(--navy);border:0;border-radius:40px;padding:15px 34px;font:600 15px Inter,sans-serif;cursor:pointer}
+  .rv-btn:hover{background:var(--gold-2)}
+  .rv-more{background:transparent;color:var(--gold-2);border:1px solid rgba(212,168,83,.7)}
+  .rv-more:hover{background:var(--gold);color:var(--navy)}
+  .rv-form{max-width:620px;margin:34px auto 0;text-align:left;background:rgba(255,255,255,.035);border:1px solid rgba(212,168,83,.25);border-radius:12px;padding:28px}
+  .rv-form label{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:#fff;margin:14px 0 6px}
+  .rv-form input,.rv-form textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(255,255,255,.06);color:#fff}
+  .rv-form input::placeholder,.rv-form textarea::placeholder{color:#8794a5}
   .rv-form textarea{min-height:120px;resize:vertical}
   .rv-form input:focus,.rv-form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,168,83,.18)}
   .rv-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
   .rv-pick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
   .rv-pick input{position:absolute;opacity:0;width:1px;height:1px}
-  .rv-pick label{margin:0;font-size:34px;line-height:1;color:#d9d4c7;cursor:pointer;transition:color .15s}
+  .rv-pick label{margin:0;font-size:34px;line-height:1;color:rgba(255,255,255,.22);cursor:pointer;transition:color .15s}
   .rv-pick input:checked ~ label,.rv-pick label:hover,.rv-pick label:hover ~ label{color:var(--gold)}
   .rv-pick input:focus-visible + label{outline:2px solid var(--gold);outline-offset:2px}
-  .rv-note{font-size:13px;color:var(--muted);margin-top:14px}
-  .rv-msg{margin-top:12px;font-size:14px;color:#b3261e;min-height:1em}
+  .rv-note{font-size:13px;color:#aeb9c6;margin-top:14px}
+  .rv-msg{margin-top:12px;font-size:14px;color:#ff8a80;min-height:1em}
   .rv-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   @media(max-width:600px){.rv-row{grid-template-columns:1fr}.rv-form{padding:22px 18px}.rv-grid{grid-template-columns:1fr}}
 </style>
@@ -1741,7 +1745,7 @@
   (function () {
     if (today > '2027-02-28') return;
     document.body.classList.add('winter');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    return;   // Joe 2026-12-06: "stop the snow on the website" -> no falling snow (the small ❄ accents stay).
     const box = document.createElement('div'); box.className = 'snow'; box.setAttribute('aria-hidden', 'true');
     const n = innerWidth < 600 ? 22 : 42;
     for (let i = 0; i < n; i++) {
