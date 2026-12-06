@@ -85,6 +85,10 @@
   .offer{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:18px 20px;margin:0 0 14px}
   section.alt .offer{background:var(--paper)}
   .offer b{display:block;font:600 14px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+  a.offer{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+  a.offer:hover{border-color:var(--gold);box-shadow:0 8px 24px rgba(11,23,38,.10);transform:translateY(-1px)}
+  .ocall{display:inline-block;margin-top:10px;font-weight:600;color:var(--navy);border-bottom:2px solid var(--gold)}
+  a.offer:hover .ocall{color:#9a7424}
   .faq{border-bottom:1px solid var(--line)}
   .faq summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:600;font-size:17px;position:relative}
   .faq summary::-webkit-details-marker{display:none}
@@ -171,7 +175,7 @@
 <section class="alt">
   <div class="wrap narrow">
     <h2>Current <em>offers</em></h2>
-<div class="offer"><b>JOE2027</b><p><strong>$300 off business class</strong>, or $100 off premium economy, on any trip from or to the US. Mention JOE2027 when you send your trip.</p></div>
+<a class="offer" href="tel:+16305665249" data-call><b>JOE2027</b><p><strong>$300 off business class</strong>, or $100 off premium economy, on any trip from or to the US. Mention JOE2027 when you send your trip.</p><span class="ocall">&#128222; Tap to call Joe now: (630) 566-5249</span></a>
   </div>
 </section>
 
@@ -208,6 +212,7 @@
   const beacon = ev => { try { navigator.sendBeacon('https://joecooper-leads.sales-41f.workers.dev/e', JSON.stringify({ ev })); } catch (e) {} };
   beacon(['visit_route', 'route_tokyo']);
   document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', () => beacon(['route_cta', 'route_cta_tokyo'])));
+  document.querySelectorAll('[data-call]').forEach(a => a.addEventListener('click', () => beacon(['call_click', 'route_offer_call_tokyo'])));
 </script>
 </body>
 </html>

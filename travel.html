@@ -85,6 +85,10 @@
   .offer{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:18px 20px;margin:0 0 14px}
   section.alt .offer{background:var(--paper)}
   .offer b{display:block;font:600 14px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+  a.offer{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+  a.offer:hover{border-color:var(--gold);box-shadow:0 8px 24px rgba(11,23,38,.10);transform:translateY(-1px)}
+  .ocall{display:inline-block;margin-top:10px;font-weight:600;color:var(--navy);border-bottom:2px solid var(--gold)}
+  a.offer:hover .ocall{color:#9a7424}
   .faq{border-bottom:1px solid var(--line)}
   .faq summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:600;font-size:17px;position:relative}
   .faq summary::-webkit-details-marker{display:none}
@@ -111,6 +115,10 @@
   .dest-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
   .promo{font-size:15px;color:var(--muted)}
   .promo b{display:block;font:600 13px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:2px}
+  a.promo{display:block;text-decoration:none;margin:-6px -8px;padding:6px 8px;border-radius:8px;transition:background .2s}
+  a.promo[hidden]{display:none}
+  a.promo:hover{background:#f6f1e6}
+  .pcall{display:inline-block;margin-top:6px;font-weight:600;font-size:14px;color:var(--navy);border-bottom:2px solid var(--gold)}
   .dest-act{margin-top:auto;padding-top:6px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
   .btn.sm{padding:11px 20px;font-size:14px}
   .lnk{color:var(--navy);font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid var(--gold)}
@@ -145,63 +153,63 @@
     <div class="dgrid">      <article class="dest">
         <a class="dest-ph" href="/business-class-to-london.html" data-ev="travel_photo_london"><img src="https://images.unsplash.com/photo-1661467119128-32fb180ca5b8?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480" srcset="https://images.unsplash.com/photo-1661467119128-32fb180ca5b8?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480 640w, https://images.unsplash.com/photo-1661467119128-32fb180ca5b8?fit=crop&amp;auto=format&amp;q=80&amp;w=960&amp;h=720 960w" sizes="(max-width:700px) 92vw, 340px" width="640" height="480" alt="Big Ben and the Houses of Parliament in London at dusk" loading="lazy" decoding="async"><h3>London</h3></a>
         <div class="dest-body">
-          <p class="promo" data-until="2027-01-31"><b>British Airways deal</b>Business class &amp; premium economy, often well below BA&rsquo;s own website. Travel by Jan 31, 2027.</p><p class="promo" data-after="2027-01-31" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.</p>
+          <a class="promo" href="tel:+16305665249" data-call data-until="2027-01-31"><b>British Airways deal</b>Business class &amp; premium economy, often well below BA&rsquo;s own website. Travel by Jan 31, 2027.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a><a class="promo" href="tel:+16305665249" data-call data-after="2027-01-31" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a>
           <div class="dest-act"><a class="btn sm" href="/?quote=1&amp;to=London" data-ev="travel_go_london">Get my options &rarr;</a><a class="lnk" href="/business-class-to-london.html" data-ev="travel_guide_london">London guide &rarr;</a></div>
         </div>
       </article>
       <article class="dest">
         <a class="dest-ph" href="/business-class-to-paris.html" data-ev="travel_photo_paris"><img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480" srcset="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480 640w, https://images.unsplash.com/photo-1499856871958-5b9627545d1a?fit=crop&amp;auto=format&amp;q=80&amp;w=960&amp;h=720 960w" sizes="(max-width:700px) 92vw, 340px" width="640" height="480" alt="Pont Alexandre III in Paris at dusk" loading="lazy" decoding="async"><h3>Paris</h3></a>
         <div class="dest-body">
-          <p class="promo" data-until="2027-01-31"><b>British Airways deal</b>Business class &amp; premium economy, often well below BA&rsquo;s own website. Travel by Jan 31, 2027.</p><p class="promo" data-after="2027-01-31" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.</p>
+          <a class="promo" href="tel:+16305665249" data-call data-until="2027-01-31"><b>British Airways deal</b>Business class &amp; premium economy, often well below BA&rsquo;s own website. Travel by Jan 31, 2027.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a><a class="promo" href="tel:+16305665249" data-call data-after="2027-01-31" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a>
           <div class="dest-act"><a class="btn sm" href="/?quote=1&amp;to=Paris" data-ev="travel_go_paris">Get my options &rarr;</a><a class="lnk" href="/business-class-to-paris.html" data-ev="travel_guide_paris">Paris guide &rarr;</a></div>
         </div>
       </article>
       <article class="dest">
         <a class="dest-ph" href="/business-class-to-rome.html" data-ev="travel_photo_rome"><img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480" srcset="https://images.unsplash.com/photo-1552832230-c0197dd311b5?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480 640w, https://images.unsplash.com/photo-1552832230-c0197dd311b5?fit=crop&amp;auto=format&amp;q=80&amp;w=960&amp;h=720 960w" sizes="(max-width:700px) 92vw, 340px" width="640" height="480" alt="The Colosseum in Rome lit up at dusk" loading="lazy" decoding="async"><h3>Rome</h3></a>
         <div class="dest-body">
-          <p class="promo" data-until="2027-01-31"><b>British Airways deal</b>Business class &amp; premium economy, often well below BA&rsquo;s own website. Travel by Jan 31, 2027.</p><p class="promo" data-after="2027-01-31" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.</p>
+          <a class="promo" href="tel:+16305665249" data-call data-until="2027-01-31"><b>British Airways deal</b>Business class &amp; premium economy, often well below BA&rsquo;s own website. Travel by Jan 31, 2027.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a><a class="promo" href="tel:+16305665249" data-call data-after="2027-01-31" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a>
           <div class="dest-act"><a class="btn sm" href="/?quote=1&amp;to=Rome" data-ev="travel_go_rome">Get my options &rarr;</a><a class="lnk" href="/business-class-to-rome.html" data-ev="travel_guide_rome">Rome guide &rarr;</a></div>
         </div>
       </article>
       <article class="dest">
         <a class="dest-ph" href="/?quote=1&amp;to=Dublin" data-ev="travel_photo_dublin"><img src="https://images.unsplash.com/photo-1788108621620-99202a2fd2a9?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480" srcset="https://images.unsplash.com/photo-1788108621620-99202a2fd2a9?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480 640w, https://images.unsplash.com/photo-1788108621620-99202a2fd2a9?fit=crop&amp;auto=format&amp;q=80&amp;w=960&amp;h=720 960w" sizes="(max-width:700px) 92vw, 340px" width="640" height="480" alt="The Ha&rsquo;penny Bridge in Dublin lit up at dusk" loading="lazy" decoding="async"><h3>Dublin</h3></a>
         <div class="dest-body">
-          <p class="promo" data-until="2027-01-31"><b>British Airways deal</b>Business class &amp; premium economy, often well below BA&rsquo;s own website. Travel by Jan 31, 2027.</p><p class="promo" data-after="2027-01-31" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.</p>
+          <a class="promo" href="tel:+16305665249" data-call data-until="2027-01-31"><b>British Airways deal</b>Business class &amp; premium economy, often well below BA&rsquo;s own website. Travel by Jan 31, 2027.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a><a class="promo" href="tel:+16305665249" data-call data-after="2027-01-31" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a>
           <div class="dest-act"><a class="btn sm" href="/?quote=1&amp;to=Dublin" data-ev="travel_go_dublin">Get my options &rarr;</a></div>
         </div>
       </article>
       <article class="dest">
         <a class="dest-ph" href="/?quote=1&amp;to=Prague" data-ev="travel_photo_prague"><img src="https://images.unsplash.com/photo-1785239578729-2360fa790cc0?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480" srcset="https://images.unsplash.com/photo-1785239578729-2360fa790cc0?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480 640w, https://images.unsplash.com/photo-1785239578729-2360fa790cc0?fit=crop&amp;auto=format&amp;q=80&amp;w=960&amp;h=720 960w" sizes="(max-width:700px) 92vw, 340px" width="640" height="480" alt="Prague Old Town Christmas market" loading="lazy" decoding="async"><h3>Prague</h3></a>
         <div class="dest-body">
-          <p class="promo" data-until="2027-01-31"><b>British Airways deal</b>Business class &amp; premium economy, often well below BA&rsquo;s own website. Travel by Jan 31, 2027.</p><p class="promo" data-after="2027-01-31" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.</p>
+          <a class="promo" href="tel:+16305665249" data-call data-until="2027-01-31"><b>British Airways deal</b>Business class &amp; premium economy, often well below BA&rsquo;s own website. Travel by Jan 31, 2027.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a><a class="promo" href="tel:+16305665249" data-call data-after="2027-01-31" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a>
           <div class="dest-act"><a class="btn sm" href="/?quote=1&amp;to=Prague" data-ev="travel_go_prague">Get my options &rarr;</a></div>
         </div>
       </article>
       <article class="dest">
         <a class="dest-ph" href="/?quote=1&amp;to=Stockholm" data-ev="travel_photo_stockholm"><img src="https://images.unsplash.com/photo-1737245034242-6215d609d415?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480" srcset="https://images.unsplash.com/photo-1737245034242-6215d609d415?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480 640w, https://images.unsplash.com/photo-1737245034242-6215d609d415?fit=crop&amp;auto=format&amp;q=80&amp;w=960&amp;h=720 960w" sizes="(max-width:700px) 92vw, 340px" width="640" height="480" alt="Gamla Stan, Stockholm&rsquo;s old town, across the water at dusk" loading="lazy" decoding="async"><h3>Stockholm</h3></a>
         <div class="dest-body">
-          <p class="promo" data-until="2027-01-31"><b>British Airways deal</b>Business class &amp; premium economy, often well below BA&rsquo;s own website. Travel by Jan 31, 2027.</p><p class="promo" data-after="2027-01-31" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.</p>
+          <a class="promo" href="tel:+16305665249" data-call data-until="2027-01-31"><b>British Airways deal</b>Business class &amp; premium economy, often well below BA&rsquo;s own website. Travel by Jan 31, 2027.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a><a class="promo" href="tel:+16305665249" data-call data-after="2027-01-31" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a>
           <div class="dest-act"><a class="btn sm" href="/?quote=1&amp;to=Stockholm" data-ev="travel_go_stockholm">Get my options &rarr;</a></div>
         </div>
       </article>
       <article class="dest">
         <a class="dest-ph" href="/business-class-to-tel-aviv.html" data-ev="travel_photo_telaviv"><img src="https://images.unsplash.com/photo-1561992022-6d47c991fdd3?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480" srcset="https://images.unsplash.com/photo-1561992022-6d47c991fdd3?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480 640w, https://images.unsplash.com/photo-1561992022-6d47c991fdd3?fit=crop&amp;auto=format&amp;q=80&amp;w=960&amp;h=720 960w" sizes="(max-width:700px) 92vw, 340px" width="640" height="480" alt="Tel Aviv beach and skyline" loading="lazy" decoding="async"><h3>Tel Aviv</h3></a>
         <div class="dest-body">
-          <p class="promo"><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.</p>
+          <a class="promo" href="tel:+16305665249" data-call><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a>
           <div class="dest-act"><a class="btn sm" href="/?quote=1&amp;to=Tel%20Aviv" data-ev="travel_go_telaviv">Get my options &rarr;</a><a class="lnk" href="/business-class-to-tel-aviv.html" data-ev="travel_guide_telaviv">Tel Aviv guide &rarr;</a></div>
         </div>
       </article>
       <article class="dest">
         <a class="dest-ph" href="/business-class-to-india.html" data-ev="travel_photo_india"><img src="https://images.unsplash.com/photo-1585506942812-e72b29cef752?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480" srcset="https://images.unsplash.com/photo-1585506942812-e72b29cef752?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480 640w, https://images.unsplash.com/photo-1585506942812-e72b29cef752?fit=crop&amp;auto=format&amp;q=80&amp;w=960&amp;h=720 960w" sizes="(max-width:700px) 92vw, 340px" width="640" height="480" alt="The Taj Mahal, Agra, India" loading="lazy" decoding="async"><h3>India</h3></a>
         <div class="dest-body">
-          <p class="promo" data-until="2026-12-20"><b>Qatar Airways deal</b>India to the US in business class, one way, from April 1, 2027, up to 40% below Qatar&rsquo;s own price. Book by Dec 20.</p><p class="promo" data-after="2026-12-20" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.</p>
+          <a class="promo" href="tel:+16305665249" data-call data-until="2026-12-20"><b>Qatar Airways deal</b>India to the US in business class, one way, from April 1, 2027, up to 40% below Qatar&rsquo;s own price. Book by Dec 20.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a><a class="promo" href="tel:+16305665249" data-call data-after="2026-12-20" hidden><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a>
           <div class="dest-act"><a class="btn sm" href="/?quote=1&amp;to=India" data-ev="travel_go_india">Get my options &rarr;</a><a class="lnk" href="/business-class-to-india.html" data-ev="travel_guide_india">India guide &rarr;</a></div>
         </div>
       </article>
       <article class="dest">
         <a class="dest-ph" href="/business-class-to-tokyo.html" data-ev="travel_photo_tokyo"><img src="https://images.unsplash.com/photo-1698742324562-1c2ed86eb1f6?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480" srcset="https://images.unsplash.com/photo-1698742324562-1c2ed86eb1f6?fit=crop&amp;auto=format&amp;q=80&amp;w=640&amp;h=480 640w, https://images.unsplash.com/photo-1698742324562-1c2ed86eb1f6?fit=crop&amp;auto=format&amp;q=80&amp;w=960&amp;h=720 960w" sizes="(max-width:700px) 92vw, 340px" width="640" height="480" alt="Tokyo Tower at night" loading="lazy" decoding="async"><h3>Tokyo</h3></a>
         <div class="dest-body">
-          <p class="promo"><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.</p>
+          <a class="promo" href="tel:+16305665249" data-call><b>Coupon JOE2027</b>$300 off business class, $100 off premium economy.<span class="pcall">&#128222; Tap to call Joe: (630) 566-5249</span></a>
           <div class="dest-act"><a class="btn sm" href="/?quote=1&amp;to=Tokyo" data-ev="travel_go_tokyo">Get my options &rarr;</a><a class="lnk" href="/business-class-to-tokyo.html" data-ev="travel_guide_tokyo">Tokyo guide &rarr;</a></div>
         </div>
       </article>
@@ -229,6 +237,7 @@
   const beacon = ev => { try { navigator.sendBeacon('https://joecooper-leads.sales-41f.workers.dev/e', JSON.stringify({ ev })); } catch (e) {} };
   beacon(['visit_travel']);
   document.querySelectorAll('[data-ev]').forEach(a => a.addEventListener('click', () => beacon(['travel_click', a.dataset.ev])));
+  document.querySelectorAll('[data-call]').forEach(a => a.addEventListener('click', () => beacon(['call_click', 'travel_offer_call'])));
 </script>
 </body>
 </html>
