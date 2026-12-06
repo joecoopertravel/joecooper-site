@@ -1448,8 +1448,8 @@
     <form id="simpleForm" novalidate>
       <h3 id="sTitle">Tell Joe about your <em>trip</em></h3>
       <p class="s-sub">Just a few simple questions. No payment, no account. Joe replies personally, usually within 1 hour.</p>
-      <a class="s-call" href="tel:+16305665249">📞 Rather talk? Call Joe: (630) 566-5249</a>
-      <button type="button" class="s-cb" data-callback>☎️ Or request a callback: just your name and phone</button>
+      <a class="s-call" href="tel:+16305665249"><svg class="s-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Rather talk? Call Joe: (630) 566-5249</a>
+      <button type="button" class="s-cb" data-callback><svg class="s-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Or request a callback: just your name and phone</button>
       <p class="s-or">or fill in this short form:</p>
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <label for="sFrom">Where are you flying from?</label>
@@ -1499,7 +1499,7 @@
       <div class="s-tick" aria-hidden="true">✅</div>
       <h3>Thank you<span id="sDoneName"></span>!</h3>
       <p class="s-sub">Joe has your request (reference <b id="sRef"></b>) and will call or email you, usually within 1 hour.</p>
-      <a class="s-call" href="tel:+16305665249">📞 Urgent? Call Joe: (630) 566-5249</a>
+      <a class="s-call" href="tel:+16305665249"><svg class="s-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Urgent? Call Joe: (630) 566-5249</a>
       <button type="button" class="s-send s-close2">Close</button>
     </div>
   </div>
@@ -1511,7 +1511,7 @@
     <button class="s-x" type="button" aria-label="Close">&times;</button>
     <form id="cbForm" novalidate>
       <h3 id="cbTitle">Talk to <em>Joe</em></h3>
-      <a class="s-call" href="tel:+16305665249">📞 Call Joe now: (630) 566-5249</a>
+      <a class="s-call" href="tel:+16305665249"><svg class="s-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Call Joe now: (630) 566-5249</a>
       <p class="s-or">or let Joe call you. Just two things:</p>
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <label for="cbName">Your name</label>
@@ -3335,9 +3335,13 @@
   .s-x:hover{color:var(--gold-2)}
   .sbox .s-fine,.sbox .s-detail{color:#c9d4e0}
   .sbox .s-fine a{color:var(--gold-2)}
-  .s-cb{background:transparent;color:#a7f3c4;border:2px solid rgba(74,222,128,.55)}
-  .s-cb:hover{background:rgba(74,222,128,.1)}
-  .s-call{background:#1f7a4d;box-shadow:0 8px 24px rgba(31,122,77,.35)}
+  /* Joe 2026-12-06: "keep the same design as the website": call = gold like the site's big buttons, callback = gold outline */
+  .s-call{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--navy) !important;box-shadow:0 8px 26px rgba(212,168,83,.35);transition:transform .2s,box-shadow .2s}
+  .s-call:hover{background:linear-gradient(135deg,#f3d58f,var(--gold-2));transform:translateY(-2px);box-shadow:0 14px 34px rgba(212,168,83,.45)}
+  .s-cb{background:transparent;color:var(--gold-2);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;gap:10px}
+  .s-cb:hover{background:rgba(212,168,83,.12)}
+  .s-ico{width:20px;height:20px;flex:none}
+  .sbox.cbbox .s-or{color:#c9d4e0}
   .sbox .s-done h3{color:#fff}
   .sbox .ac{position:relative}
   .sbox .ac-list{box-shadow:0 16px 40px rgba(0,0,0,.45)}
