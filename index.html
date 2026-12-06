@@ -720,6 +720,35 @@
   .alert-card.sent .ok{display:block;margin-top:22px;color:#d5dbe3}
   .alert-card.sent .ok b{color:var(--gold-2)}
   @media(max-width:700px){.alert-form{grid-template-columns:1fr}.alert-form .em{grid-column:auto}.alert-card{padding:34px 20px}}
+  /* Fare deals box, two steps (Joe 2026-12-06): step 1 email only, step 2 the optional route */
+  .fa-card .lead b.fa-code{color:var(--gold-2);letter-spacing:.06em}
+  .fa-form{display:flex;gap:12px;max-width:640px;margin:26px auto 0}
+  .fa-email{flex:1;position:relative;display:block}
+  .fa-email svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:21px;height:21px;color:var(--gold-2);pointer-events:none}
+  .fa-email input{width:100%;height:58px;padding:0 16px 0 50px;border:1px solid rgba(212,168,83,.45);background:rgba(7,17,29,.55);color:#fff;font:17px Inter,sans-serif;border-radius:6px}
+  .fa-email input::placeholder{color:#8a97a8}
+  .fa-email input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,168,83,.2)}
+  .fa-form .btn{height:58px;padding:0 30px;justify-content:center;font-size:16px;white-space:nowrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fa-route{display:none}
+  .alert-card.step2 .fa-form,.alert-card.step2 .fine-a,.alert-card.step2 #alertMsg{display:none}
+  .alert-card.step2 .fa-route{display:block}
+  .alert-card.sent .fa-form,.alert-card.sent .fa-route{display:none}
+  .fa-yes{font-size:19px;color:#fff;margin:22px auto 4px}
+  .fa-yes b{color:var(--gold-2);letter-spacing:.05em}
+  .fa-q{color:#d3dbe4;margin:0 auto 16px;font-size:17px}
+  .fa-row{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;max-width:780px;margin:0 auto;text-align:left;align-items:end}
+  .fa-row .ac{position:relative}
+  .fa-row label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9fb0c4;margin-bottom:6px}
+  .fa-row input{width:100%;height:52px;padding:0 14px;border:1px solid rgba(212,168,83,.35);background:rgba(7,17,29,.55);color:#fff;font:16px Inter,sans-serif;border-radius:6px}
+  .fa-row input::placeholder{color:#7d8a9a}
+  .fa-row input:focus{outline:none;border-color:var(--gold)}
+  .fa-row .btn{height:52px;justify-content:center;white-space:nowrap}
+  .fa-row .ac-list{min-width:300px}
+  .fa-row .ac-list .tx b{color:var(--ink)}
+  .fa-skip{margin-top:14px;background:none;border:0;color:#c9d4e0;text-decoration:underline;font:15px Inter,sans-serif;cursor:pointer}
+  .fa-skip:hover{color:var(--gold-2)}
+  @media(max-width:700px){.fa-form{flex-direction:column}.fa-form .btn{width:100%}.fa-row{grid-template-columns:1fr}.fa-row .btn{width:100%}}
   /* "Beat my booking" (Joe 2026-12-01, idea #3): same card look as the fare alerts. Hidden until BEAT_ON (or ?preview=beat). */
   .beat{padding-top:56px;scroll-margin-top:90px}
   .beat[hidden]{display:none}
@@ -1320,28 +1349,36 @@
 <!-- ================= FARE ALERTS ================= -->
 <section id="alerts" class="alerts">
   <div class="wrap">
-    <div class="alert-card reveal" id="alertCard">
+    <!-- Joe 2026-12-06 (fare alerts idea): ONE email box first (more sign-ups), then ONE optional question, the route, so Joe still gets
+         routes to quote. No "$50 off": everyone already has JOE2027, so the box offers fare drops + that coupon. Consent line for the deal emails. -->
+    <div class="alert-card fa-card reveal" id="alertCard">
       <div class="bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
-      <h2>Not ready to book? <em>Get fare alerts.</em></h2>
-      <p class="lead">Tell me the route. When a good business class fare shows up, I'll email it to you personally. No spam, no obligation.</p>
-      <form class="alert-form" id="alertForm" novalidate>
+      <h2>Business class fare drops, <em>by email</em></h2>
+      <p class="lead">The best business class and premium economy fares I find, sent to you personally. Plus your coupon <b class="fa-code">JOE2027</b>: $300 off business class, $100 off premium economy, on trips from or to the US.</p>
+      <form class="fa-form" id="alertForm" novalidate>
         <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-        <div class="ac"><label for="aFrom">From</label><input id="aFrom" name="from" placeholder="City or airport" autocomplete="off" maxlength="80" spellcheck="false"
-               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="aFrom-list">
-          <ul class="ac-list" id="aFrom-list" role="listbox" hidden></ul></div>
-        <div class="ac"><label for="aTo">To</label><input id="aTo" name="to" placeholder="City or airport" autocomplete="off" maxlength="80" spellcheck="false"
-               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="aTo-list">
-          <ul class="ac-list" id="aTo-list" role="listbox" hidden></ul></div>
-        <div class="aw"><label for="aWhenBtn">Dates</label>
-          <button type="button" class="a-dbtn" id="aWhenBtn" aria-haspopup="dialog"><span>Any dates</span></button>
-          <input type="hidden" name="when" id="aWhen" value="Flexible / any time">
-          <div class="cal a-cal" id="aCal" role="dialog" aria-label="Choose dates" hidden></div></div>
-        <div class="em"><label for="aEmail">Your email</label><input id="aEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="120"></div>
-        <div class="em"><label for="aPhone">Your phone</label><input id="aPhone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 123-4567" maxlength="30"></div>
-        <button class="btn btn-gold" type="submit">Alert me</button>
+        <label class="fa-email" for="aEmail"><span class="sr">Your email</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <input id="aEmail" name="email" type="email" autocomplete="email" placeholder="Your email address" maxlength="120"></label>
+        <button class="btn btn-gold" type="submit">Get fare deals</button>
       </form>
       <p class="err" id="alertMsg" role="alert"></p>
-      <p class="fine-a">Unsubscribe any time with one reply. Your email is used only for these alerts.</p>
+      <p class="fine-a">By giving your email you agree to receive occasional fare deals and offers from Joe Cooper Travel. Unsubscribe any time with one reply.</p>
+      <form class="fa-route" id="alertRoute" novalidate>
+        <p class="fa-yes">✅ You're in! Your coupon <b>JOE2027</b> is ready to use.</p>
+        <p class="fa-q">One optional question: where would you like to fly? I'll watch that route for you.</p>
+        <div class="fa-row">
+          <div class="ac"><label for="aFrom">From</label><input id="aFrom" name="from" placeholder="City or airport" autocomplete="off" maxlength="80" spellcheck="false"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="aFrom-list">
+            <ul class="ac-list" id="aFrom-list" role="listbox" hidden></ul></div>
+          <div class="ac"><label for="aTo">To</label><input id="aTo" name="to" placeholder="City or airport" autocomplete="off" maxlength="80" spellcheck="false"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="aTo-list">
+            <ul class="ac-list" id="aTo-list" role="listbox" hidden></ul></div>
+          <button class="btn btn-gold" type="submit">Watch this route</button>
+        </div>
+        <p class="err" id="alertMsg2" role="alert"></p>
+        <button type="button" class="fa-skip" id="alertSkip">Skip, just send me the deals</button>
+      </form>
       <p class="ok" id="alertOk"></p>
     </div>
   </div>
@@ -1705,7 +1742,7 @@
   const nudge = document.getElementById('nudge');
   let nudged = false;
   function showNudge() {
-    if (nudged || document.getElementById('alertCard').classList.contains('sent')) return;
+    if (nudged || /\b(sent|step2)\b/.test(document.getElementById('alertCard').className)) return;
     nudged = true;
     const f = form.from.value.trim(), to = form.to.value.trim();
     const sd = document.getElementById('winterDeals');
@@ -1746,7 +1783,7 @@
     if (!aFrom.value) aFrom.value = form.from.value.trim();
     if (!aTo.value) aTo.value = form.to.value.trim();
     document.getElementById('alerts').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => document.getElementById(aTo.value ? 'aEmail' : 'aFrom').focus({ preventScroll: true }), 700);
+    setTimeout(() => document.getElementById('aEmail').focus({ preventScroll: true }), 700);   // 2026-12-06: email first, route is step 2
   });
   document.querySelectorAll('[data-open-quote]').forEach(b => b.addEventListener('click', () => openQuote(b)));
   // Premium economy to Europe (Joe, 2026-11-27): the line under the seasonal banner opens the quote with premium economy picked
@@ -2780,123 +2817,92 @@
     startChat();
   });
 
-  // Fare alerts: route + email, emailed to sales@ (Web3Forms) with a Telegram ping, like quote requests.
+  // Fare deals box (Joe 2026-12-06): step 1 = email only (one field = more sign-ups), step 2 = ONE optional question, the route.
+  // Both steps go to sales@ (Web3Forms) and Joe's Telegram (worker, kind fare_alert); the watcher keeps the list in deal-subscribers.csv.
   (function () {
     const card = document.getElementById('alertCard');
-    const af = document.getElementById('alertForm');
-    const am = document.getElementById('alertMsg');
-    // Airport suggestions, same as in the request window.
+    const af = document.getElementById('alertForm'), ar = document.getElementById('alertRoute');
+    const am = document.getElementById('alertMsg'), am2 = document.getElementById('alertMsg2');
     const aFrom = document.getElementById('aFrom'), aTo = document.getElementById('aTo');
     setupAC(aFrom); setupAC(aTo);
     aFrom.addEventListener('picked', () => aTo.focus());
-    aTo.addEventListener('picked', () => { if (!aDep) openA(); });
-
-    // Date grid: tap a departure, then (optionally) a return. "Any dates" keeps the alert open-ended.
-    const when = document.getElementById('aWhen');
-    const aBtn = document.getElementById('aWhenBtn'), aCal = document.getElementById('aCal');
-    let aDep = '', aRet = '', aView = null;
-    const aText = () => aDep ? short(aDep) + (aRet ? ' → ' + short(aRet) : ' (one way / return open)') : 'Flexible / any time';
-    function aSync() {
-      when.value = aText();
-      aBtn.innerHTML = `<span${aDep ? '' : ' style="color:#7d8a9a"'}>${aDep ? esc(short(aDep) + (aRet ? ' → ' + short(aRet) : '')) : 'Any dates'}</span>` + ICON_CAL;
-      aBtn.classList.toggle('on', !aCal.hidden);
-    }
-    function aRender() {
-      const months = window.innerWidth >= 720 ? 2 : 1;
-      const first = parse(today); first.setDate(1);
-      const last = parse(maxDate); last.setDate(1);
-      const canPrev = aView > first, canNext = new Date(aView.getFullYear(), aView.getMonth() + months, 1) <= last;
-      const picking = aDep && !aRet ? 'Select return (optional)' : 'Select departure';
-      let h = `<div class="cal-top"><span class="cal-step">${picking}</span><span class="cal-nav"><button type="button" data-nav="-1" aria-label="Previous month" ${canPrev ? '' : 'disabled'}>‹</button><button type="button" data-nav="1" aria-label="Next month" ${canNext ? '' : 'disabled'}>›</button></span></div><div class="cal-months">`;
-      for (let k = 0; k < months; k++) {
-        const m = new Date(aView.getFullYear(), aView.getMonth() + k, 1);
-        const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
-        h += `<div class="cal-m"><h4>${m.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</h4><div class="cal-grid">`
-          + ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(w => `<span class="wd">${w}</span>`).join('') + '<span></span>'.repeat(m.getDay());
-        for (let d = 1; d <= days; d++) {
-          const s = iso(new Date(m.getFullYear(), m.getMonth(), d));
-          const cls = ['d', s === today && 'today', s === aDep && 'start', s === aRet && 'end', aDep && aRet && s > aDep && s < aRet && 'in'].filter(Boolean).join(' ');
-          h += `<button type="button" class="${cls}" data-d="${s}" ${s < today || s > maxDate ? 'disabled' : ''} aria-label="${nice(s)}">${d}</button>`;
-        }
-        h += '</div></div>';
-      }
-      h += `</div><div class="cal-foot"><button type="button" class="clear" data-a="any">Any dates</button><button type="button" class="cal-done" data-a="done">Done</button></div>`;
-      aCal.innerHTML = h;
-    }
-    function openA() { const b = parse(aDep || today); aView = new Date(b.getFullYear(), b.getMonth(), 1); aCal.hidden = false; aRender(); aSync(); }
-    function closeA() { aCal.hidden = true; aSync(); }
-    aBtn.addEventListener('click', () => aCal.hidden ? openA() : closeA());
-    aCal.addEventListener('click', e => {
-      const b = e.target.closest('button');
-      if (!b || b.disabled) return;
-      if (b.dataset.d) {
-        const s = b.dataset.d;
-        if (!aDep || aRet || s <= aDep) { aDep = s; aRet = ''; } else aRet = s;
-        aRender(); aSync();
-        if (aRet) setTimeout(closeA, 250);
-      } else if (b.dataset.nav) { aView = new Date(aView.getFullYear(), aView.getMonth() + Number(b.dataset.nav), 1); aRender(); }
-      else if (b.dataset.a === 'any') { aDep = aRet = ''; closeA(); }
-      else if (b.dataset.a === 'done') closeA();
-    });
-    document.addEventListener('mousedown', e => { if (!aCal.hidden && !e.target.closest('.aw')) closeA(); });
-    aCal.addEventListener('keydown', e => { if (e.key === 'Escape') { closeA(); aBtn.focus(); } });
-    aSync();
-
+    let ref = '', email = '', hp = '';
+    const W3 = (subject, fields) => fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject, from_name: 'joecooper.travel', replyto: email, botcheck: hp }, fields))
+    }).then(r => r.json());
+    const TG = fields => fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ website: hp }, fields)), keepalive: true }).catch(() => {});
     af.addEventListener('focusin', () => track('alert_start'), { once: true });
     af.addEventListener('submit', async e => {
       e.preventDefault();
       am.textContent = '';
-      const f = Object.fromEntries(new FormData(af));
+      hp = af.website.value || '';
       // Read the box directly and trim it: browser autofill can leave stray spaces that a strict check rejects.
-      f.email = document.getElementById('aEmail').value.trim();
-      if (!f.to.trim()) { am.textContent = 'Where would you like to fly? Type a city or country.'; af.to.focus(); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) { am.textContent = f.email ? 'Please check your email address.' : 'Please type your email address.'; af.email.focus(); return; }
-      f.phone = document.getElementById('aPhone').value.trim();
-      if (f.phone.replace(/\D/g, '').length < 7) { am.textContent = 'Please enter your phone number, so Joe can reach you quickly.'; af.phone.focus(); return; }
+      email = document.getElementById('aEmail').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { am.textContent = email ? 'Please check your email address.' : 'Please type your email address.'; af.email.focus(); return; }
       const btn = af.querySelector('button[type="submit"]');
       btn.disabled = true; btn.textContent = 'Saving…';
       const d = new Date();
-      const ref = 'FA-' + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
-      const route = `${f.from.trim() || 'Any US city'} → ${f.to.trim()}`;
-      const fields = { kind: 'fare_alert', reference: ref, from: f.from.trim(), to: f.to.trim(), when: f.when, email: f.email.trim(), phone: f.phone };
+      ref = 'FA-' + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+      const fields = { kind: 'fare_alert', step: 'email', reference: ref, email, source: 'Fare deals box (home page)', consent: 'Yes: agreed to occasional fare deals and offers by email' };
       try {
-        const r = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(Object.assign({
-            access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3',
-            subject: `Fare alert ${ref} · ${route} · ${f.when}`,
-            from_name: 'joecooper.travel',
-            replyto: fields.email,
-            botcheck: f.website || ''
-          }, fields))
-        });
-        const j = await r.json();
+        const j = await W3(`Deals signup ${ref} · ${email}`, fields);
         if (!j.success) throw new Error('web3forms');
-        fetch('https://joecooper-leads.sales-41f.workers.dev/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(Object.assign({ website: f.website }, fields)),
-          keepalive: true
-        }).catch(() => {});
+        TG(fields);
         track('alert_sent');
         flushEv();
-        document.getElementById('alertOk').innerHTML = `Done! I'll watch <b>${esc(route)}</b> (${esc(aDep ? f.when : f.when.toLowerCase())}) and email you when a good fare appears.<br>Need options right now? <a href="#" data-open-quote-alert style="color:var(--gold-2)">Request a quote</a>.`;
-        card.classList.add('sent');
+        card.classList.add('step2');
         hideNudge();
+        // The route they looked at in the quote window, if any, is filled in for them.
+        if (!aFrom.value && form.from.value.trim()) aFrom.value = form.from.value.trim();
+        if (!aTo.value && form.to.value.trim()) aTo.value = form.to.value.trim();
+        loadAirports();
+        setTimeout(() => (aFrom.value ? aTo : aFrom).focus({ preventScroll: true }), 150);
       } catch {
         am.textContent = 'Something went wrong. Please email sales@joecooper.travel or try again.';
       } finally {
-        btn.disabled = false; btn.textContent = 'Alert me';
+        btn.disabled = false; btn.textContent = 'Get fare deals';
       }
     });
-    // "Request a quote" link in the thank-you note opens the chat with the same route.
+    function done(route) {
+      document.getElementById('alertOk').innerHTML = (route
+        ? `Done! I'll watch <b>${esc(route)}</b> and email you when a good fare appears.`
+        : `Done! You'll get my best fare deals by email. Your coupon: <b>JOE2027</b>.`)
+        + `<br>Need options right now? <a href="#" data-open-quote-alert>Request a quote</a>.`;
+      card.classList.remove('step2');
+      card.classList.add('sent');
+    }
+    ar.addEventListener('submit', async e => {
+      e.preventDefault();
+      am2.textContent = '';
+      const from = aFrom.value.trim(), to = aTo.value.trim();
+      if (!to) { am2.textContent = 'Where would you like to fly? Type a city, or tap Skip.'; aTo.focus(); return; }
+      const route = `${from || 'Any US city'} → ${to}`;
+      const btn = ar.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Saving…';
+      const fields = { kind: 'fare_alert', step: 'route', reference: ref, email, from, to, when: 'Any dates' };
+      try {
+        const j = await W3(`Fare alert ${ref} · ${route}`, fields);
+        if (!j.success) throw new Error('web3forms');
+        TG(fields);
+        track('alert_route');
+        flushEv();
+        done(route);
+      } catch {
+        am2.textContent = 'Something went wrong. Please try again, or tap Skip.';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Watch this route';
+      }
+    });
+    document.getElementById('alertSkip').addEventListener('click', () => { track('alert_skip'); done(''); });
+    // "Request a quote" link in the thank-you note opens the quote window with the same route.
     card.addEventListener('click', e => {
       if (!e.target.closest('[data-open-quote-alert]')) return;
       e.preventDefault();
       if (sheet.classList.contains('sent')) { sheet.classList.remove('sent'); form.reset(); resetDates(); syncTrip(); }
-      form.from.value = af.from.value.trim();
-      form.to.value = af.to.value.trim();
+      form.from.value = aFrom.value.trim();
+      form.to.value = aTo.value.trim();
       loadAirports();
       chatStarted = false;
       openQuote(null);
