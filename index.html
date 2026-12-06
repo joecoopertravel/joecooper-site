@@ -1060,7 +1060,9 @@
       <button class="cta-big" type="button" data-open-quote>Request a quote
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
-      <button class="cb-hero" type="button" data-callback>📞 Joe calls me back</button>
+      <button class="cta-big cb-hero" type="button" data-callback>Request a callback
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      </button>
     </div>
     <p class="note rise d5">Complimentary &amp; discreet · Prefer to talk? <a href="tel:+16305665249">Call (630) 566-5249</a></p>
   </div>
@@ -1080,26 +1082,50 @@
 <section id="promos" class="center promos" aria-label="Promotions">
   <div class="wrap">
     <div class="eyebrow reveal">Promos</div>
-    <h2 class="reveal">Joe's <em>$300 coupon</em></h2>
+    <h2 class="reveal">This season's <em>offers</em></h2>
+    <!-- Joe 2026-12-06: "keep the same design for all promo" · BA · Qatar · Europe · Christmas · Early book 2027 · "must be 6 in total". Terms as Joe gave them; no invented prices. -->
     <div class="pr-grid">
       <div class="pr-card pr-main reveal">
+        <p class="pr-tag">Joe's coupon</p>
         <div class="pr-amt">$300 <span>off</span></div>
         <p class="pr-what">Any business class or premium economy trip from the US to anywhere in the world, or back to the US.</p>
         <p class="pr-code">Code <b>JOE2027</b> · added automatically when you ask through this website</p>
         <button type="button" class="pr-btn" data-open-quote data-promo="JOE2027">Get my $300 off &rarr;</button>
       </div>
-      <div class="pr-card reveal">
-        <div class="pr-ico" aria-hidden="true">💸</div>
-        <h3>Found a price already?</h3>
-        <p class="pr-what">Send Joe the price you found on the airline's website or anywhere else. He'll try to beat it, and tell you honestly if he can't.</p>
-        <a class="pr-btn pr-ghost" href="#beat">Beat my price &rarr;</a>
+      <div class="pr-card pr-main reveal">
+        <p class="pr-tag">British Airways</p>
+        <div class="pr-amt pr-word">London &amp; Europe</div>
+        <p class="pr-what">Business class and premium economy from New York, Boston, Washington, Chicago, Miami, Los Angeles, San Francisco and other US cities to London and the rest of Europe. Often well below BA's own website.</p>
+        <p class="pr-code">Travel by <b>January 31, 2027</b></p>
+        <button type="button" class="pr-btn" data-open-quote data-to="London" data-promo="British Airways promo">Get my BA fare &rarr;</button>
       </div>
-      <div class="pr-card reveal">
-        <div class="pr-ico" aria-hidden="true">📞</div>
-        <h3>Prefer to talk?</h3>
-        <p class="pr-what">Call Joe and tell him your trip, or leave your name and phone and Joe calls you. No forms, no apps.</p>
-        <a class="pr-btn pr-ghost" href="tel:+16305665249">Call (630) 566-5249</a>
-        <button type="button" class="pr-btn" data-callback>Joe calls me back</button>
+      <div class="pr-card pr-main reveal">
+        <p class="pr-tag">Qatar Airways</p>
+        <div class="pr-amt pr-word">India &rarr; USA</div>
+        <p class="pr-what">Bringing family over from India? Business class from any city in India to any US city Qatar flies to, one way, any day from April 1, 2027. Up to 40% below Qatar's own price.</p>
+        <p class="pr-code">Book by <b>December 20, 2026</b></p>
+        <button type="button" class="pr-btn" data-open-quote data-from="India" data-promo="Qatar India to USA">Ask about Qatar &rarr;</button>
+      </div>
+      <div class="pr-card pr-main reveal">
+        <p class="pr-tag">Europe</p>
+        <div class="pr-amt pr-word">Premium economy</div>
+        <p class="pr-what">A wider seat, more legroom and better meals, for much less than business class. Joe has especially good premium economy fares from the US to Europe right now.</p>
+        <p class="pr-code">Your <b>JOE2027</b> $300 coupon applies too</p>
+        <button type="button" class="pr-btn" data-open-quote data-to="Europe" data-pe data-promo="Europe premium economy">Get Europe fares &rarr;</button>
+      </div>
+      <div class="pr-card pr-main reveal" data-until="2026-12-31">
+        <p class="pr-tag">Christmas</p>
+        <div class="pr-amt">$150 <span>off</span></div>
+        <p class="pr-what">Santa's voucher: $150 off one business or first class booking, to any destination.</p>
+        <p class="pr-code">Code <b>SANTA150</b> · book by December 31, 2026</p>
+        <button type="button" class="pr-btn" data-open-quote data-promo="SANTA150">Use my Santa voucher &rarr;</button>
+      </div>
+      <div class="pr-card pr-main reveal">
+        <p class="pr-tag">Early booking</p>
+        <div class="pr-amt">2027</div>
+        <p class="pr-what">Spring, summer or Christmas 2027? The best business class seats and fares go first. Tell Joe your dates now. He watches the prices and tells you when it's the right moment to book.</p>
+        <p class="pr-code">Your <b>JOE2027</b> $300 coupon applies for trips from or to the US</p>
+        <button type="button" class="pr-btn" data-open-quote data-promo="Early booking 2027">Plan my 2027 trip &rarr;</button>
       </div>
     </div>
   </div>
@@ -1164,7 +1190,7 @@
         <button class="btn btn-gold" type="submit">Beat my price &rarr;</button>
       </form>
       <p class="err" id="beatMsg" role="alert"></p>
-      <p class="beat-note">No screenshot? Forward the airline's email to <a href="mailto:sales@joecooper.travel?subject=Beat%20my%20price">sales@joecooper.travel</a>, call Joe and read it to him: <a href="tel:+16305665249">(630) 566-5249</a>, or <button type="button" class="cb-link" data-callback>ask Joe to call you</button>.</p>
+      <p class="beat-note">No screenshot? Forward the airline's email to <a href="mailto:sales@joecooper.travel?subject=Beat%20my%20price">sales@joecooper.travel</a>, call Joe and read it to him: <a href="tel:+16305665249">(630) 566-5249</a>, or <button type="button" class="cb-link" data-callback>request a callback</button>.</p>
       <p class="ok" id="beatOk"><b>Thank you!</b> Joe is checking your booking and will reply within a few hours. Urgent? Call <a href="tel:+16305665249">(630) 566-5249</a>.</p>
     </div>
   </div>
@@ -1387,7 +1413,7 @@
 <!-- Joe 2026-12-06 ("imagine you are a 75 old granny"): the green button opens "Talk to Joe": call now, or leave name + phone for a call back. -->
 <button type="button" class="call-fab" data-callback aria-label="Talk to Joe: call now, or Joe calls you back">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
-  <span class="tip">Talk to Joe · call now or Joe calls you</span>
+  <span class="tip">Talk to Joe · call or request a callback</span>
 </button>
 
 <div class="nudge" id="nudge" role="status" hidden>
@@ -1419,16 +1445,20 @@
   <div class="sbox" id="sBox">
     <button class="s-x" type="button" aria-label="Close">&times;</button>
     <form id="simpleForm" novalidate>
-      <h3 id="sTitle">Tell Joe about your trip</h3>
+      <h3 id="sTitle">Tell Joe about your <em>trip</em></h3>
       <p class="s-sub">Just a few simple questions. No payment, no account. Joe replies personally, usually within 1 hour.</p>
       <a class="s-call" href="tel:+16305665249">📞 Rather talk? Call Joe: (630) 566-5249</a>
-      <button type="button" class="s-cb" data-callback>☎️ Or Joe calls you. Just your name and phone, nothing else.</button>
+      <button type="button" class="s-cb" data-callback>☎️ Or request a callback: just your name and phone</button>
       <p class="s-or">or fill in this short form:</p>
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <label for="sFrom">Where are you flying from?</label>
-      <input id="sFrom" name="from" placeholder="City, for example Chicago" autocomplete="off" maxlength="80">
+      <div class="ac"><input id="sFrom" name="from" placeholder="City or airport, for example Chicago" autocomplete="off" maxlength="80" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sFrom-list">
+        <ul class="ac-list" id="sFrom-list" role="listbox" hidden></ul></div>
       <label for="sTo">Where would you like to go?</label>
-      <input id="sTo" name="to" placeholder="City, for example London" autocomplete="off" maxlength="80">
+      <div class="ac"><input id="sTo" name="to" placeholder="City or airport, for example London" autocomplete="off" maxlength="80" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sTo-list">
+        <ul class="ac-list" id="sTo-list" role="listbox" hidden></ul></div>
       <div class="s-row">
         <div><label for="sDep">Departure date</label><input id="sDep" name="depart" type="date" class="s-date"></div>
         <div id="sRetWrap"><label for="sRet">Return date</label><input id="sRet" name="return" type="date" class="s-date"></div>
@@ -1479,7 +1509,7 @@
   <div class="sbox cbbox" id="cbBox">
     <button class="s-x" type="button" aria-label="Close">&times;</button>
     <form id="cbForm" novalidate>
-      <h3 id="cbTitle">Talk to Joe</h3>
+      <h3 id="cbTitle">Talk to <em>Joe</em></h3>
       <a class="s-call" href="tel:+16305665249">📞 Call Joe now: (630) 566-5249</a>
       <p class="s-or">or let Joe call you. Just two things:</p>
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -2169,6 +2199,7 @@
   }
   setupAC(form.from);
   setupAC(form.to);
+  window.jcSetupAC = setupAC; window.jcLoadAirports = loadAirports;   // used by the simple request form (Joe 12-06: "upload airports here as well")
   // Start fetching the airport list as soon as someone opens the quote window.
   document.querySelectorAll('[data-open-quote]').forEach(b => b.addEventListener('click', loadAirports));
 
@@ -3164,7 +3195,11 @@
 
   .promos{background:linear-gradient(180deg,var(--navy-2),var(--navy));color:#fff;padding:90px 0;scroll-margin-top:90px}
   .promos h2{color:#fff}
-  .pr-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px;margin-top:34px;text-align:left}
+  .pr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;text-align:left}
+  .pr-tag{font:600 13px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);margin:0}
+  .pr-amt.pr-word{font-size:clamp(34px,3.2vw,44px);line-height:1.05}
+  .pr-card[hidden]{display:none}
+  @media(min-width:901px) and (max-width:1100px){.pr-grid{grid-template-columns:repeat(2,1fr)}}
   .pr-card{background:rgba(255,255,255,.04);border:1px solid rgba(212,168,83,.28);border-radius:14px;padding:30px 28px;display:flex;flex-direction:column;gap:12px}
   .pr-main{background:linear-gradient(160deg,#1a2f52,#0f1f36);border-color:rgba(212,168,83,.65)}
   .pr-amt{font:600 64px/1 Oswald,sans-serif;color:var(--gold-2)}
@@ -3222,10 +3257,11 @@
 
   /* ===== Call me back (Joe 2026-12-06 granny test) ===== */
   button.call-fab{border:0;cursor:pointer;padding:0;font:inherit}
-  .cb-hero{display:inline-block;margin:14px 0 0 14px;cursor:pointer;background:#1f7a4d;color:#fff;border:0;border-radius:8px;
-           font:600 clamp(17px,2vw,20px) Inter,sans-serif;padding:clamp(16px,2vw,20px) 28px;box-shadow:0 10px 30px rgba(31,122,77,.35);vertical-align:top}
-  .cb-hero:hover{background:#18653f}
-  @media(max-width:700px){.cb-hero{display:block;width:100%;max-width:340px;margin:14px auto 0}}
+  /* Joe 12-06: "keep the same design, name it: Request a callback" = same button as Request a quote */
+  .cta-big.cb-hero{margin-left:18px}
+  .cta-big.cb-hero svg{width:20px;height:20px;vertical-align:-3px}
+  .cta-big.cb-hero:hover svg{transform:none}
+  @media(max-width:760px){.cta-big.cb-hero{margin:14px 0 0}}
   .s-cb{display:block;width:100%;margin-top:10px;cursor:pointer;background:#fff;color:#1f7a4d;border:2px solid #1f7a4d;border-radius:12px;font:600 17px Inter,sans-serif;padding:13px}
   .s-cb:hover{background:#eef7f1}
   .cb-link{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
@@ -3249,10 +3285,44 @@
   .nav-links a{font-size:15.5px;color:#eef1f5}
   .fine,.chat .fine-c{font-size:14px;color:#4b5563}
   .f label{font-size:15px;color:#2b3340}
-  .sbox .s-sub,.s-fine,.s-detail,.s-or{color:#374151}
   .s-fine,.s-detail{font-size:16px}
   footer{font-size:15px;color:#b3bdc9}
   @media(max-width:600px){.hero .note{font-size:15px}.lead{font-size:18px}}
+
+  /* ===== Simple form + Talk to Joe in the site's navy & gold (Joe 2026-12-06: "closer to website design, still must be user friendly") =====
+     Big type and big targets stay; colours follow the site. */
+  .sbox{background:linear-gradient(165deg,#16294a 0%,#0f1f36 55%,#0b1726 100%);color:#eef2f6;border:1px solid rgba(212,168,83,.5);border-top:3px solid var(--gold);
+        box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(212,168,83,.12)}
+  .sbox h3{color:#fff}
+  .sbox h3 em{color:var(--gold-2);font-style:italic}
+  .sbox .s-sub{color:#d3dbe4}
+  .sbox .s-or{color:#c9d4e0}
+  .sbox label{color:#fff}
+  .sbox input{background:rgba(255,255,255,.07);border:2px solid rgba(212,168,83,.38);color:#fff}
+  .sbox input::placeholder{color:#a3b0bf}
+  .sbox input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,168,83,.25);background:rgba(255,255,255,.1)}
+  .sbox input.s-date{color-scheme:dark}
+  .sbox .s-checks label{color:#eef2f6}
+  .s-chips span{background:rgba(255,255,255,.05);border:2px solid rgba(212,168,83,.32);color:#fff}
+  .s-chips span:hover{border-color:var(--gold-2)}
+  .s-chips input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+  .s-coupon{background:rgba(212,168,83,.12);border:1px solid rgba(212,168,83,.45);color:#f4e4bd}
+  .s-coupon b{color:var(--gold-2)}
+  .s-msg{color:#ffb4a8}
+  .s-x{color:#c9d4e0}
+  .s-x:hover{color:var(--gold-2)}
+  .sbox .s-fine,.sbox .s-detail{color:#c9d4e0}
+  .sbox .s-fine a{color:var(--gold-2)}
+  .s-cb{background:transparent;color:#a7f3c4;border:2px solid rgba(74,222,128,.55)}
+  .s-cb:hover{background:rgba(74,222,128,.1)}
+  .s-call{background:#1f7a4d;box-shadow:0 8px 24px rgba(31,122,77,.35)}
+  .sbox .s-done h3{color:#fff}
+  .sbox .ac{position:relative}
+  .sbox .ac-list{box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  .sbox .ac-list .tx b{font-size:17px}
+  .sbox .ac-list .tx small{font-size:14px;color:#5d6675}
+  .sbox .ac-list .code{font-size:15px}
+  .sbox .ac-list li{padding:11px 12px}
 </style>
 <script>
   // Simple request form (see #simpleModal). openQuote() in the main script calls window.openSimple when it exists.
@@ -3270,6 +3340,13 @@
     sDep.addEventListener('change', () => { sRet.min = sDep.value || tdy; if (sRet.value && sRet.value < sDep.value) sRet.value = ''; if (sDep.value && !sOne.checked && !sRet.value) setTimeout(() => { sRet.focus(); try { sRet.showPicker(); } catch (e) {} }, 150); });
     sOne.addEventListener('change', () => { document.getElementById('sRetWrap').style.visibility = sOne.checked ? 'hidden' : ''; if (sOne.checked) sRet.value = ''; });
     const niceD = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : '';
+    // Airport suggestions (same list as the detailed form). Picking one moves on to the next question.
+    if (window.jcSetupAC) {
+      const sFrom = document.getElementById('sFrom'), sTo = document.getElementById('sTo');
+      window.jcSetupAC(sFrom); window.jcSetupAC(sTo);
+      sFrom.addEventListener('picked', () => sTo.focus());
+      sTo.addEventListener('picked', () => { if (!sDep.value) { sDep.focus(); try { sDep.showPicker(); } catch (e) {} } });
+    }
     const close = () => {
       m.hidden = true; document.body.classList.remove('modal-open');
       if (!box.classList.contains('sent')) track('simple_closed_unsent');
@@ -3315,10 +3392,11 @@
       smsg.textContent = ''; sbtn.disabled = true; sbtn.textContent = 'Sending…';
       const d = new Date(), p2 = n => String(n).padStart(2, '0');
       const ref = 'JC-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
+      const pr = (last && last.dataset && last.dataset.promo) || '';
       const fields = {
         reference: ref, trip: /one.?way/i.test(ret) ? 'One way' : (ret ? 'Round trip' : '?'), from, to, depart: dep, return: ret || '(not given)',
-        travelers: pax, cabin, name, email, phone, promo: 'JOE2027 ($300 off, US to/from anywhere)',
-        notes: '📝 Simple form · 🎟 JOE2027 $300 coupon' + (last && last.dataset && last.dataset.promo ? ' (clicked in Promos)' : '')
+        travelers: pax, cabin, name, email, phone, promo: pr && pr !== 'JOE2027' ? `${pr} (clicked in Promos)` : 'JOE2027 ($300 off, US to/from anywhere)',
+        notes: '📝 Simple form · ' + (pr && pr !== 'JOE2027' ? `🏷 PROMO CLICKED: ${pr}` : '🎟 JOE2027 $300 coupon' + (pr ? ' (clicked in Promos)' : ''))
       };
       try {
         const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -3333,6 +3411,12 @@
         smsg.textContent = 'Sorry, something went wrong. Please call Joe at (630) 566-5249.';
       } finally { sbtn.disabled = false; sbtn.textContent = 'Send my request'; }
     });
+  })();
+
+  // Promo cards with an end date (data-until="YYYY-MM-DD") hide themselves after that day, e.g. Christmas SANTA150 after Dec 31.
+  (function () {
+    const p2 = n => String(n).padStart(2, '0'), d = new Date(), today = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+    document.querySelectorAll('.pr-card[data-until]').forEach(c => { if (today > c.dataset.until) c.hidden = true; });
   })();
 
   // "Talk to Joe" / call me back (Joe 2026-12-06): name + phone only. Any element with data-callback opens it.
