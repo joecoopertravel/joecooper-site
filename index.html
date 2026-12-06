@@ -2818,8 +2818,9 @@
   (function () {
     const qp = new URLSearchParams(location.search);
     if (!qp.has('quote')) return;
-    if (qp.get('from')) form.from.value = qp.get('from').slice(0, 80);
-    if (qp.get('to')) form.to.value = qp.get('to').slice(0, 80);
+    // Fill both the chat form and the short form the popup shows (route pages link here with ?quote=1&to=London).
+    const put = (k, el) => { const v = (qp.get(k) || '').slice(0, 80); if (v) { form[k].value = v; const s = document.getElementById(el); if (s) s.value = v; } };
+    put('from', 'sFrom'); put('to', 'sTo');
     loadAirports();
     setTimeout(() => openQuote(null), 600);
   })();
