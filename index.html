@@ -304,6 +304,10 @@
   footer{background:#060d16;color:#8d97a4;padding:48px 0;font-size:14px}
   .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   footer a{color:#c4ccd6}
+.tipbar{text-align:center;padding-bottom:26px;margin-bottom:30px;border-bottom:1px solid rgba(212,168,83,.18)}
+.tipbtn{display:inline-block;background:#d4a853;color:#0b1726 !important;text-decoration:none;font:600 17px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:15px 34px;border-radius:40px;transition:background .2s,transform .2s}
+.tipbtn:hover{background:#ecc77a;transform:translateY(-2px)}
+.tipbar small{display:block;margin-top:10px;font-size:13px;color:#8d97a4}
 
   /* scroll reveal */
   .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
@@ -1447,12 +1451,13 @@
 </section>
 
 <footer>
+  <div class="wrap tipbar"><a class="tipbtn" href="/thanks.html">&#9829; Say thanks to Joe</a><small>Happy with your trip? You can leave Joe a tip.</small></div>
   <div class="wrap foot">
     <div>
       <div class="logo">Joe <span>Cooper</span></div>
       <p style="margin-top:12px">2200 E Higgins Rd, Elk Grove Village, IL</p>
       <p><a href="tel:+16305665249">(630) 566-5249</a> · <a href="mailto:sales@joecooper.travel">sales@joecooper.travel</a></p>
-      <p><a href="/companies.html">For companies</a> · <a href="/agents.html">For travel agents</a> · <a href="/thanks.html">Say thanks</a></p>
+      <p><a href="/companies.html">For companies</a> · <a href="/agents.html">For travel agents</a></p>
       <p>Business class to <a href="/business-class-to-london.html">London</a> · <a href="/business-class-to-paris.html">Paris</a> · <a href="/business-class-to-rome.html">Rome</a> · <a href="/business-class-to-tel-aviv.html">Tel Aviv</a> · <a href="/business-class-to-india.html">India</a> · <a href="/business-class-to-tokyo.html">Tokyo</a> · <a href="/travel.html">All destinations</a></p>
     </div>
     <div id="privacy" style="max-width:420px">

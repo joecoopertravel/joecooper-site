@@ -79,6 +79,10 @@
   @media(max-width:640px){.oneway{margin-top:14px}}
   footer{background:var(--navy);color:#8d97a4;font-size:13px;padding:26px 0;text-align:center}
   footer a{color:#c4ccd6}
+.tipbar{text-align:center;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid rgba(212,168,83,.18)}
+.tipbtn{display:inline-block;background:#d4a853;color:#0b1726 !important;text-decoration:none;font:600 17px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:15px 34px;border-radius:40px;transition:background .2s,transform .2s}
+.tipbtn:hover{background:#ecc77a;transform:translateY(-2px)}
+.tipbar small{display:block;margin-top:10px;font-size:13px;color:#8d97a4}
   /* Site menu, same as the homepage (Joe 2026-12-06: "for companies and agent partners keep also the menu") */
   .mnav{display:flex;align-items:center;gap:22px}
   .mnav a{color:#eef1f5;text-decoration:none;font-size:15.5px;white-space:nowrap}
@@ -170,7 +174,8 @@
 </section>
 
 <footer>
-  <div class="wrap">Joe Cooper Travel · 2200 E Higgins Rd, Elk Grove Village, IL · <a href="/">joecooper.travel</a> · <a href="/agents.html">For travel agents</a> · <a href="/thanks.html">Say thanks</a></div>
+  <div class="wrap tipbar"><a class="tipbtn" href="/thanks.html">&#9829; Say thanks to Joe</a><small>Happy with your trip? You can leave Joe a tip.</small></div>
+  <div class="wrap">Joe Cooper Travel · 2200 E Higgins Rd, Elk Grove Village, IL · <a href="/">joecooper.travel</a> · <a href="/agents.html">For travel agents</a></div>
 </footer>
 
 <script>
