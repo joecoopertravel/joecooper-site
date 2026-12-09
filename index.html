@@ -998,6 +998,9 @@
   .rv-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   @media(max-width:600px){.rv-row{grid-template-columns:1fr}.rv-form{padding:22px 18px}.rv-grid{grid-template-columns:1fr}}
 </style>
+<!-- Microsoft Advertising UET tag 97298998: counts ad visits, quote requests and call taps (no form details are sent) -->
+<script>(function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:"97298998",enableAutoSpaTracking:true};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","https://bat.bing.com/bat.js","uetq");
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href^='tel:']");if(a){window.uetq=window.uetq||[];window.uetq.push("event","contact",{event_category:"call",event_label:"tel"});}});</script>
 </head>
 <body>
 
@@ -1461,7 +1464,7 @@
       <p>Business class to <a href="/business-class-to-london.html">London</a> · <a href="/business-class-to-paris.html">Paris</a> · <a href="/business-class-to-rome.html">Rome</a> · <a href="/business-class-to-tel-aviv.html">Tel Aviv</a> · <a href="/business-class-to-india.html">India</a> · <a href="/business-class-to-tokyo.html">Tokyo</a> · <a href="/travel.html">All destinations</a></p>
     </div>
     <div id="privacy" style="max-width:420px">
-      <p><strong style="color:#c4ccd6">Privacy note.</strong> Details you send are used only to answer your travel request. They are never sold. To have your data deleted, email sales@joecooper.travel.</p>
+      <p><strong style="color:#c4ccd6">Privacy note.</strong> Details you send are used only to answer your travel request. They are never sold. To have your data deleted, email sales@joecooper.travel. This site uses a Microsoft Advertising cookie to count visits from our ads; your request details are never shared with it.</p>
       <p style="margin-top:10px">© <span id="yr"></span> Joe Cooper</p>
     </div>
   </div>
@@ -1689,7 +1692,13 @@
   // Each step counts once per page view; the batch goes out when the page is hidden or closed.
   const STATS_URL = 'https://joecooper-leads.sales-41f.workers.dev/e';
   const seenEv = new Set(), pendingEv = [];
-  function track(ev) { if (!seenEv.has(ev)) { seenEv.add(ev); pendingEv.push(ev); } }
+  // Sent quote / call-me / beat-my-price / lead forms also count as a Microsoft Ads conversion (event only, no form details).
+  const UET_LEAD = /^(quote_sent|quote_sent_quick|beat_sent|cb_sent|[a-z0-9]+_lead_sent)$/;
+  function track(ev) {
+    if (seenEv.has(ev)) return;
+    seenEv.add(ev); pendingEv.push(ev);
+    if (UET_LEAD.test(ev)) { window.uetq = window.uetq || []; window.uetq.push('event', 'submit_lead_form', { event_category: 'lead', event_label: ev }); }
+  }
   function flushEv() {
     if (!pendingEv.length) return;
     const body = JSON.stringify({ ev: pendingEv.splice(0) });
