@@ -68,7 +68,7 @@
             '<button type="submit" class="xp-go">Get fare deals</button>' +
           '</form>' +
           '<p class="xp-msg" role="alert"></p>' +
-          '<p class="xp-fine">By giving your email you agree to receive occasional fare deals and offers from Joe Cooper Travel. Unsubscribe any time with one reply.</p>' +
+          '<p class="xp-fine">By giving your email you agree to receive occasional fare deals and offers from Joe Cooper Travel. Unsubscribe any time with one reply. <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></p>' +
           '<button type="button" class="xp-no" data-xp-close>No thanks</button>' +
         '</div>' +
       '</div>';
