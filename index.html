@@ -21,7 +21,6 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://joecooper.travel/#website","url":"https://joecooper.travel/","name":"Joe Cooper Travel","alternateName":["Joe Cooper","joecooper.travel"],"publisher":{"@id":"https://joecooper.travel/#org"}},{"@type":"Organization","@id":"https://joecooper.travel/#org","name":"Joe Cooper Travel","url":"https://joecooper.travel/","logo":"https://joecooper.travel/logo.png","image":"https://joecooper.travel/og-image.jpg","description":"Business and first class flights from the US, personally arranged by Joe Cooper. Often below airline prices.","telephone":"+1-630-566-5249","email":"sales@joecooper.travel","areaServed":"US","contactPoint":{"@type":"ContactPoint","telephone":"+1-630-566-5249","email":"sales@joecooper.travel","contactType":"sales","areaServed":"US","availableLanguage":["English"]}}]}</script>
-<!-- Speed: the hero photo starts downloading at once, and the web fonts no longer block the first paint. -->
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preload" as="image" fetchpriority="high" media="(max-width:860px)" href="https://images.unsplash.com/photo-1768346564233-d71f37bd19b6?w=900&q=60&fm=jpg&fit=max">
 <link rel="preload" as="image" fetchpriority="high" media="(min-width:861px)" href="https://images.unsplash.com/photo-1768346564233-d71f37bd19b6?w=1600&q=68&fm=jpg&fit=max">
@@ -1018,7 +1017,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   </div>
 </div>
 
-<!-- BA promo: short lead form, email + phone only (Joe, 2026-11-26) -->
 <div class="balead" id="baLead" hidden role="dialog" aria-modal="true" aria-labelledby="baLeadTitle">
   <form class="balead-box" id="baLeadForm" novalidate>
     <button class="balead-x" type="button" aria-label="Close">&times;</button>
@@ -1026,7 +1024,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     <h3 id="baLeadTitle"><b>$500</b> off British Airways business class</h3>
     <p class="balead-sub">London, Dublin &amp; Europe from the US · trips back by Jan 31 · book by Nov 30.<br>Tell Joe your trip and email, and he'll send you the fare today.</p>
     <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-    <!-- Joe, 2026-11-30: "make the phone mandatory, no more requests without a phone": trip + email + phone required -->
     <label>Your trip<input type="text" name="trip" required autocomplete="off" maxlength="200" placeholder="e.g. Chicago to London, Dec 20 – Jan 3, 4 people"></label>
     <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
     <label>Phone<input type="tel" name="phone" required autocomplete="tel" placeholder="(555) 123-4567"></label>
@@ -1050,11 +1047,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   </div>
 </div>
 
-<!-- British Airways deal (Joe, 2026-11-29): every BA ticket from the US, to London or anywhere BA flies, business or premium economy,
-     main BA gateways, trips back by Jan 31. Main banner from Dec 1 to Jan 24 (replaces the Christmas banner); the Santa voucher
-     becomes its second line in December. The button opens the short email + phone form. -->
-<!-- Joe, 2026-12-06: "no more BA promo on the website, instead a $300 coupon code JOE2027, this will assure clients with a $300
-     discount on selected routes". Same banner and short form (trip + email + phone); the code travels with the lead. -->
 <div class="tg" id="baBanner" hidden role="region" aria-label="$300 coupon JOE2027">
   <button class="tg-x" type="button" aria-label="Close offer">&times;</button>
   <div class="tg-in ba-in">
@@ -1071,15 +1063,12 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   <div class="wrap">
     <nav>
       <a class="logo" href="#">Joe <span>Cooper</span><small>Business Class Travel</small></a>
-      <!-- Joe, 2026-12-06: "remove the picture entirely, get a nice menu instead, with book / beat price / promos / reviews" -->
       <div class="nav-links">
         <button type="button" class="nav-book" data-open-quote>Book</button>
         <a href="#beat">Beat my price</a>
         <a href="#promos">Promos</a>
-        <!-- Joe, 2026-12-06: "add one more tab - travel" with the city pictures from the email -> travel.html (built by make-routes.ps1) -->
         <a href="travel.html">Travel</a>
         <a href="#reviews">Reviews</a>
-        <!-- Joe, 2026-12-06: "add tabs for corporate travel and travel agents partner" (existing pages) -->
         <a href="companies.html">Corporate travel</a>
         <a href="agents.html">Agent partners</a>
         <a href="#about" hidden>About</a>
@@ -1089,7 +1078,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   </div>
 </header>
 
-<!-- ================= HERO ================= -->
 <section class="hero">
   <div class="sky" aria-hidden="true">
     <div class="photo"></div>
@@ -1105,7 +1093,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     <div class="eyebrow rise d1">Private travel service</div>
     <h1 class="rise d2"><span class="l1">Business &amp; first class</span><span class="l2">Joe Cooper Travel</span></h1>
     <div class="divider rise d3"></div>
-    <!-- Joe 2026-12-06: hero sub text removed ("delete this text here"). -->
     <div class="rise d4" style="margin-top:clamp(24px,4.5vh,42px)">
       <button class="cta-big" type="button" data-open-quote>Request a quote
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -1122,19 +1109,16 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
 <div class="strip">
   <div class="wrap">
     <div><strong>10+ years</strong>in premium air travel</div>
-    <!-- 2026-12-10 (project Beta): the most praised thing in a big competitor's 2,000+ reviews is one named agent, so "Private" became "One agent". -->
     <div><strong>One agent</strong>start to finish, no call center</div>
     <div><strong>Discreet</strong>your details stay with me</div>
     <div><strong>1 hour</strong>to get your options</div>
   </div>
 </div>
 
-<!-- Promos (Joe, 2026-12-06): "$300 coupon code JOE2027 ... all routes qualify as long as US to worldwide or back". Menu link "Promos". -->
 <section id="promos" class="center promos" aria-label="Promotions">
   <div class="wrap">
     <div class="eyebrow reveal">Promos</div>
     <h2 class="reveal">This season's <em>offers</em></h2>
-    <!-- Joe 2026-12-06: "keep the same design for all promo" · BA · Qatar · Europe · Christmas · Early book 2027 · "must be 6 in total". Terms as Joe gave them; no invented prices. -->
     <div class="pr-grid">
       <div class="pr-card pr-main reveal">
         <div class="pr-pic"><figure><img src="https://images.unsplash.com/photo-1773665230277-3304cfcf0c48?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Big Ben and a red double-decker bus in London" width="300" height="460" loading="lazy" decoding="async"><figcaption>London</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1698742324562-1c2ed86eb1f6?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Tokyo Tower at night" width="300" height="460" loading="lazy" decoding="async"><figcaption>Tokyo</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Burj Khalifa and the Dubai skyline" width="300" height="460" loading="lazy" decoding="async"><figcaption>Dubai</figcaption></figure><div class="pr-pic-txt"><p class="pr-tag">Joe's coupon</p><div class="pr-amt">$300 <span>off</span></div></div></div>
@@ -1178,9 +1162,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
 
 
 
-<!-- Winter Europe deals (Joe, 2026-11-30: "instead of not ready to book get fare alert, same size ... pictures of winter european city like
-     london 3456 instead of 4789, rome 2316 instead of 3911, stockholm 4167 instead of 5324 and few more"). Placed right after the first screen (Joe: "put the cities right after the first Joe Cooper travel page"); replaces the fare alerts section
-     until Jan 24 (BA promo: trips back by Jan 31). Dublin from Little Rock added 11-30 (BA online $3,740, Joe $2,690). Paris/Prague: no prices yet (Joe to send); Vienna card removed to keep 6. Photos: Unsplash (free licence). -->
 <section id="winterDeals" class="center wdeals" hidden aria-label="Winter Europe fares">
   <div class="wrap">
     <div class="eyebrow reveal">Winter in Europe</div>
@@ -1199,11 +1180,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   </div>
 </section>
 
-<!-- ================= BEAT MY BOOKING ================= -->
-<!-- Joe 2026-12-01 (idea #3, OK'd as a draft): paste a booking or quote, Joe tries to beat it. This is what closed an
-     earlier sale. Sent as "Fare request BB-..." through Web3Forms,
-     so the reply watcher asks the client for anything missing, plus a Telegram alert. HIDDEN until Joe approves: set BEAT_ON = true
-     in the script near the end (or open the page with ?preview=beat). Link for emails/ads: https://joecooper.travel/#beat -->
 <section id="beat" class="center beat" hidden aria-label="Beat my booking">
   <div class="wrap">
     <div class="alert-card reveal" id="beatCard">
@@ -1212,8 +1188,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       <h2>Show Joe the price. <em>He'll try to beat it.</em></h2>
       <p class="lead">Found a flight on the airline's website or anywhere else? Send Joe a screenshot, or a phone photo of the screen, showing the flights and the price. He checks the same flights and replies within a few hours. If he can't beat it, he'll tell you honestly.</p>
       <p class="beat-proof">Recently: a refundable business class booking for two to Munich. Joe beat it, and the client rebooked the same evening.</p>
-      <!-- Joe, 2026-12-06: "make it easy for users to do and add a printscreen of the flight they found ... make sure I see the itinerary and price".
-           The picture goes to the worker (/beat): kept privately, sent to Joe's Telegram; the email to sales@ carries its link. -->
       <form class="beat-form" id="beatForm" novalidate>
         <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <div class="bk">
@@ -1241,7 +1215,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   </div>
 </section>
 
-<!-- ================= HOW ================= -->
 <section id="how" class="center how">
   <div class="wrap">
     <div class="eyebrow reveal">How it works</div>
@@ -1313,8 +1286,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="sep-path" d="M-10 96 C 300 10, 900 10, 1210 96"/></svg>
   <span class="sep-plane"><svg viewBox="0 0 64 24"><path d="M62 12c0-1.6-2.4-2.6-5-2.6H41L27 1h-5l7 8.4H13L8 4H4l3 8-3 8h4l5-5.4h16L22 23h5l14-8.4h16c2.6 0 5-1 5-2.6z"/></svg></span>
 </div>
-<!-- ================= ABOUT ================= -->
-<!-- About Joe: hidden 2026-11-30 (Joe: "remove the section about joe for now, keep it somewhere"); backup in website/about-section-backup.html. Remove "hidden" to bring it back. -->
 <section id="about" class="about" hidden>
   <div class="wrap about-grid">
     <figure class="photo-card reveal">
@@ -1337,7 +1308,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   </div>
 </section>
 
-<!-- ================= ROUTES ================= -->
 <div class="sep reveal" aria-hidden="true">
   <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="sep-path" d="M-10 96 C 300 10, 900 10, 1210 96"/></svg>
   <span class="sep-plane"><svg viewBox="0 0 64 24"><path d="M62 12c0-1.6-2.4-2.6-5-2.6H41L27 1h-5l7 8.4H13L8 4H4l3 8-3 8h4l5-5.4h16L22 23h5l14-8.4h16c2.6 0 5-1 5-2.6z"/></svg></span>
@@ -1361,11 +1331,8 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   </div>
 </section>
 
-<!-- ================= FARE ALERTS ================= -->
 <section id="alerts" class="alerts">
   <div class="wrap">
-    <!-- Joe 2026-12-06 (fare alerts idea): ONE email box first (more sign-ups), then ONE optional question, the route, so Joe still gets
-         routes to quote. No "$50 off": everyone already has JOE2027, so the box offers fare drops + that coupon. Consent line for the deal emails. -->
     <div class="alert-card fa-card reveal" id="alertCard">
       <div class="bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
       <h2>Business class fare drops, <em>by email</em></h2>
@@ -1399,7 +1366,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   </div>
 </section>
 
-<!-- ================= REVIEWS (posted live by clients; Joe can delete from Telegram) ================= -->
 <section id="reviews" class="center rv-sec">
   <div class="wrap">
     <div class="eyebrow reveal">Reviews</div>
@@ -1465,7 +1431,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   </div>
 </footer>
 
-<!-- Joe 2026-12-06 ("imagine you are a 75 old granny"): the green button opens "Talk to Joe": call now, or leave name + phone for a call back. -->
 <button type="button" class="call-fab" data-callback aria-label="Talk to Joe: call now, or Joe calls you back">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
   <span class="tip">Talk to Joe · call or request a callback</span>
@@ -1479,7 +1444,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   <button class="btn btn-gold" type="button" id="nudgeGo">Get alerts</button>
 </div>
 
-<!-- ================= BLACK FRIDAY POP-UP (shown once per visit until Dec 1) ================= -->
 <div class="bfpop" id="bfPop" role="dialog" aria-modal="true" aria-labelledby="bfTitle" hidden>
   <div class="bfbox">
     <button class="x" type="button" data-bf-close aria-label="Close">×</button>
@@ -1493,9 +1457,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   </div>
 </div>
 
-<!-- ================= QUOTE MODAL ================= -->
-<!-- Simple request form (Joe, 2026-12-06: "more user friendly, it's aimed for older people who don't excell in tech"):
-     big text, plain questions, no calendars or pop-up lists, a big call button. Same lead channels as the detailed form. -->
 <div class="smodal" id="simpleModal" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden>
   <div class="sbox" id="sBox">
     <button class="s-x" type="button" aria-label="Close">&times;</button>
@@ -1559,7 +1520,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   </div>
 </div>
 
-<!-- "Talk to Joe" / call me back (Joe 2026-12-06): only name + phone, instant Telegram alert with the caller's local time. -->
 <div class="smodal" id="cbModal" role="dialog" aria-modal="true" aria-labelledby="cbTitle" hidden>
   <div class="sbox cbbox" id="cbBox">
     <button class="s-x" type="button" aria-label="Close">&times;</button>
@@ -1585,8 +1545,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   </div>
 </div>
 
-<!-- Email button (Joe 2026-12-06: "add here a button for email"), above the chat bubble. Opens "Email Joe": the address in big type,
-     plus mail app / Gmail / Outlook / copy, because a bare mailto link does nothing on computers without a mail app. -->
 <button type="button" class="em-btn" id="emBtn" aria-label="Email Joe">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
   <span class="tip">Email Joe</span>
@@ -1616,12 +1574,10 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       </div>
     </div>
 
-    <!-- Submissions are emailed to sales@joecooper.travel via Web3Forms (see the submit handler) -->
     <form id="quoteForm" name="quote" action="#" method="POST" novalidate class="chat-mode">
       <input type="hidden" name="reference" value="">
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 
-      <!-- Concierge chat: asks one question at a time and fills the same fields as the classic form below. -->
       <div class="chat" id="chat">
         <div class="log" id="chatLog" aria-live="polite"></div>
         <div class="composer" id="composer"></div>
@@ -2933,7 +2889,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     });
   })();
 </script>
-<!-- AI chat (Joe, 2026-11-25): answers questions, collects the trip, sends the lead to Joe's Telegram via the worker. -->
 <style>
   .aic-btn{position:fixed;right:45px;bottom:137px;z-index:41;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;
     background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--navy);box-shadow:0 10px 30px rgba(0,0,0,.35);
@@ -3052,7 +3007,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   });
 })();
 </script>
-<!-- Cloudflare Web Analytics (cookie-free visitor stats) -->
 <style>
   /* PHONE LAYOUT (Joe 2026-12-01: "the PC version looks amazing, on the phone it's a bit messy"). Phones only (max 600px wide):
      the PC version is unchanged. Placed last so it wins over the earlier rules.
