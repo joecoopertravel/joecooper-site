@@ -2832,6 +2832,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         TG(fields);
         track('alert_sent');
         flushEv();
+        try { localStorage.setItem('jcDealsJoined', '1'); } catch {} // no exit pop-up for people already signed up
         card.classList.add('step2');
         hideNudge();
         // The route they looked at in the quote window, if any, is filled in for them.
@@ -3534,5 +3535,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2bf1128f966147a2bb58e75d90446d0d"}'></script>
+<script defer src="/deals-popup.js"></script>
 </body>
 </html>
