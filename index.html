@@ -1666,6 +1666,8 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       const camp = (qp.get('utm_campaign') || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 24);
       if (camp) track('camp_' + camp);
     }
+    // 2026-12-10: cold/partner emails link to joecoopertravel.com, which 301-redirects here with ?utm_source=cold.
+    if (qp.get('utm_source') === 'cold') track('visit_cold');
     // A real person scrolls, taps or types; link scanners usually don't.
     const engaged = () => track('engaged');
     ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(t => addEventListener(t, engaged, { once: true, passive: true }));
