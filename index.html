@@ -1093,6 +1093,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     <div class="eyebrow rise d1">Private travel service</div>
     <h1 class="rise d2"><span class="l1">Business &amp; first class</span><span class="l2">Joe Cooper Travel</span></h1>
     <div class="divider rise d3"></div>
+    <p class="sub rise d3" style="margin-bottom:0">Business and first class, often well below the airline's own price. One person handles your whole trip, from the first quote until you're home.</p>
     <div class="rise d4" style="margin-top:clamp(24px,4.5vh,42px)">
       <button class="cta-big" type="button" data-open-quote>Request a quote
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -1120,11 +1121,11 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     <div class="eyebrow reveal">Promos</div>
     <h2 class="reveal">This season's <em>offers</em></h2>
     <div class="pr-grid">
-      <div class="pr-card pr-main reveal">
-        <div class="pr-pic"><figure><img src="https://images.unsplash.com/photo-1773665230277-3304cfcf0c48?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Big Ben and a red double-decker bus in London" width="300" height="460" loading="lazy" decoding="async"><figcaption>London</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1698742324562-1c2ed86eb1f6?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Tokyo Tower at night" width="300" height="460" loading="lazy" decoding="async"><figcaption>Tokyo</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Burj Khalifa and the Dubai skyline" width="300" height="460" loading="lazy" decoding="async"><figcaption>Dubai</figcaption></figure><div class="pr-pic-txt"><p class="pr-tag">Joe's coupon</p><div class="pr-amt">$300 <span>off</span></div></div></div>
-        <p class="pr-what">Any business class trip from the US to anywhere in the world, or back to the US. Premium economy: $100 off.</p>
-        <p class="pr-code">Code <b>JOE2027</b> · added automatically when you ask through this website</p>
-        <button type="button" class="pr-btn" data-open-quote data-promo="JOE2027">Get my $300 off &rarr;</button>
+      <div class="pr-card pr-main reveal" data-until="2026-12-31">
+        <div class="pr-pic"><figure><img src="https://images.unsplash.com/photo-1783713851566-d215ba93bd78?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Illuminated buildings along the river in Zurich at dusk" width="300" height="460" loading="lazy" decoding="async"><figcaption>Zurich</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1775730348435-5b893c9c3656?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="An elegant shopping arcade in Milan" width="300" height="460" loading="lazy" decoding="async"><figcaption>Milan</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1765570486735-b4db24a4452b?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="The Temple Bar pub in Dublin" width="300" height="460" loading="lazy" decoding="async"><figcaption>Dublin</figcaption></figure><div class="pr-pic-txt"><p class="pr-tag">Christmas</p><div class="pr-amt">$500 <span>off</span></div></div></div>
+        <p class="pr-what">Santa's voucher: $500 off one business or first class booking, to any destination.</p>
+        <p class="pr-code">Code <b>SANTA500</b> · book by December 31, 2026</p>
+        <button type="button" class="pr-btn" data-open-quote data-promo="SANTA500">Use my Santa voucher &rarr;</button>
       </div>
       <div class="pr-card pr-main reveal">
         <div class="pr-pic"><figure><img src="https://images.unsplash.com/photo-1535912852591-fd8300cf52db?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Tower Bridge in London at dusk" width="300" height="460" loading="lazy" decoding="async"><figcaption>London</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1774084930616-fce8eba59264?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="The Eiffel Tower and the Seine at sunset" width="300" height="460" loading="lazy" decoding="async"><figcaption>Paris</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1775401152739-662f585e4360?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="The Colosseum in Rome" width="300" height="460" loading="lazy" decoding="async"><figcaption>Rome</figcaption></figure><div class="pr-pic-txt"><p class="pr-tag">British Airways</p><div class="pr-amt pr-word">London &amp; Europe</div></div></div>
@@ -1133,30 +1134,31 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         <button type="button" class="pr-btn" data-open-quote data-to="London" data-promo="British Airways promo">Get my BA fare &rarr;</button>
       </div>
       <div class="pr-card pr-main reveal">
-        <div class="pr-pic"><figure><img src="https://images.unsplash.com/photo-1585506942812-e72b29cef752?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="The Taj Mahal, Agra, India" width="300" height="460" loading="lazy" decoding="async"><figcaption>Agra</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1587295656906-b06dca8f2340?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Hawa Mahal palace, Jaipur, India" width="300" height="460" loading="lazy" decoding="async"><figcaption>Jaipur</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Times Square, New York" width="300" height="460" loading="lazy" decoding="async"><figcaption>New York</figcaption></figure><div class="pr-pic-txt"><p class="pr-tag">Qatar Airways</p><div class="pr-amt pr-word">India &rarr; USA</div></div></div>
-        <p class="pr-what">Bringing family over from India? Business class from any city in India to any US city Qatar flies to, one way, any day from April 1, 2027. Up to 40% below Qatar's own price.</p>
-        <p class="pr-code">Book by <b>December 20, 2026</b></p>
-        <button type="button" class="pr-btn" data-open-quote data-from="India" data-promo="Qatar India to USA">Ask about Qatar &rarr;</button>
+        <div class="pr-pic"><figure><img src="https://images.unsplash.com/photo-1773665230277-3304cfcf0c48?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Big Ben and a red double-decker bus in London" width="300" height="460" loading="lazy" decoding="async"><figcaption>London</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1698742324562-1c2ed86eb1f6?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Tokyo Tower at night" width="300" height="460" loading="lazy" decoding="async"><figcaption>Tokyo</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Burj Khalifa and the Dubai skyline" width="300" height="460" loading="lazy" decoding="async"><figcaption>Dubai</figcaption></figure><div class="pr-pic-txt"><p class="pr-tag">Joe's coupon</p><div class="pr-amt">$300 <span>off</span></div></div></div>
+        <p class="pr-what">Any business class trip from the US to anywhere in the world, or back to the US. Premium economy: $100 off.</p>
+        <p class="pr-code">Code <b>JOE2027</b> · added automatically when you ask through this website</p>
+        <button type="button" class="pr-btn" data-open-quote data-promo="JOE2027">Get my $300 off &rarr;</button>
       </div>
-      <div class="pr-card pr-main reveal">
+      <div class="pr-card pr-main pr-more reveal" hidden>
         <div class="pr-pic"><figure><img src="https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="An Amsterdam canal at dusk" width="300" height="460" loading="lazy" decoding="async"><figcaption>Amsterdam</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1758915082909-b5d09f3834c5?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Mosaic bench overlooking the Barcelona skyline" width="300" height="460" loading="lazy" decoding="async"><figcaption>Barcelona</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1585208798174-6cedd86e019a?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="A yellow tram in Lisbon" width="300" height="460" loading="lazy" decoding="async"><figcaption>Lisbon</figcaption></figure><div class="pr-pic-txt"><p class="pr-tag">Europe</p><div class="pr-amt pr-word">Premium economy</div></div></div>
         <p class="pr-what">A wider seat, more legroom and better meals, for much less than business class. Joe has especially good premium economy fares from the US to Europe right now.</p>
         <p class="pr-code"><b>$100 off</b> with your coupon <b>JOE2027</b></p>
         <button type="button" class="pr-btn" data-open-quote data-to="Europe" data-pe data-promo="Europe premium economy">Get Europe fares &rarr;</button>
       </div>
-      <div class="pr-card pr-main reveal" data-until="2026-12-31">
-        <div class="pr-pic"><figure><img src="https://images.unsplash.com/photo-1783713851566-d215ba93bd78?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Illuminated buildings along the river in Zurich at dusk" width="300" height="460" loading="lazy" decoding="async"><figcaption>Zurich</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1775730348435-5b893c9c3656?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="An elegant shopping arcade in Milan" width="300" height="460" loading="lazy" decoding="async"><figcaption>Milan</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1765570486735-b4db24a4452b?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="The Temple Bar pub in Dublin" width="300" height="460" loading="lazy" decoding="async"><figcaption>Dublin</figcaption></figure><div class="pr-pic-txt"><p class="pr-tag">Christmas</p><div class="pr-amt">$500 <span>off</span></div></div></div>
-        <p class="pr-what">Santa's voucher: $500 off one business or first class booking, to any destination.</p>
-        <p class="pr-code">Code <b>SANTA500</b> · book by December 31, 2026</p>
-        <button type="button" class="pr-btn" data-open-quote data-promo="SANTA500">Use my Santa voucher &rarr;</button>
-      </div>
-      <div class="pr-card pr-main reveal">
+      <div class="pr-card pr-main pr-more reveal" hidden>
         <div class="pr-pic"><figure><img src="https://images.unsplash.com/photo-1574236170880-fbbca132d83d?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Chureito Pagoda and Mount Fuji, Japan" width="300" height="460" loading="lazy" decoding="async"><figcaption>Tokyo</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="The Acropolis of Athens at golden hour" width="300" height="460" loading="lazy" decoding="async"><figcaption>Athens</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1561992022-6d47c991fdd3?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Tel Aviv beach and skyline" width="300" height="460" loading="lazy" decoding="async"><figcaption>Tel Aviv</figcaption></figure><div class="pr-pic-txt"><p class="pr-tag">Early booking</p><div class="pr-amt">2027</div></div></div>
         <p class="pr-what">Spring, summer or Christmas 2027? The best business class seats and fares go first. Tell Joe your dates now. He watches the prices and tells you when it's the right moment to book.</p>
         <p class="pr-code">Your coupon <b>JOE2027</b> applies for trips from or to the US</p>
         <button type="button" class="pr-btn" data-open-quote data-promo="Early booking 2027">Plan my 2027 trip &rarr;</button>
       </div>
+      <div class="pr-card pr-main pr-more reveal" data-until="2026-12-20" hidden>
+        <div class="pr-pic"><figure><img src="https://images.unsplash.com/photo-1585506942812-e72b29cef752?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="The Taj Mahal, Agra, India" width="300" height="460" loading="lazy" decoding="async"><figcaption>Agra</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1587295656906-b06dca8f2340?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Hawa Mahal palace, Jaipur, India" width="300" height="460" loading="lazy" decoding="async"><figcaption>Jaipur</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?fit=crop&amp;auto=format&amp;q=80&amp;w=300&amp;h=460" alt="Times Square, New York" width="300" height="460" loading="lazy" decoding="async"><figcaption>New York</figcaption></figure><div class="pr-pic-txt"><p class="pr-tag">Qatar Airways</p><div class="pr-amt pr-word">India &rarr; USA</div></div></div>
+        <p class="pr-what">Bringing family over from India? Business class from any city in India to any US city Qatar flies to, one way, any day from April 1, 2027. Up to 40% below Qatar's own price.</p>
+        <p class="pr-code">Book by <b>December 20, 2026</b></p>
+        <button type="button" class="pr-btn" data-open-quote data-from="India" data-promo="Qatar India to USA">Ask about Qatar &rarr;</button>
+      </div>
     </div>
+    <button type="button" class="pr-morebtn" id="prMoreBtn">See more offers &darr;</button>
   </div>
 </section>
 
@@ -1752,7 +1754,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       showNudge();
     };
     addEventListener('scroll', function f() { if (scrollY > innerHeight * 0.8) { scrolled = true; removeEventListener('scroll', f); tryShow(); } }, { passive: true });
-    setTimeout(() => { timeUp = true; tryShow(); }, 25000);
+    setTimeout(() => { timeUp = true; tryShow(); }, 60000);   // 2026-12-11: was 25 s; less clutter for first-time visitors
   })();
   document.getElementById('nudgeX').addEventListener('click', hideNudge);
   document.getElementById('nudgeGo').addEventListener('click', () => {
@@ -3308,6 +3310,21 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   footer{font-size:15px;color:#b3bdc9}
   @media(max-width:600px){.hero .note{font-size:15px}.lead{font-size:18px}}
 
+  /* ===== 2026-12-11 (Joe: website review for 50+ wealthy travellers): one clear promise up top, 3 offers instead of 6,
+     fewer floating buttons, easier-to-read text. The email bubble is hidden (email stays in the footer and the request window). ===== */
+  .pr-morebtn{display:block;margin:28px auto 0;background:none;border:1px solid rgba(212,168,83,.65);color:var(--gold-2);font:600 17px Inter,sans-serif;padding:14px 28px;border-radius:40px;cursor:pointer}
+  .pr-morebtn:hover{background:rgba(212,168,83,.12)}
+  .pr-morebtn[hidden]{display:none}
+  .em-btn{display:none!important}
+  .hero p.sub{font-size:clamp(17px,2.1vw,21px);color:#eef2f6;line-height:1.55}
+  .pr-what{font-size:18px;color:#e8edf3}
+  .pr-code{font-size:16px}
+  .strip div{font-size:15.5px;color:#e1e8ef}
+  .fine-a{font-size:14px;color:#c3cdd8}
+  footer{color:#cfd7e0}
+  .reveal{transition-duration:.5s}
+  @media(max-width:600px){.hero p.sub{font-size:16.5px}}
+
   /* ===== Simple form + Talk to Joe in the site's navy & gold (Joe 2026-12-06: "closer to website design, still must be user friendly") =====
      Big type and big targets stay; colours follow the site. */
   .sbox{background:linear-gradient(165deg,#16294a 0%,#0f1f36 55%,#0b1726 100%);color:#eef2f6;border:1px solid rgba(212,168,83,.5);border-top:3px solid var(--gold);
@@ -3482,7 +3499,13 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   // Promo cards with an end date (data-until="YYYY-MM-DD") hide themselves after that day, e.g. Christmas SANTA500 after Dec 31.
   (function () {
     const p2 = n => String(n).padStart(2, '0'), d = new Date(), today = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
-    document.querySelectorAll('.pr-card[data-until]').forEach(c => { if (today > c.dataset.until) c.hidden = true; });
+    document.querySelectorAll('.pr-card[data-until]').forEach(c => { if (today > c.dataset.until) { c.hidden = true; c.dataset.expired = '1'; } });
+    // 2026-12-11 (Joe: fewer coupons up front): 3 offers show; the rest open with "See more offers" (expired ones stay hidden).
+    const more = document.getElementById('prMoreBtn'), rest = [...document.querySelectorAll('.pr-card.pr-more')].filter(c => !c.dataset.expired);
+    if (more) {
+      if (!rest.length) more.hidden = true;
+      more.addEventListener('click', () => { rest.forEach(c => { c.hidden = false; c.classList.add('in'); }); more.hidden = true; track('promos_more'); });
+    }
   })();
 
   // "Talk to Joe" / call me back (Joe 2026-12-06): name + phone only. Any element with data-callback opens it.
