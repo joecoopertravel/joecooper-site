@@ -1463,49 +1463,22 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   <div class="sbox" id="sBox">
     <button class="s-x" type="button" aria-label="Close">&times;</button>
     <form id="simpleForm" novalidate>
-      <h3 id="sTitle">Tell Joe about your <em>trip</em></h3>
-      <p class="s-sub">Just a few simple questions. No payment, no account. Joe replies personally, usually within 1 hour.</p>
-      <a class="s-call" href="tel:+16305665249"><svg class="s-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Rather talk? Call Joe: (630) 566-5249</a>
-      <button type="button" class="s-cb" data-callback><svg class="s-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Or request a callback: just your name and phone</button>
-      <p class="s-or">or fill in this short form:</p>
+      <h3 id="sTitle">Get your <em>best price</em></h3>
+      <p class="s-sub">Just leave your phone or email. Joe answers personally, usually within 1 hour, and asks about your trip himself. No payment, no account.</p>
+      <a class="s-call" href="tel:+16305665249"><svg class="s-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Rather talk now? Call Joe: (630) 566-5249</a>
+      <p class="s-or">or leave your details and Joe gets back to you:</p>
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-      <label for="sFrom">Where are you flying from?</label>
-      <div class="ac"><input id="sFrom" name="from" placeholder="City or airport, for example Chicago" autocomplete="off" maxlength="80" spellcheck="false"
-        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sFrom-list">
-        <ul class="ac-list" id="sFrom-list" role="listbox" hidden></ul></div>
-      <label for="sTo">Where would you like to go?</label>
-      <div class="ac"><input id="sTo" name="to" placeholder="City or airport, for example London" autocomplete="off" maxlength="80" spellcheck="false"
-        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sTo-list">
-        <ul class="ac-list" id="sTo-list" role="listbox" hidden></ul></div>
-      <div class="s-row">
-        <div><label for="sDep">Departure date</label><input id="sDep" name="depart" type="date" class="s-date"></div>
-        <div id="sRetWrap"><label for="sRet">Return date</label><input id="sRet" name="return" type="date" class="s-date"></div>
-      </div>
-      <div class="s-checks">
-        <label><input type="checkbox" id="sOneway"> One way</label>
-        <label><input type="checkbox" id="sFlex"> My dates are flexible</label>
-      </div>
-      <label>How many travellers?</label>
-      <div class="s-chips" role="radiogroup" aria-label="How many travellers">
-        <label><input type="radio" name="travelers" value="1"><span>1</span></label>
-        <label><input type="radio" name="travelers" value="2" checked><span>2</span></label>
-        <label><input type="radio" name="travelers" value="3"><span>3</span></label>
-        <label><input type="radio" name="travelers" value="4"><span>4</span></label>
-        <label><input type="radio" name="travelers" value="5"><span>5</span></label>
-        <label><input type="radio" name="travelers" value="6+"><span>6+</span></label>
-      </div>
-      <label>Which cabin?</label>
-      <div class="s-chips" role="radiogroup" aria-label="Cabin">
-        <label><input type="radio" name="cabin" value="Business" checked><span>Business</span></label>
-        <label><input type="radio" name="cabin" value="Premium economy"><span>Premium economy</span></label>
-        <label><input type="radio" name="cabin" value="First"><span>First</span></label>
-      </div>
+      <!-- 2026-12-11 (Joe: "requests with contact and phone, nothing else, all the rest is on me"): name + phone or email only.
+           A route or offer button still passes its route (hidden fields), so Joe sees what they clicked. -->
+      <input type="hidden" id="sFrom" name="from"><input type="hidden" id="sTo" name="to"><input type="hidden" id="sCabin" name="cabin">
+      <p class="s-route" id="sRoute" hidden></p>
       <label for="sName">Your name</label>
       <input id="sName" name="name" autocomplete="name" maxlength="80">
-      <div class="s-row">
-        <div><label for="sPhone">Your phone</label><input id="sPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567"></div>
-        <div><label for="sEmail">Your email</label><input id="sEmail" name="email" type="email" autocomplete="email" maxlength="120"></div>
-      </div>
+      <label for="sPhone">Your phone</label>
+      <input id="sPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567">
+      <label for="sEmail">Your email</label>
+      <input id="sEmail" name="email" type="email" autocomplete="email" maxlength="120">
+      <p class="s-hint">Phone or email: one is enough.</p>
       <p class="s-coupon">🎁 Your coupon <b>JOE2027</b> ($300 off business class, $100 off premium economy) is added automatically for trips from or to the US.</p>
       <p class="s-msg" id="sMsg" role="alert"></p>
       <button class="s-send" type="submit">Send my request</button>
@@ -3245,6 +3218,8 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   .s-call{display:flex;align-items:center;justify-content:center;gap:10px;background:#1f7a4d;color:#fff !important;text-decoration:none;font:600 19px Inter,sans-serif;padding:15px;border-radius:12px}
   .s-call:hover{background:#18653f}
   .s-or{text-align:center;color:#6b7280;font-size:16px;margin:14px 0 2px}
+  .s-hint{color:#6b7280;font-size:15px;margin:6px 0 0}
+  .s-route{margin:10px 0 0;font-weight:600;font-size:18px;color:var(--gold-2,#e3c27a)}
   .sbox label{display:block;font-weight:600;font-size:18px;color:var(--navy);margin:16px 0 6px}
   .sbox input{width:100%;font:18px Inter,sans-serif;padding:14px 16px;border:2px solid #cfd6df;border-radius:10px;color:var(--ink);background:#fff}
   .sbox input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,168,83,.2)}
@@ -3392,23 +3367,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     const m = document.getElementById('simpleModal'); if (!m) return;
     const box = document.getElementById('sBox'), f = document.getElementById('simpleForm'), smsg = document.getElementById('sMsg'), sbtn = f.querySelector('.s-send');
     let last = null;
-    // Calendar dates (Joe 2026-12-06: "for the travel dates put a user friendly calendar"): the browser's date picker opens on a click
-    // anywhere in the field; no past dates; picking the departure opens the return calendar.
-    const sDep = document.getElementById('sDep'), sRet = document.getElementById('sRet'), sOne = document.getElementById('sOneway'), sFlex = document.getElementById('sFlex');
-    const p2d = n => String(n).padStart(2, '0'), isoD = d => d.getFullYear() + '-' + p2d(d.getMonth() + 1) + '-' + p2d(d.getDate());
-    const tdy = isoD(new Date()), mx = isoD(new Date(Date.now() + 360 * 864e5));
-    sDep.min = tdy; sDep.max = mx; sRet.min = tdy; sRet.max = mx;
-    [sDep, sRet].forEach(el => el.addEventListener('click', () => { try { el.showPicker(); } catch (e) {} }));
-    sDep.addEventListener('change', () => { sRet.min = sDep.value || tdy; if (sRet.value && sRet.value < sDep.value) sRet.value = ''; if (sDep.value && !sOne.checked && !sRet.value) setTimeout(() => { sRet.focus(); try { sRet.showPicker(); } catch (e) {} }, 150); });
-    sOne.addEventListener('change', () => { document.getElementById('sRetWrap').style.visibility = sOne.checked ? 'hidden' : ''; if (sOne.checked) sRet.value = ''; });
-    const niceD = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : '';
-    // Airport suggestions (same list as the detailed form). Picking one moves on to the next question.
-    if (window.jcSetupAC) {
-      const sFrom = document.getElementById('sFrom'), sTo = document.getElementById('sTo');
-      window.jcSetupAC(sFrom); window.jcSetupAC(sTo);
-      sFrom.addEventListener('picked', () => sTo.focus());
-      sTo.addEventListener('picked', () => { if (!sDep.value) { sDep.focus(); try { sDep.showPicker(); } catch (e) {} } });
-    }
+    const sRoute = document.getElementById('sRoute');
     const close = () => {
       m.hidden = true; document.body.classList.remove('modal-open');
       if (!box.classList.contains('sent')) track('simple_closed_unsent');
@@ -3416,16 +3375,15 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     };
     window.openSimple = btn => {
       last = btn;
-      if (box.classList.contains('sent')) { box.classList.remove('sent'); f.reset(); document.getElementById('sRetWrap').style.visibility = ''; }
+      if (box.classList.contains('sent')) { box.classList.remove('sent'); f.reset(); }
       smsg.textContent = '';
-      if (btn && btn.dataset) {
-        if (btn.dataset.from) f.from.value = btn.dataset.from;
-        if (btn.dataset.to) f.to.value = btn.dataset.to;
-        if ('pe' in btn.dataset) f.cabin.value = 'Premium economy';
-      }
+      // A route or offer button passes its route along; a plain "Get a quote" button clears an old one (?quote=1&to=... links keep theirs).
+      if (btn && btn.dataset) { f.from.value = btn.dataset.from || ''; f.to.value = btn.dataset.to || ''; f.cabin.value = 'pe' in btn.dataset ? 'Premium economy' : ''; }
+      const rt = [f.from.value, f.to.value].filter(Boolean).join(' → ');
+      sRoute.textContent = rt ? '✈ ' + rt : ''; sRoute.hidden = !rt;
       track('quote_open'); track('simple_open');
       m.hidden = false; document.body.classList.add('modal-open'); m.scrollTop = 0;
-      setTimeout(() => { try { (f.from.value ? (f.to.value ? f.depart : f.to) : f.from).focus({ preventScroll: true }); } catch (e) {} }, 80);
+      setTimeout(() => { try { f.name.focus({ preventScroll: true }); } catch (e) {} }, 80);
     };
     m.addEventListener('click', e => {
       if (e.target === m || e.target.closest('.s-x') || e.target.closest('.s-close2') || e.target.closest('a[href="#privacy"]')) close();
@@ -3439,35 +3397,33 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const v = k => ((f.elements[k] && f.elements[k].value) || '').trim();
-      const from = v('from'), to = v('to'), name = v('name'), phone = v('phone'), email = v('email');
-      const flexTxt = sFlex.checked ? ' (flexible)' : '';
-      const dep = sDep.value ? niceD(sDep.value) + flexTxt : '', ret = sOne.checked ? 'One way' : (sRet.value ? niceD(sRet.value) + flexTxt : '');
-      const pax = f.travelers.value || '?', cabin = f.cabin.value || 'Business';
+      const from = v('from'), to = v('to'), name = v('name'), phone = v('phone'), email = v('email'), cabin = v('cabin');
       const need = (t, el) => { smsg.textContent = t; el.focus(); };
-      if (from.length < 2) return need('Please tell Joe where you are flying from.', f.from);
-      if (to.length < 2) return need('Please tell Joe where you would like to go.', f.to);
-      if (!sDep.value) { need('Please pick your departure date in the calendar.', sDep); try { sDep.showPicker(); } catch (e) {} return; }
-      if (name.length < 2) return need('Please tell Joe your name.', f.name);
-      if (phone.replace(/\D/g, '').length < 7) return need('Please enter your phone number, so Joe can call you.', f.phone);
-      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email) || /@(example|test|email|domain)\.(com|org|net)$|^(you|test|asdf|abc)@|@joe\.joe$/i.test(email)) return need('Please enter your email address, so Joe can send you the prices.', f.email);
+      const okPhone = phone.replace(/\D/g, '').length >= 7;
+      const badMail = email && (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email) || /@(example|test|email|domain)\.(com|org|net)$|^(you|test|asdf|abc)@|@joe\.joe$/i.test(email));
+      if (phone && !okPhone) return need('Please check your phone number.', f.phone);
+      if (badMail) return need('Please check your email address.', f.email);
+      if (!okPhone && !email) return need('Please leave your phone or your email, so Joe can reach you.', f.phone);
       if (f.website.value) { box.classList.add('sent'); return; }   // bot
       smsg.textContent = ''; sbtn.disabled = true; sbtn.textContent = 'Sending…';
       const d = new Date(), p2 = n => String(n).padStart(2, '0');
       const ref = 'JC-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
       const pr = (last && last.dataset && last.dataset.promo) || '';
       const fields = {
-        reference: ref, trip: /one.?way/i.test(ret) ? 'One way' : (ret ? 'Round trip' : '?'), from, to, depart: dep, return: ret || '(not given)',
-        travelers: pax, cabin, name, email, phone, promo: pr && pr !== 'JOE2027' ? `${pr} (clicked in Promos)` : 'JOE2027 ($300 off business / $100 off premium economy, US to/from anywhere)',
-        notes: '📝 Simple form · ' + (pr && pr !== 'JOE2027' ? `🏷 PROMO CLICKED: ${pr}` : '🎟 JOE2027 $300 coupon' + (pr ? ' (clicked in Promos)' : ''))
+        reference: ref, from, to, cabin, name, email, phone,
+        promo: pr && pr !== 'JOE2027' ? `${pr} (clicked in Promos)` : 'JOE2027 ($300 off business / $100 off premium economy, US to/from anywhere)',
+        notes: '⚡ Quick form: name + phone/email only, Joe asks the rest · ' + (pr && pr !== 'JOE2027' ? `🏷 PROMO CLICKED: ${pr}` : '🎟 JOE2027 $300 coupon' + (pr ? ' (clicked in Promos)' : ''))
       };
       try {
+        const head = { access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject: `New inquiry ${ref} · ${name || 'no name'} · ${phone || email}${from || to ? ' · ' + [from, to].filter(Boolean).join(' → ') : ''}`, from_name: 'joecooper.travel' };
+        if (email) head.replyto = email;
         const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject: `New inquiry ${ref} · ${name} · ${from} → ${to} (${pax} pax, ${cabin})`, from_name: 'joecooper.travel', replyto: email }, fields)) });
+          body: JSON.stringify(Object.assign(head, fields)) });
         const j = await r.json(); if (!j.success) throw new Error('web3forms');
         fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields), keepalive: true }).catch(() => {});
         track('quote_sent'); track('simple_sent'); flushEv();
         document.getElementById('sRef').textContent = ref;
-        document.getElementById('sDoneName').textContent = ', ' + name.split(/\s+/)[0];
+        document.getElementById('sDoneName').textContent = name ? ', ' + name.split(/\s+/)[0] : '';
         box.classList.add('sent'); m.scrollTop = 0;
       } catch (err) {
         smsg.textContent = 'Sorry, something went wrong. Please call Joe at (630) 566-5249.';
