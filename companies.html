@@ -95,7 +95,8 @@
     .mnav{order:3;width:100%;flex-wrap:wrap;justify-content:center;gap:10px 18px;padding-top:10px;border-top:1px solid rgba(212,168,83,.25)}
     .mnav .nav-book{padding:7px 18px}
   }
-  @media(max-width:600px){.mnav{gap:8px 14px}.mnav a{font-size:14px}}</style>
+  @media(max-width:600px){.mnav{gap:8px 14px}.mnav a{font-size:14px}}  .hint{color:#6b7280;font-size:15px;margin:2px 0 14px}
+</style>
 <!-- Microsoft Advertising UET tag 97298998: counts ad visits, quote requests and call taps (no form details are sent) -->
 <script>(function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:"97298998",enableAutoSpaTracking:true};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","https://bat.bing.com/bat.js","uetq");
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href^='tel:']");if(a){window.uetq=window.uetq||[];window.uetq.push("event","contact",{event_category:"call",event_label:"tel"});}});</script>
@@ -144,27 +145,16 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     <div class="formbox" id="box">
       <form id="f" novalidate>
         <div class="row">
-          <div><label for="company">Company</label><input id="company" name="company" required autocomplete="organization"></div>
-          <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+          <div><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
+          <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name"></div>
         </div>
         <div class="row">
-          <div><label for="email">Work email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-          <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required pattern="[^0-9]*([0-9][^0-9]*){7,}" maxlength="30" autocomplete="tel" placeholder="(555) 123-4567"></div>
+          <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="(555) 123-4567"></div>
+          <div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email"></div>
         </div>
-        <div class="row">
-          <div class="ac"><label for="from">From</label><input id="from" name="from" placeholder="Type a city or airport" autocomplete="off" spellcheck="false"><ul class="ac-list" hidden></ul></div>
-          <div class="ac"><label for="to">To</label><input id="to" name="to" placeholder="Type a city or airport" autocomplete="off" spellcheck="false"><ul class="ac-list" hidden></ul></div>
-        </div>
-        <div class="row">
-          <div><label for="depart">Departure date</label><input id="depart" name="depart" type="date" class="date"></div>
-          <div id="retWrap"><label for="ret">Return date</label><input id="ret" name="return" type="date" class="date"></div>
-        </div>
-        <div class="row">
-          <label class="oneway"><input type="checkbox" id="oneway"> One way (no return flight)</label>
-          <div><label for="travelers">Travelers</label><select id="travelers" name="travelers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
-        </div>
-        <label for="notes">Anything else? <i>(no trip yet? tell us your usual routes and how often your team flies)</i></label>
-        <textarea id="notes" name="notes" rows="3"></textarea>
+        <p class="hint">Phone or email: one is enough. I get back to you within 1 hour and ask about the trip myself.</p>
+        <label for="notes">Trip or usual routes <i>(optional)</i></label>
+        <textarea id="notes" name="notes" rows="2"></textarea>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Send to Joe</button>
         <p class="msg" id="msg" role="alert"></p>
@@ -190,63 +180,17 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   const f = document.getElementById('f'), msg = document.getElementById('msg');
   const pad = n => String(n).padStart(2, '0');
 
-  // Calendar dates: the browser's own date picker opens on a click anywhere in the field; no past dates; return after departure.
-  const dep = document.getElementById('depart'), ret = document.getElementById('ret'), oneway = document.getElementById('oneway');
-  const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-  const today = iso(new Date()), maxD = iso(new Date(Date.now() + 360 * 864e5));
-  dep.min = today; dep.max = maxD; ret.min = today; ret.max = maxD;
-  [dep, ret].forEach(el => el.addEventListener('click', () => { try { el.showPicker(); } catch (e) {} }));
-  dep.addEventListener('change', () => { ret.min = dep.value || today; if (ret.value && ret.value < dep.value) ret.value = ''; if (dep.value && !oneway.checked && !ret.value) setTimeout(() => { ret.focus(); try { ret.showPicker(); } catch (e) {} }, 150); });
-  oneway.addEventListener('change', () => { document.getElementById('retWrap').style.visibility = oneway.checked ? 'hidden' : ''; if (oneway.checked) ret.value = ''; });
-  const nice = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : '';
-
-  // Airport suggestions from the site's airports.js (OurAirports data), loaded on first focus.
-  let IDX = null;
-  const loadAirports = () => {
-    if (window.AIRPORTS || document.getElementById('airportsJs')) return;
-    const s = document.createElement('script'); s.src = 'airports.js'; s.id = 'airportsJs'; s.async = true;
-    s.onload = () => document.dispatchEvent(new Event('airports-ready')); document.head.appendChild(s);
-  };
-  const index = () => IDX || (window.AIRPORTS ? (IDX = window.AIRPORTS.map(([code, name, city, cc, size]) => ({ code, name, city, cc, size, lc: code.toLowerCase(), lcity: city.toLowerCase(), lname: name.toLowerCase() }))) : null);
-  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  document.querySelectorAll('.ac').forEach(box => {
-    const input = box.querySelector('input'), list = box.querySelector('.ac-list');
-    let items = [], on = -1;
-    const pick = a => { input.value = `${a.city} (${a.code})`; list.hidden = true; };
-    const render = () => {
-      const q = input.value.trim().toLowerCase();
-      if (q.length < 2) { list.hidden = true; return; }
-      const ix = index();
-      if (!ix) { list.innerHTML = '<li class="empty">Loading airports…</li>'; list.hidden = false; return; }
-      const score = a => a.lc === q ? 0 : a.lcity === q ? 1 + (2 - a.size) * .1 : a.lcity.startsWith(q) ? 2 + (2 - a.size) * .1 : a.lname.includes(q) ? 3 + (2 - a.size) * .1 : a.lcity.includes(q) ? 4 : 9;
-      items = ix.filter(a => a.lc === q || a.lcity.includes(q) || a.lname.includes(q)).map(a => [score(a), a]).sort((x, y) => x[0] - y[0]).slice(0, 8).map(x => x[1]);
-      on = items.length ? 0 : -1;
-      list.innerHTML = items.length ? items.map((a, i) => `<li data-i="${i}" class="${i === 0 ? 'on' : ''}"><b>${esc(a.city)} (${esc(a.code)})</b><small>${esc(a.name)} · ${esc(a.cc)}</small></li>`).join('') : '<li class="empty">No airport found. You can still type the city.</li>';
-      list.hidden = false;
-    };
-    input.addEventListener('focus', loadAirports);
-    input.addEventListener('input', render);
-    input.addEventListener('keydown', e => {
-      if (list.hidden || !items.length) return;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); on = (on + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length; [...list.children].forEach((li, i) => li.classList.toggle('on', i === on)); }
-      else if (e.key === 'Enter') { e.preventDefault(); if (on >= 0) pick(items[on]); }
-      else if (e.key === 'Escape') list.hidden = true;
-    });
-    list.addEventListener('mousedown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(items[+li.dataset.i]); } });
-    input.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 150));
-    document.addEventListener('airports-ready', () => { if (document.activeElement === input) render(); });
-  });
   f.addEventListener('submit', async e => {
     e.preventDefault();
     msg.textContent = '';
-    const bad = f.querySelector(':invalid');
-    if (bad) { msg.textContent = bad.type === 'tel' ? 'Please enter your phone number, so Joe can reach you quickly.' : bad.type === 'email' && bad.value ? 'Please enter a valid email address.' : 'Please fill in the highlighted fields.'; bad.focus(); return; }
+    // Joe 2026-12-11: "we need more requests with contact and phone, nothing else, all the rest is on me" - phone OR email.
     const v = Object.fromEntries(new FormData(f));
-    if (!v.to.trim() && !v.notes.trim()) { msg.textContent = 'Please add a destination, or tell us your usual routes in the last box.'; return; }
-    if (v.to.trim() && !v.depart) { msg.textContent = 'Please pick a departure date in the calendar.'; dep.focus(); try { dep.showPicker(); } catch (e) {} return; }
-    // One readable "dates" line for Joe (email + Telegram), e.g. "Wed, Mar 3, 2027 – Wed, Mar 10, 2027".
-    v.dates = v.depart ? nice(v.depart) + (oneway.checked ? ' (one way)' : v['return'] ? ' – ' + nice(v['return']) : '') : '';
-    delete v.depart; delete v['return'];
+    const ph = (v.phone || '').trim(), em = (v.email || '').trim(), digits = ph.replace(/\D/g, '');
+    if (ph && digits.length < 7) { msg.textContent = 'Please check the phone number.'; f.phone.focus(); return; }
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.textContent = 'Please check the email address.'; f.email.focus(); return; }
+    if (!ph && !em) { msg.textContent = 'Please leave a phone number or an email. One is enough.'; f.phone.focus(); return; }
+    const userNotes = (v.notes || '').trim();
+    v.notes = '⚡ Quick form (company): contact only, Joe asks the rest' + (userNotes ? ' · ' + userNotes : '');
     const btn = f.querySelector('button');
     btn.disabled = true; btn.textContent = 'Sending…';
     const d = new Date();
@@ -255,14 +199,14 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3',
-          subject: `Company request ${ref} · ${v.company} · ${v.to ? `${v.from || '?'} → ${v.to}` : 'account enquiry'}`,
-          from_name: 'joecooper.travel (companies)', replyto: v.email, botcheck: v.website || '', reference: ref }, v))
+          subject: `Company request ${ref} · ${v.company || 'company?'} · ${ph || em}`,
+          from_name: 'joecooper.travel (companies)', replyto: em || undefined, botcheck: v.website || '', reference: ref }, v))
       });
       if (!(await r.json()).success) throw new Error('web3forms');
       // Telegram alert, in the worker's inquiry format.
       fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-        body: JSON.stringify({ reference: ref, from: v.from || '?', to: v.to || '?', trip: 'Company request', travelers: v.travelers, cabin: 'Business',
-          depart: v.dates || '?', notes: `🏢 COMPANY: ${v.company}${v.notes ? '\n' + v.notes : ''}`, name: `${v.name} (${v.company})`,
+        body: JSON.stringify({ reference: ref, from: '?', to: '?', trip: 'Company request (contact only)', travelers: '?', cabin: 'Business',
+          depart: '?', notes: `🏢 COMPANY: ${v.company || '?'}${userNotes ? '\n' + userNotes : ''}`, name: `${v.name || '?'} (${v.company || 'company?'})`,
           email: v.email, phone: v.phone, website: v.website }) }).catch(() => {});
       beacon(['company_sent']);
       window.uetq = window.uetq || []; window.uetq.push('event', 'submit_lead_form', { event_category: 'lead', event_label: 'company_sent' });
