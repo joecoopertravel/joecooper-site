@@ -11,6 +11,11 @@
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   var test = /[?&]exitpop=1/.test(location.search); // preview: ?exitpop=1 shows it right away
+  // 2026-12-13 (Microsoft/Google ad landing-page rules): never for visitors who came from a paid ad. The ad tags
+  // (utm_medium=cpc, msclkid, gclid) are remembered for the visit, so later pages skip it too.
+  var AD = 'jcAdVisit';
+  try { if (/[?&](utm_medium=cpc|msclkid=|gclid=)/i.test(location.search)) sessionStorage.setItem(AD, '1'); } catch (e) {}
+  try { if (!test && sessionStorage.getItem(AD)) return; } catch (e) {}
   if (!test && (get(DONE) || Date.now() - (+get(SEEN) || 0) < WEEK)) return;
 
   var page = location.pathname.replace(/^\/|\.html$/g, '') || 'home';
