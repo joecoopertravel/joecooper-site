@@ -229,11 +229,17 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   document.querySelectorAll('[data-until]').forEach(el => { if (today > el.dataset.until) el.remove(); });
   // Anonymous counts for the daily Telegram summary (same worker as the homepage).
   const beacon = ev => { try { navigator.sendBeacon('https://joecooper-leads.sales-41f.workers.dev/e', JSON.stringify({ ev })); } catch (e) {} };
-  beacon(['visit_route', 'route_telaviv']);
+  // Joe 2026-12-14: emails link here ("Explore our destinations"), so count which email brought the visit, and real people (scroll/tap) vs link scanners.
+  const qp = new URLSearchParams(location.search), src = qp.get('utm_source'), camp = (qp.get('utm_campaign') || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 24);
+  const fromMail = src === 'email' ? ['visit_email'].concat(camp ? ['camp_' + camp] : []) : (src === 'cold' ? ['visit_cold'] : []);
+  let eng = false; const engaged = () => { if (!eng) { eng = true; beacon(['engaged']); } };
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(t => addEventListener(t, engaged, { once: true, passive: true }));
+  beacon(['visit_route', 'route_telaviv', ...fromMail]);
   document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', () => beacon(['route_cta', 'route_cta_telaviv'])));
   document.querySelectorAll('[data-call]').forEach(a => a.addEventListener('click', () => beacon(['call_click', 'route_offer_call_telaviv'])));
 </script>
 <script defer src="/email-check.js"></script>
 <script defer src="/deals-popup.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2bf1128f966147a2bb58e75d90446d0d"}'></script>
 </body>
 </html>
