@@ -2424,7 +2424,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   function addBot(html) {
     const row = document.createElement('div');
     row.className = 'bot-row';
-    row.innerHTML = `<img src="joe-avatar.jpg" alt="" width="30" height="30"><div class="msg bot">${html}</div>`;
+    row.innerHTML = `<img src="joe-avatar.jpg" alt="Joe Cooper" width="30" height="30"><div class="msg bot">${html}</div>`;
     chatLog.appendChild(row); scrollLog();
     return row;
   }
@@ -2914,7 +2914,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
 <div class="aic-hint" role="button" tabindex="0">Planning a trip? Ask me anything about business class 👋</div>
 <div class="aic" role="dialog" aria-label="Chat with Joe Cooper's assistant">
   <div class="aic-top">
-    <img src="joe-avatar.jpg" alt="">
+    <img src="joe-avatar.jpg" alt="Joe Cooper">
     <div><b>Joe Cooper</b><small>AI assistant · Joe replies to every request</small></div>
     <button class="aic-x" type="button" aria-label="Close chat">&times;</button>
   </div>
