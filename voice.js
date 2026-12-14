@@ -45,6 +45,10 @@
     '.jv-fab .jv-lbl{position:absolute;right:76px;white-space:nowrap;background:#0b1726;color:#fff;font:500 13px Inter,system-ui,sans-serif;padding:8px 12px;border-radius:10px;' +
       'box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transform:translateX(6px);transition:.25s;pointer-events:none}' +
     '.jv-fab:hover .jv-lbl,.jv-fab.hint .jv-lbl{opacity:1;transform:none}' +
+    // the voice orb look (gold core, cyan edge), so it is not mixed up with the gold chat bubble
+    '.jv-fab{background:radial-gradient(circle at 35% 30%,#fff6de,#ecc77a 40%,#1fb5c9 100%)}' +
+    '.jv-fab.home{right:45px;bottom:216px}' +
+    'body.modal-open .jv-fab{display:none}' +
     '@keyframes jvPulse{0%{box-shadow:0 0 0 0 rgba(212,168,83,.55),0 12px 30px rgba(0,0,0,.35)}70%{box-shadow:0 0 0 18px rgba(212,168,83,0),0 12px 30px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 0 rgba(212,168,83,0),0 12px 30px rgba(0,0,0,.35)}}' +
     '.jv{position:fixed;inset:0;z-index:2147482000;display:none;flex-direction:column;align-items:center;color:#e9eef5;font-family:Inter,system-ui,sans-serif;' +
       'background:radial-gradient(ellipse at 50% 38%,#122a52 0%,#08142a 45%,#02060d 100%);overflow:hidden}' +
@@ -80,7 +84,10 @@
     '.jv-type button{font:600 14px Inter,system-ui,sans-serif;border:0;border-radius:12px;padding:0 18px;background:#d4a853;color:#0b1726;cursor:pointer}' +
     '.jv-note{font-size:11.5px;line-height:1.45;color:#7f8ea3;text-align:center;max-width:600px}' +
     '.jv-note a{color:#9fb0c4}' +
-    '@media(max-width:600px){.jv-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px}.jv-fab .jv-lbl{display:none}.jv-mic{width:70px;height:70px}.jv-top{padding:14px 16px}.jv-chips button{font-size:13px;padding:7px 12px}}' +
+    '@media(max-width:600px){.jv-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px}.jv-fab .jv-lbl{display:none}' +
+      '.jv-fab.home{right:16px;bottom:calc(140px + env(safe-area-inset-bottom));width:48px;height:48px}.jv-fab.home svg{width:22px;height:22px}' +
+      '.jv-fab.home.hint .jv-lbl{display:block;right:58px}' +
+    '}@media(max-width:600px){.jv-mic{width:70px;height:70px}.jv-top{padding:14px 16px}.jv-chips button{font-size:13px;padding:7px 12px}}' +
     '@media(prefers-reduced-motion:reduce){.jv-fab{animation:none}}' +
     'body.jv-lock{overflow:hidden}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -388,12 +395,14 @@
     if (t) { e.preventDefault(); open(); }
   });
   function addFab() {
-    if (document.querySelector('.aic-btn') || document.querySelector('.jv-fab')) return;   // the home page has the text chat + its own voice buttons
+    if (document.querySelector('.jv-fab')) return;
+    // the home page (Joe 2026-12-14: "put the voice assistant on 1st page"): the mic sits above the chat bubble and the call button
+    var home = !!document.querySelector('.aic-btn');
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'jv-fab'; b.setAttribute('data-voice', ''); b.setAttribute('aria-label', 'Talk to my AI assistant');
+    b.type = 'button'; b.className = 'jv-fab' + (home ? ' home' : ''); b.setAttribute('data-voice', ''); b.setAttribute('aria-label', 'Talk to my AI assistant');
     b.innerHTML = MIC + '<span class="jv-lbl">Talk to my AI assistant</span>';
     document.body.appendChild(b);
-    setTimeout(function () { b.classList.add('hint'); setTimeout(function () { b.classList.remove('hint'); }, 6000); }, 9000);
+    setTimeout(function () { b.classList.add('hint'); setTimeout(function () { b.classList.remove('hint'); }, home ? 5500 : 6000); }, home ? 3500 : 9000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addFab); else addFab();
   window.jcVoice = { open: open, close: close };

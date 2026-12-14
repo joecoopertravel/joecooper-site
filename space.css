@@ -1,0 +1,80 @@
+/* space.css - one deep-space design for every page (Joe, 2026-12-14: "we can keep with the spatial design" and
+   "can you make it all in the same design"). The homepage has it built in; the other pages load this file last in <head>,
+   and cosmos.js draws the starfield behind the whole page.
+   How: the pages' light colours are CSS variables, so they are redefined here (text = light, cards = dark glass), and the
+   few places where the old navy was a background (or the text on a gold button) are set back by hand. */
+
+:root:root{
+  --navy:#f1e8d4;                 /* was dark text on light cards: now warm light text */
+  --ink:#e9edf2;
+  --muted:#aab6c4;
+  --line:rgba(212,168,83,.22);
+  --paper:rgba(255,255,255,.045);
+  --white:rgba(12,24,42,.68);     /* was white cards: now dark glass */
+  --deep:#0b1726;
+  color-scheme:dark;
+}
+html{background:#0b1726}
+html body{background:transparent;color:var(--ink)}
+
+/* navy bands are see-through now: the stars show */
+html .top,html .cta,html section.cta{background:transparent}
+html .top{background:linear-gradient(180deg,rgba(6,13,23,.55),rgba(6,13,23,0))}
+html .top,html .cta,html .logo,html .call,html .dest-ph h3{color:#fff}
+html footer{background:rgba(4,9,16,.82);color:#8d97a4}
+
+/* gold buttons keep dark text */
+html .btn,html .mnav .nav-book,html .tip:not(.other),html .tipbtn,html .cmpbar .go{color:var(--deep)!important}
+html .btn:hover,html .mnav .nav-book:hover{color:var(--deep)}
+
+/* glass cards float in space */
+html section.alt{background:linear-gradient(180deg,rgba(8,18,34,.42),rgba(8,18,34,.22));border-color:rgba(212,168,83,.14)}
+html .card,html .offer,html .dest,html .cab,html .filters,html .terms,html .formbox,html .note{
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 12px 34px rgba(0,0,0,.28)}
+html section.alt .offer{background:rgba(12,24,42,.6)}
+html a.offer:hover,html .dest:hover,html .cab:hover{border-color:rgba(127,240,244,.45);box-shadow:0 12px 34px rgba(0,0,0,.35),0 0 24px rgba(127,240,244,.10)}
+html a.offer:hover .ocall{color:var(--gold-2)}
+html a.promo:hover{background:rgba(212,168,83,.10)}
+html h1,html h2{color:#fff}
+html .faq summary{color:#fff}
+
+/* forms (agents, quote boxes) */
+html input,html select,html textarea{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(212,168,83,.32)}
+html input::placeholder,html textarea::placeholder{color:#8f9cad}
+html input:focus,html select:focus,html textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(212,168,83,.18)}
+html option{background:#0d1a2e;color:#fff}
+html input[type=checkbox],html input[type=radio]{accent-color:#d4a853}
+
+/* agents portal: light boxes -> glass */
+html .as,html .opt,html .tile,html .bk{background:rgba(255,255,255,.05);color:var(--ink)}
+html .st.s2{background:#0b1726;color:var(--gold-2)}
+html .hero .opt{background:none}
+html .tab.on{color:#fff}
+
+/* seat maps page */
+html .who button{background:rgba(12,24,42,.6);color:#eef2f6;border-color:rgba(212,168,83,.3)}
+html .who button[aria-pressed="true"]{background:#d4a853;color:var(--deep);border-color:#d4a853}
+html .who span,html .filters label{color:var(--gold-2)}
+html .cab .air{color:#d4a853}
+html .facts li{background:rgba(212,168,83,.12);color:#f1e8d4}
+html .map{background:rgba(3,9,18,.45);border:1px solid rgba(127,240,244,.12)}
+html .map svg>rect:first-child{fill:rgba(255,255,255,.035);stroke:rgba(212,168,83,.35)}
+html .st .s{fill:#2d4a70}
+html .st:hover .s{fill:#47709f}
+html .st .h{fill:#d4a853}
+html .st.hl .s{fill:#2f9a64}
+html .st.hl .h{fill:#d8f0e2}
+html .st.on .s{fill:#d4a853}
+html .st.on .h{fill:#fff}
+html .legend i{background:#2d4a70}
+html .legend i.g{background:#2f9a64}
+html .legend i.o,html .legend i.d{background:#d4a853}
+html .pick{background:rgba(47,154,100,.18);color:#bfe8d1}
+html .cmpbar{background:rgba(8,16,30,.94);border:1px solid rgba(212,168,83,.3)}
+html dialog.dlg{background:#0d1a2e;color:var(--ink);border:1px solid rgba(212,168,83,.25)}
+html .cmpt td svg>rect:first-child{fill:rgba(255,255,255,.035)}
+
+/* legal pages (privacy, terms, price promise) set their text to dark grey by hand */
+html main p,html main li{color:#dde3ea}
+html main .upd{color:var(--muted)}
+html main a{color:var(--gold-2)}

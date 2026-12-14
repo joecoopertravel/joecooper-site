@@ -1102,7 +1102,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
       </button>
     </div>
-    <div class="rise d5"><button class="v-pill" type="button" data-voice><span class="v-orb" aria-hidden="true"></span>Talk to my AI assistant <small>Voice</small></button></div>
+    <div class="rise d5"><button class="v-pill" type="button" data-voice><span class="v-orb" aria-hidden="true"></span><span class="v-t"><b>Talk to my AI assistant</b><span>Ask out loud, any time, day or night</span></span><small>Voice</small></button></div>
     <p class="note rise d5">Complimentary &amp; discreet · Prefer to talk? <a href="tel:+16305665249">Call (630) 566-5249</a></p>
   </div>
   <a class="scroll-hint" href="#how">Scroll</a>
@@ -3554,7 +3554,16 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   .aic-f button.aic-mic{background:#eef2f7;color:var(--navy);padding:0 11px;display:flex;align-items:center}
   .aic-f button.aic-mic:hover{background:#e2e8f0}
   .aic-f button.aic-mic svg{width:20px;height:20px}
-  @media(prefers-reduced-motion:reduce){.v-orb{animation:none}}
+  /* Joe 2026-12-14: "put the voice assistant on 1st page" -> a bigger, brighter hero button */
+  .v-pill{gap:14px;margin-top:26px;padding:10px 22px 10px 10px;text-align:left;border-width:1.5px;
+          box-shadow:0 0 0 0 rgba(127,240,244,.35),inset 0 0 22px rgba(127,240,244,.08);animation:vRing 3.2s ease-out infinite 2.5s}
+  @keyframes vRing{0%{box-shadow:0 0 0 0 rgba(127,240,244,.4),inset 0 0 22px rgba(127,240,244,.08)}70%{box-shadow:0 0 0 16px rgba(127,240,244,0),inset 0 0 22px rgba(127,240,244,.08)}100%{box-shadow:0 0 0 0 rgba(127,240,244,0),inset 0 0 22px rgba(127,240,244,.08)}}
+  .v-t{display:flex;flex-direction:column;line-height:1.25}
+  .v-t b{font:600 17px Inter,sans-serif;color:#fff}
+  .v-t span{font-size:13px;color:#a9c4d6}
+  .v-orb{width:44px;height:44px}
+  @media(max-width:600px){.v-pill{padding:8px 16px 8px 8px;gap:10px}.v-t b{font-size:15.5px}.v-t span{font-size:12px}.v-orb{width:36px;height:36px}.v-pill small{display:none}}
+  @media(prefers-reduced-motion:reduce){.v-orb,.v-pill{animation:none}}
 </style>
 <script defer src="/cosmos.js"></script>
 <script defer src="/voice.js"></script>

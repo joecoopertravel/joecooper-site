@@ -13,6 +13,7 @@
   // dark body = page mode
   var pageMode = (function () {
     var m = (getComputedStyle(D.body).backgroundColor || '').match(/\d+/g);
+    if (D.querySelector('link[href*="space.css"]')) return true;   // pages turned dark by space.css
     return !!m && (+m[0] + +m[1] + +m[2]) < 160 && (m[3] === undefined || +m[3] > 0);
   })();
 
