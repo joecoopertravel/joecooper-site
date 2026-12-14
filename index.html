@@ -1458,17 +1458,20 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
 </div>
 
 <div class="smodal" id="simpleModal" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden>
+  <button class="s-x" type="button" aria-label="Close">&times;</button>
   <div class="sbox" id="sBox">
-    <button class="s-x" type="button" aria-label="Close">&times;</button>
     <form id="simpleForm" novalidate>
-      <h3 id="sTitle">Get your <em>best price</em></h3>
-      <p class="s-sub">Just leave your phone or email. Joe answers personally, usually within 1 hour, and asks about your trip himself. No payment, no account.</p>
-      <a class="s-call" href="tel:+16305665249"><svg class="s-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Rather talk now? Call Joe: (630) 566-5249</a>
-      <p class="s-or">or leave your details and Joe gets back to you:</p>
+      <h3 id="sTitle">Where are you <em>flying?</em></h3>
+      <p class="s-sub">Type your cities and watch the globe. Joe replies personally, usually within 1 hour.</p>
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-      <!-- 2026-12-11 (Joe: "requests with contact and phone, nothing else, all the rest is on me"): name + phone or email only.
-           A route or offer button still passes its route (hidden fields), so Joe sees what they clicked. -->
-      <input type="hidden" id="sFrom" name="from"><input type="hidden" id="sTo" name="to"><input type="hidden" id="sCabin" name="cabin">
+      <!-- 2026-12-11 (Joe: "requests with contact and phone, nothing else, all the rest is on me"): only phone or email is required.
+           2026-12-15 (Joe: "interactive earth globe ... rotates to the origin ... rotates to the destination"): From / To are visible
+           again (optional); the 3D globe behind the form (globe-quote.js) turns to each city. Route buttons still pre-fill them. -->
+      <div class="s-leg">
+        <div class="ac"><label for="sFrom">From</label><input id="sFrom" name="from" autocomplete="off" maxlength="80" placeholder="City or airport" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sFromList"><ul class="ac-list" id="sFromList" role="listbox" hidden></ul></div>
+        <div class="ac"><label for="sTo">To</label><input id="sTo" name="to" autocomplete="off" maxlength="80" placeholder="City or airport" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sToList"><ul class="ac-list" id="sToList" role="listbox" hidden></ul></div>
+      </div>
+      <input type="hidden" id="sCabin" name="cabin">
       <p class="s-route" id="sRoute" hidden></p>
       <label for="sName">Your name</label>
       <input id="sName" name="name" autocomplete="name" maxlength="80">
@@ -1477,9 +1480,10 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       <label for="sEmail">Your email</label>
       <input id="sEmail" name="email" type="email" autocomplete="email" maxlength="120">
       <p class="s-hint">Phone or email: one is enough.</p>
-      <p class="s-coupon">🎁 Your coupon <b>JOE2027</b> ($300 off business class, $100 off premium economy) is added automatically for trips from or to the US.</p>
+      <p class="s-coupon">🎁 <b>JOE2027</b>: $300 off business class on US trips, added automatically.</p>
       <p class="s-msg" id="sMsg" role="alert"></p>
       <button class="s-send" type="submit">Send my request</button>
+      <a class="s-call" href="tel:+16305665249"><svg class="s-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Rather talk? Call Joe: (630) 566-5249</a>
       <p class="s-fine">Joe will call or email you about this trip only. See the <a href="#privacy">privacy note</a>.</p>
       <button type="button" class="s-detail" id="sDetail">Prefer the detailed form with calendars?</button>
     </form>
@@ -2213,6 +2217,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   setupAC(form.from);
   setupAC(form.to);
   window.jcSetupAC = setupAC; window.jcLoadAirports = loadAirports;   // used by the simple request form (Joe 12-06: "upload airports here as well")
+  window.jcAirportSearch = search;                                      // used by the 3D globe (globe-quote.js) to find a typed city
   // Start fetching the airport list as soon as someone opens the quote window.
   document.querySelectorAll('[data-open-quote]').forEach(b => b.addEventListener('click', loadAirports));
 
@@ -3373,9 +3378,24 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     const sRoute = document.getElementById('sRoute');
     const close = () => {
       m.hidden = true; document.body.classList.remove('modal-open');
+      if (window.jcGlobe) window.jcGlobe.close();
       if (!box.classList.contains('sent')) track('simple_closed_unsent');
       if (last && last.focus) { try { last.focus({ preventScroll: true }); } catch (e) {} }
     };
+    // 3D globe (Joe 2026-12-15): From / To use the airport list; each chosen city turns the globe (globe-quote.js).
+    const phone = () => window.innerWidth <= 900;
+    ['from', 'to'].forEach(k => {
+      const inp = f.elements[k];
+      if (window.jcSetupAC) window.jcSetupAC(inp);
+      const go = () => { if (window.jcGlobe) window.jcGlobe.set(k, inp.value); };
+      inp.addEventListener('picked', () => {
+        go();
+        if (k === 'from') { try { f.to.focus({ preventScroll: true }); } catch (e) {} }
+        else if (phone()) { inp.blur(); m.scrollTo({ top: 0, behavior: 'smooth' }); }   // let them watch the flight
+        else { try { f.name.focus({ preventScroll: true }); } catch (e) {} }
+      });
+      inp.addEventListener('change', go);
+    });
     window.openSimple = btn => {
       last = btn;
       if (box.classList.contains('sent')) { box.classList.remove('sent'); f.reset(); }
@@ -3386,7 +3406,9 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       sRoute.textContent = rt ? '✈ ' + rt : ''; sRoute.hidden = !rt;
       track('quote_open'); track('simple_open');
       m.hidden = false; document.body.classList.add('modal-open'); m.scrollTop = 0;
-      setTimeout(() => { try { f.name.focus({ preventScroll: true }); } catch (e) {} }, 80);
+      if (window.jcGlobe) { window.jcGlobe.open(f.from.value, f.to.value); track('globe_open'); }
+      // Computers: start in From (or the name when the route is already there). Phones: no keyboard, so the globe shows first.
+      if (!phone()) setTimeout(() => { try { (f.from.value && f.to.value ? f.name : f.from.value ? f.to : f.from).focus({ preventScroll: true }); } catch (e) {} }, 80);
     };
     m.addEventListener('click', e => {
       if (e.target === m || e.target.closest('.s-x') || e.target.closest('.s-close2') || e.target.closest('a[href="#privacy"]')) close();
@@ -3597,8 +3619,56 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   #beat .shot-how{border:0;padding:0;margin-top:6px}
   #beat .shot-how summary{font-size:13.5px;justify-content:center;gap:8px;padding:4px 0}
   #beat .shot-how summary::after{font-size:16px}
+  /* Joe 2026-12-15: the quote form is a whole page with an interactive 3D globe behind it (globe-quote.js).
+     Computers: globe on the right, form on the left. Phones: globe on top, form below. */
+  #simpleModal{background:radial-gradient(ellipse at 66% 45%,#0f2346 0%,#060d1b 55%,#02050b 100%);padding:28px 0;justify-content:flex-start;align-items:flex-start}
+  #simpleModal .sg-stage{position:fixed;inset:0;z-index:0;overflow:hidden}
+  #simpleModal .sg-stage canvas{display:block;width:100%;height:100%;cursor:grab;opacity:0;transition:opacity 1.2s}
+  #simpleModal .sg-stage.sg-ready canvas{opacity:1}
+  #simpleModal .sg-stage canvas:active{cursor:grabbing}
+  #simpleModal #sBox{position:relative;z-index:1;max-width:460px;margin:auto 0 auto clamp(20px,6vw,96px);padding:28px 28px 22px;font-size:16px;
+    background:rgba(9,20,36,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(127,240,244,.26);border-top:3px solid var(--gold);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  #simpleModal .sbox h3{font-size:32px;margin-right:40px}
+  #simpleModal .s-sub{font-size:15px;margin-bottom:4px}
+  #simpleModal .s-leg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #simpleModal .sbox label{font-size:15px;margin:12px 0 5px}
+  #simpleModal .sbox input{font-size:16px;padding:11px 13px}
+  #simpleModal .s-leg input{border-color:rgba(127,240,244,.45)}
+  #simpleModal .s-leg .ac-list{min-width:min(340px,86vw);max-height:300px;overflow-y:auto}
+  #simpleModal .s-leg .ac:last-child .ac-list{left:auto;right:0}
+  #simpleModal .s-route{display:none !important}
+  #simpleModal .s-hint{font-size:13.5px}
+  #simpleModal .s-coupon{font-size:13.5px;margin-top:12px;padding:9px 12px}
+  #simpleModal .s-send{margin-top:14px}
+  #simpleModal form .s-call{margin-top:10px;padding:10px;font-size:15px;background:none;border:1px solid rgba(212,168,83,.5);color:var(--gold-2) !important;box-shadow:none}
+  #simpleModal .s-x{position:fixed;top:14px;right:16px;z-index:5;width:46px;height:46px;padding:0;border-radius:50%;font-size:30px;color:#fff;background:rgba(6,14,26,.7);border:1px solid rgba(255,255,255,.25)}
+  #simpleModal .s-x:hover{border-color:var(--gold)}
+  .sg-hud{position:absolute;left:60%;bottom:7vh;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;
+    background:rgba(6,14,26,.6);border:1px solid rgba(127,240,244,.3);color:#cfe7f1;font:500 14px Inter,sans-serif;white-space:nowrap;pointer-events:none;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .sg-hud b{font:600 16px Oswald,sans-serif;letter-spacing:.12em;color:#fff}
+  .sg-hud i{font-style:normal;color:var(--gold-2)}
+  .sg-hud span{color:#9fc3d3;font-size:13px}
+  .sg-pin{position:absolute;left:0;top:0;margin:-46px 0 0 12px;padding:4px 10px;border-radius:8px;background:rgba(6,14,26,.78);border:1px solid rgba(236,199,122,.65);
+    color:#fff;font:500 13px Inter,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .35s}
+  .sg-pin b{font:600 14px Oswald,sans-serif;letter-spacing:.1em;color:var(--gold-2);margin-right:6px}
+  .sg-pin.sg-to{border-color:rgba(127,240,244,.7)}
+  .sg-pin.sg-to b{color:#7ff0f4}
+  .sg-pin:empty{display:none}
+  .sg-credit{position:absolute;right:14px;bottom:10px;font:11px Inter,sans-serif;color:rgba(255,255,255,.35);pointer-events:none}
+  @media(max-width:900px){
+    #simpleModal{padding:0;justify-content:center}
+    #simpleModal .sg-stage{position:absolute;inset:0 0 auto 0;height:48vh;min-height:300px}
+    #simpleModal .sg-stage canvas{touch-action:pan-y}
+    #simpleModal #sBox{margin:max(42vh,262px) 0 0;max-width:640px;min-height:60vh;border-radius:20px 20px 0 0;padding:22px 18px 28px}
+    #simpleModal .sbox h3{font-size:27px}
+    .sg-hud{left:50%;top:14px;bottom:auto;font-size:12.5px;padding:7px 14px}
+    .sg-hud b{font-size:14px}
+    .sg-credit{bottom:auto;top:max(40vh,250px);right:10px}
+  }
 </style>
 <script defer src="/cosmos.js"></script>
 <script defer src="/voice.js"></script>
+<script defer src="/globe-quote.js"></script>
 </body>
 </html>
