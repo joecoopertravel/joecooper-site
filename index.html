@@ -3506,14 +3506,14 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     function calShow() {
       clearTimeout(calTimer);
       if (!cal.hidden || m.hidden || box.classList.contains('sent')) return;
-      cal.hidden = false; calRender(); calWrite(); calPlace();
+      cal.hidden = false; f.classList.add('cal-open'); calRender(); calWrite(); calPlace();
       requestAnimationFrame(() => cal.classList.add('in'));
       track('cal_open');
     }
     // after the destination: wait for the plane to land on computers (globe-quote.js fires 'jc-globe-landed'), at most 3.5 s
     function calSoon() { clearTimeout(calTimer); if (phone()) calShow(); else calTimer = setTimeout(calShow, 3500); }
     document.addEventListener('jc-globe-landed', () => { if (f.from.value.trim() && f.to.value.trim()) setTimeout(calShow, 900); });
-    function calHide() { clearTimeout(calTimer); cal.hidden = true; cal.classList.remove('in'); if (window.jcGlobe && window.jcGlobe.dock) window.jcGlobe.dock(0); }
+    function calHide() { clearTimeout(calTimer); cal.hidden = true; f.classList.remove('cal-open'); cal.classList.remove('in'); if (window.jcGlobe && window.jcGlobe.dock) window.jcGlobe.dock(0); }
     function calReset() { cDep = cRet = cHover = null; oneWay = false; calFlex.checked = false; cal.querySelectorAll('.sc-trip button').forEach(b => { const on = b.dataset.trip === 'Round trip'; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); cView = new Date(day0().getFullYear(), day0().getMonth(), 1); calWrite(); }
     calMonths.addEventListener('click', e => {
       const b = e.target.closest('button[data-d]'); if (!b || b.disabled) return;
@@ -3539,7 +3539,8 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     }));
     calFlex.addEventListener('change', calWrite);
     cal.querySelector('.sc-clear').addEventListener('click', () => { cDep = cRet = cHover = null; calRender(); calWrite(); });
-    cal.querySelector('.sc-done').addEventListener('click', () => { try { f.phone.focus(); } catch (x) {} });
+    // Joe 2026-12-15: "after I click done the [calendar] shall disappear". The "Dates" field opens it again (phones too).
+    cal.querySelector('.sc-done').addEventListener('click', () => { calHide(); track('cal_done'); try { f.phone.focus(); } catch (x) {} });
     document.getElementById('sWhenBtn').addEventListener('click', () => {
       if (cal.hidden) calShow();
       cal.classList.remove('pulse'); void cal.offsetWidth; cal.classList.add('pulse');
@@ -3874,7 +3875,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   .sc-done{border:0;border-radius:999px;padding:8px 20px;font:600 14px Inter,sans-serif;cursor:pointer;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#0b1726}
   @media(max-width:1199px) and (min-width:901px){.s-cal{width:340px;left:calc(50% + 250px)}}
   @media(max-width:900px){
-    #simpleModal .s-when{display:none}
+    #simpleModal form.cal-open .s-when{display:none}
     .s-cal{position:static;width:auto;transform:none;opacity:1;margin:14px 0 4px;padding:12px 10px 10px;background:rgba(255,255,255,.04);box-shadow:none;border-radius:12px}
     .s-cal.in{transform:none}
     .sc-sum{width:100%;font-size:13.5px}
