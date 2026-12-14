@@ -81,5 +81,6 @@ html main a{color:var(--gold-2)}
 
 /* Joe 2026-12-14: "text on the website a bit smaller ... I mean on the phone" - on phones the page content is drawn at 90%,
    like zooming out a little. Only the top-level blocks, so nothing shrinks twice; floating buttons, chat, pop-ups, voice and
-   VR keep their size. Computers are unchanged. */
-@media(max-width:600px){body > .top,body > section,body > main,body > footer{zoom:.9}}
+   VR keep their size.
+   Joe 2026-12-15: "make it all a bit smaller on the website" - computers too now (90% everywhere). */
+body > .top,body > section,body > main,body > footer{zoom:.9}

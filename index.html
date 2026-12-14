@@ -3720,8 +3720,11 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
 
   /* Joe 2026-12-14: "text on the website a bit smaller ... I mean on the phone" - on phones the page content is drawn at 90%,
      like zooming out a little. Only the top-level blocks (nothing shrinks twice); floating buttons, chat, pop-ups and voice
-     keep their size. Computers are unchanged. */
-  @media(max-width:600px){body > header,body > section,body > .strip,body > .sep,body > footer,body > .tg{zoom:.9}}
+     keep their size.
+     Joe 2026-12-15: "make it all a bit smaller on the website" - computers too now (90% everywhere). The hero is divided by .9
+     so it still fills the first screen. */
+  body > header,body > section,body > .strip,body > .sep,body > footer,body > .tg{zoom:.9}
+  .hero{min-height:calc(100vh / .9);min-height:calc(100svh / .9)}
   /* ===== Voice assistant entry points (voice.js opens on any [data-voice]) ===== */
   .v-pill{display:inline-flex;align-items:center;gap:10px;margin:22px auto 0;padding:8px 18px 8px 8px;border-radius:999px;cursor:pointer;
           background:rgba(8,18,32,.5);color:#eef2f6;font:500 15px Inter,sans-serif;border:1px solid rgba(127,240,244,.38);
