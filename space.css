@@ -78,3 +78,8 @@ html .cmpt td svg>rect:first-child{fill:rgba(255,255,255,.035)}
 html main p,html main li{color:#dde3ea}
 html main .upd{color:var(--muted)}
 html main a{color:var(--gold-2)}
+
+/* Joe 2026-12-14: "text on the website a bit smaller ... I mean on the phone" - on phones the page content is drawn at 90%,
+   like zooming out a little. Only the top-level blocks, so nothing shrinks twice; floating buttons, chat, pop-ups, voice and
+   VR keep their size. Computers are unchanged. */
+@media(max-width:600px){body > .top,body > section,body > main,body > footer{zoom:.9}}

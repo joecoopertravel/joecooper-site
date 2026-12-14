@@ -1093,7 +1093,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     <div class="eyebrow rise d1">Private travel service</div>
     <h1 class="rise d2"><span class="l1">Business &amp; first class</span><span class="l2">Joe Cooper Travel</span></h1>
     <div class="divider rise d3"></div>
-    <p class="sub rise d3" style="margin-bottom:0">Business and first class, often well below the airline's own price. One person handles your whole trip, from the first quote until you're home.</p>
+    <p class="sub rise d3" style="margin-bottom:0">Often well below the airline's own price. One person handles your whole trip.</p>
     <div class="rise d4" style="margin-top:clamp(24px,4.5vh,42px)">
       <button class="cta-big" type="button" data-open-quote>Request a quote
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -3542,6 +3542,10 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   html.cosmic .routes button{background:rgba(11,23,38,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   html.cosmic .routes button:hover{box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 22px rgba(127,240,244,.12)}
 
+  /* Joe 2026-12-14: "text on the website a bit smaller ... I mean on the phone" - on phones the page content is drawn at 90%,
+     like zooming out a little. Only the top-level blocks (nothing shrinks twice); floating buttons, chat, pop-ups and voice
+     keep their size. Computers are unchanged. */
+  @media(max-width:600px){body > header,body > section,body > .strip,body > .sep,body > footer,body > .tg{zoom:.9}}
   /* ===== Voice assistant entry points (voice.js opens on any [data-voice]) ===== */
   .v-pill{display:inline-flex;align-items:center;gap:10px;margin:22px auto 0;padding:8px 18px 8px 8px;border-radius:999px;cursor:pointer;
           background:rgba(8,18,32,.5);color:#eef2f6;font:500 15px Inter,sans-serif;border:1px solid rgba(127,240,244,.38);

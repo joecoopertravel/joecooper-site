@@ -49,6 +49,7 @@
     '.jv-fab{background:radial-gradient(circle at 35% 30%,#fff6de,#ecc77a 40%,#1fb5c9 100%)}' +
     '.jv-fab.home{right:45px;bottom:216px}' +
     'body.modal-open .jv-fab{display:none}' +
+    '.jv-fab{transition:opacity .3s,transform .3s}.jv-fab.off{opacity:0;transform:scale(.6);pointer-events:none}' +
     '@keyframes jvPulse{0%{box-shadow:0 0 0 0 rgba(212,168,83,.55),0 12px 30px rgba(0,0,0,.35)}70%{box-shadow:0 0 0 18px rgba(212,168,83,0),0 12px 30px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 0 rgba(212,168,83,0),0 12px 30px rgba(0,0,0,.35)}}' +
     '.jv{position:fixed;inset:0;z-index:2147482000;display:none;flex-direction:column;align-items:center;color:#e9eef5;font-family:Inter,system-ui,sans-serif;' +
       'background:radial-gradient(ellipse at 50% 38%,#122a52 0%,#08142a 45%,#02060d 100%);overflow:hidden}' +
@@ -402,6 +403,12 @@
     b.type = 'button'; b.className = 'jv-fab' + (home ? ' home' : ''); b.setAttribute('data-voice', ''); b.setAttribute('aria-label', 'Talk to my AI assistant');
     b.innerHTML = MIC + '<span class="jv-lbl">Talk to my AI assistant</span>';
     document.body.appendChild(b);
+    // phones: while the big hero voice button is on screen the floating one hides (less clutter over the hero buttons)
+    var pill = home && document.querySelector('.v-pill');
+    if (pill && 'IntersectionObserver' in window && window.matchMedia) {
+      var small = matchMedia('(max-width:600px)');
+      new IntersectionObserver(function (es) { b.classList.toggle('off', small.matches && es[0].isIntersecting); }).observe(pill);
+    }
     setTimeout(function () { b.classList.add('hint'); setTimeout(function () { b.classList.remove('hint'); }, home ? 5500 : 6000); }, home ? 3500 : 9000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addFab); else addFab();
