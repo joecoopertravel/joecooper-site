@@ -62,7 +62,7 @@
     '.jv-mid{position:relative;flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px;min-height:0}' +
     '.jv-state{font:600 12px Oswald,Inter,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#7ff0f4;margin-bottom:12px;text-shadow:0 0 14px rgba(92,225,230,.7)}' +
     '.jv-you{font:400 15px Inter,system-ui,sans-serif;color:#9fb0c4;text-align:center;max-width:720px;min-height:1.4em;margin-bottom:8px}' +
-    '.jv-cap{max-width:760px;text-align:center;font:400 clamp(19px,2.6vw,27px)/1.42 "Cormorant Garamond",Georgia,serif;color:#fff;min-height:2.9em;max-height:34vh;overflow-y:auto}' +
+    '.jv-cap{max-width:760px;text-align:center;font:400 clamp(19px,2.6vw,27px)/1.42 "Cormorant Garamond",Georgia,serif;color:#fff;min-height:2.9em;max-height:34vh;overflow-y:auto;white-space:pre-line}' +
     '.jv-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;min-height:8px}' +
     '.jv-links a{font:500 14px Inter,system-ui,sans-serif;color:#0b1726;background:linear-gradient(135deg,#ecc77a,#d4a853);padding:8px 15px;border-radius:20px;text-decoration:none}' +
     '.jv-links .jv-br{flex-basis:100%;height:0}' +
