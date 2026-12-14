@@ -3382,19 +3382,29 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     // Phone AND email valid but Send not pressed: when they close the form, leave the page, or stop for 2 minutes, the lead goes to
     // Joe marked NOT SUBMITTED (Web3Forms email "Unfinished form ..." -> call alert in watch-replies.ps1; Telegram via the worker).
     // No automatic email goes to the client. The form's fine print and privacy.html say so.
-    let ufSig = '', ufTimer = 0;
-    const ufArm = () => { clearTimeout(ufTimer); ufTimer = setTimeout(() => unfinished('no Send after 2 minutes'), 120000); };
+    // Joe 2026-12-15 (later): "as soon as all the fields in book are submitted, record the information even before the client clicks
+    // on send my request": From, To, dates, phone and email all filled -> recorded 4 s after the last keystroke / date tap (so a
+    // half-typed email is not sent), without waiting for close / leave / 2 minutes.
+    let ufSig = '', ufTimer = 0, ufQuick = 0, ufRef = '';
+    const ufV = k => ((f.elements[k] && f.elements[k].value) || '').trim();
+    const ufContactOk = () => ufV('phone').replace(/\D/g, '').length >= 7 && /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(ufV('email')) &&
+      !/@(example|test|email|domain)\.(com|org|net)$|^(you|test|asdf|abc)@|@joe\.joe$/i.test(ufV('email'));
+    const ufComplete = () => ufContactOk() && ufV('from') && ufV('to') && ufV('depart') && (ufV('trip') === 'One way' || ufV('return'));
+    const ufStop = () => { clearTimeout(ufTimer); clearTimeout(ufQuick); };
+    const ufArm = () => {
+      ufStop();
+      if (ufComplete()) ufQuick = setTimeout(() => unfinished('all fields filled, Send not pressed yet'), 4000);
+      ufTimer = setTimeout(() => unfinished('no Send after 2 minutes'), 120000);
+    };
     function unfinished(why) {
-      clearTimeout(ufTimer);
-      if (m.hidden || box.classList.contains('sent') || f.website.value) return;
-      const v = k => ((f.elements[k] && f.elements[k].value) || '').trim();
-      const phone = v('phone'), email = v('email');
-      if (phone.replace(/\D/g, '').length < 7) return;
-      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email) || /@(example|test|email|domain)\.(com|org|net)$|^(you|test|asdf|abc)@|@joe\.joe$/i.test(email)) return;
+      ufStop();
+      if (m.hidden || box.classList.contains('sent') || f.website.value || !ufContactOk()) return;
+      const v = ufV, phone = v('phone'), email = v('email');
       const from = v('from'), to = v('to'), depart = v('depart'), ret = v('return'), trip = v('trip'), flex = v('flex');
       const sig = [from, to, depart, ret, phone, email].join('|'); if (sig === ufSig) return; ufSig = sig;
       const d = new Date(), p2 = n => String(n).padStart(2, '0');
       const ref = 'JC-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
+      ufRef = ref;
       const pr = (last && last.dataset && last.dataset.promo) || '';
       const fields = {
         reference: ref, from, to, cabin: v('cabin'), name: '', email, phone,
@@ -3414,7 +3424,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       if (!ok2) fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', body: JSON.stringify(tgf), keepalive: true }).catch(() => {});
       track('simple_unfinished'); flushEv();
     }
-    f.addEventListener('input', ufArm);
+    ['input', 'change', 'click'].forEach(t => f.addEventListener(t, ufArm));   // click also covers picking a city from the list
     document.getElementById('sCal').addEventListener('click', ufArm);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') unfinished('left the page'); });
     window.addEventListener('pagehide', () => unfinished('left the page'));
@@ -3585,6 +3595,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       if (!email) return need('Please leave your email too, so Joe can send you the options.', f.email);
       if (badMail) return need('Please check your email address.', f.email);
       if (f.website.value) { box.classList.add('sent'); return; }   // bot
+      ufStop();   // the real request goes now, so no "unfinished" copy
       smsg.textContent = ''; sbtn.disabled = true; sbtn.textContent = 'Sending…';
       const d = new Date(), p2 = n => String(n).padStart(2, '0');
       const ref = 'JC-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
@@ -3594,7 +3605,8 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         reference: ref, from, to, cabin, name, email, phone,
         trip, depart, return: ret, departure_flexibility: flex || (depart ? 'Exact dates' : ''), return_flexibility: ret ? (flex || 'Exact dates') : '',
         promo: pr && pr !== 'JOE2027' ? `${pr} (clicked in Promos)` : 'JOE2027 ($300 off business / $100 off premium economy, US to/from anywhere)',
-        notes: '🌍 Globe form' + (depart ? '' : ' (no dates picked)') + ' · ' + (pr && pr !== 'JOE2027' ? `🏷 PROMO CLICKED: ${pr}` : '🎟 JOE2027 $300 coupon' + (pr ? ' (clicked in Promos)' : ''))
+        notes: '🌍 Globe form' + (depart ? '' : ' (no dates picked)') + ' · ' + (pr && pr !== 'JOE2027' ? `🏷 PROMO CLICKED: ${pr}` : '🎟 JOE2027 $300 coupon' + (pr ? ' (clicked in Promos)' : '')) +
+          (ufRef ? ` · ✅ CONFIRMED: they pressed Send (the early copy ${ufRef} came before)` : '')
       };
       try {
         const head = { access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject: `New inquiry ${ref} · ${phone} · ${email}${from || to ? ' · ' + [from, to].filter(Boolean).join(' → ') : ''}${depart ? ' · ' + depart + (ret ? ' – ' + ret : '') : ''}`, from_name: 'joecooper.travel' };
