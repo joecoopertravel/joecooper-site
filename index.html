@@ -1203,7 +1203,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
           </details>
         </div>
         <div class="bk"><label for="bBooking">Or type it <i>(airline, cities, dates, price)</i></label><textarea id="bBooking" name="booking" maxlength="1500" placeholder="e.g. Delta business, Boston to Rome, Mar 10–24, 2 people, $9,840 total"></textarea></div>
-        <div><label for="bName">Name</label><input id="bName" name="name" autocomplete="name" maxlength="80" placeholder="Your name"></div>
         <div><label for="bEmail">Email</label><input id="bEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="Your email"></div>
         <div><label for="bPhone">Phone</label><input id="bPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567"></div>
         <button class="btn btn-gold" type="submit">Beat my price &rarr;</button>
@@ -1521,10 +1520,8 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     <form id="cbForm" novalidate>
       <h3 id="cbTitle">Talk to <em>Joe</em></h3>
       <a class="s-call" href="tel:+16305665249"><svg class="s-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Call Joe now: (630) 566-5249</a>
-      <p class="s-or">or let Joe call you. Just two things:</p>
+      <p class="s-or">or let Joe call you. Just your number:</p>
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-      <label for="cbName">Your name</label>
-      <input id="cbName" name="name" autocomplete="name" maxlength="80">
       <label for="cbPhone">Your phone number</label>
       <input id="cbPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567">
       <p class="s-msg" id="cbMsg" role="alert"></p>
@@ -3081,7 +3078,8 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
 
     f.addEventListener('submit', async e => {
       e.preventDefault();
-      const booking = f.booking.value.trim(), name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim();
+      // Joe 2026-12-15: no name asked, phone and email required.
+      const booking = f.booking.value.trim(), name = '', email = f.email.value.trim(), phone = f.phone.value.trim();
       if (!shot && booking.length < 10) { msg.textContent = 'Please add a screenshot of the flight and price, or type the airline, cities, dates and price.'; drop.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email) || /@(example|test|email|domain)\.(com|org|net)$|^(you|test|asdf|abc|name)@|@joe\.joe$/i.test(email)) { msg.textContent = 'Please enter your real email, so Joe can send you his price.'; f.email.focus(); return; }
       if (phone.replace(/\D/g, '').length < 7) { msg.textContent = 'Please enter your phone number, so Joe can reach you quickly.'; f.phone.focus(); return; }
@@ -3637,15 +3635,15 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       msg.textContent = '';
       track('cb_open');
       m.hidden = false; document.body.classList.add('modal-open'); m.scrollTop = 0;
-      setTimeout(() => { try { f.name.focus({ preventScroll: true }); } catch (e) {} }, 80);
+      setTimeout(() => { try { f.phone.focus({ preventScroll: true }); } catch (e) {} }, 80);
     };
     document.addEventListener('click', e => { const el = e.target.closest('[data-callback]'); if (el) { e.preventDefault(); open(el); } });
     m.addEventListener('click', e => { if (e.target === m || e.target.closest('.s-x') || e.target.closest('.s-close2')) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
     f.addEventListener('submit', async e => {
       e.preventDefault();
-      const name = f.name.value.trim(), phone = f.phone.value.trim();
-      if (name.length < 2) { msg.textContent = 'Please write your name.'; f.name.focus(); return; }
+      // Joe 2026-12-15: no name asked, the phone number only.
+      const name = '', phone = f.phone.value.trim();
       if (phone.replace(/\D/g, '').length < 7) { msg.textContent = 'Please write your phone number, so Joe can call you.'; f.phone.focus(); return; }
       if (f.website.value) { box.classList.add('sent'); return; }   // bot
       msg.textContent = ''; btn.disabled = true; btn.textContent = 'Sending…';
@@ -3657,12 +3655,12 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       const fields = { kind: 'callback', reference: ref, name, phone, local: `${local}${tz ? ' (' + tz + ')' : ''}`, where };
       try {
         const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject: `Call me back ${ref} · ${name} · ${phone}`, from_name: 'joecooper.travel',
+          body: JSON.stringify({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject: `Call me back ${ref} · ${phone}`, from_name: 'joecooper.travel',
             reference: ref, name, phone, their_local_time: fields.local, clicked_on: where, notes: '📞 Please call this person back.' }) });
         const j = await r.json(); if (!j.success) throw new Error('web3forms');
         fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields), keepalive: true }).catch(() => {});
         track('cb_sent'); flushEv();
-        document.getElementById('cbDoneName').textContent = ', ' + name.split(/\s+/)[0];
+        document.getElementById('cbDoneName').textContent = '';
         document.getElementById('cbDonePhone').textContent = phone;
         box.classList.add('sent'); m.scrollTop = 0;
       } catch (err) {
@@ -3742,7 +3740,8 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   #beat .alert-card{max-width:720px;padding:28px clamp(18px,3vw,36px)}
   #beat h2{font-size:clamp(24px,3vw,32px)}
   #beat .lead{font-size:16px;margin-top:8px}
-  #beat .beat-form{margin-top:16px;gap:10px}
+  #beat .beat-form{margin-top:16px;gap:10px;grid-template-columns:1fr 1fr}
+  @media(max-width:700px){#beat .beat-form{grid-template-columns:1fr}}
   #beat .beat-form label.shot-drop{padding:16px 14px}
   #beat .beat-form textarea{min-height:60px}
   #beat .beat-form .btn{height:44px}
