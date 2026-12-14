@@ -25,6 +25,7 @@
   var stage, canvas, renderer, scene, camera, globe, earthMat, atmo, stars, pins = {}, arc = null, comet = null, hud, labels = {};
   var rot = { x: 0.35, y: 0 }, anim = null, queue = [], drag = null, lastUser = 0, camZ = 4.3, camZTo = 4.3;
   var pts = { from: null, to: null };
+  var dockPx = 0, offY = 0, datesTx = '', planeEl = null, dealEl = null, landed = false;
 
   function d2r(d) { return d * Math.PI / 180; }
   function loadScript(src, id) {
@@ -77,6 +78,13 @@
     hud = D.createElement('div'); hud.className = 'sg-hud'; stage.appendChild(hud);
     ['from', 'to'].forEach(function (k) { var l = D.createElement('div'); l.className = 'sg-pin sg-' + k; stage.appendChild(l); labels[k] = l; });
     var credit = D.createElement('div'); credit.className = 'sg-credit'; credit.textContent = 'Earth imagery: NASA'; stage.appendChild(credit);
+    // the plane that flies the route, and the deal message when it lands (Joe 2026-12-15: "once the plane lands - a message up to 40% off")
+    planeEl = D.createElement('div'); planeEl.className = 'sg-plane';
+    planeEl.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+    stage.appendChild(planeEl);
+    dealEl = D.createElement('div'); dealEl.className = 'sg-deal';
+    dealEl.innerHTML = '<small>&#10024; Landed!</small><b>Up to 40% off</b><span>business &amp; first class</span>';
+    stage.appendChild(dealEl);
     var modal = D.getElementById('simpleModal'); modal.insertBefore(stage, modal.firstChild);
 
     try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
@@ -254,11 +262,12 @@
   function loop(now) {
     if (!isOpen) { raf = 0; return; }
     raf = requestAnimationFrame(loop);
+    var flying = -1;
     if (anim) {
       var t = Math.min(1, (now - anim.t0) / anim.dur), e = ease(t);
       rot.x = anim.from.x + (anim.to.x - anim.from.x) * e;
       rot.y = anim.from.y + (anim.to.y - anim.from.y) * e;
-      if (anim.arc) arcProgress(e);
+      if (anim.arc) { arcProgress(e); flying = e; }
       if (t >= 1) {
         var done = anim.done; anim = null;
         if (done) done();
@@ -268,18 +277,52 @@
       rot.y += 0.0016;                                               // slow idle spin until a city is chosen
     }
     globe.rotation.set(rot.x, rot.y, 0, 'XYZ');
-    camZ += (camZTo - camZ) * 0.05; camera.position.z = camZ;
+    // camera: computers keep the globe on the right; with the calendar open (dock) the globe moves up and gets smaller
+    var sw = stage.clientWidth, sh = stage.clientHeight, zT = camZTo, offYT = 0;
+    if (dockPx > 0 && !PHONE()) {
+      // the globe's lower part may sit behind the glass calendar; the destination (front centre) stays above it
+      var free = Math.max(220, sh - dockPx - 10), dia = Math.min(free * 1.2, sh * 0.75);
+      zT = Math.max(camZTo * 0.9, 2 / (0.7279 * dia / sh)); offYT = sh / 2 - Math.max(free * 0.5 + 6, dia * 0.5 + 14);
+    }
+    offY += (offYT - offY) * 0.07;
+    camZ += (zT - camZ) * 0.05; camera.position.z = camZ;
+    if (!PHONE()) { camera.setViewOffset(sw, sh, -sw * 0.2, offY, sw, sh); camera.updateProjectionMatrix(); }
+    camera.updateMatrixWorld();
+    globe.updateMatrixWorld(true);
     var pulse = (now % 1600) / 1600;
     ['from', 'to'].forEach(function (k) {
       var r = pins[k].userData.ring; r.scale.setScalar(1 + pulse * 1.6); r.material.opacity = 0.9 * (1 - pulse);
     });
-    if (arc && comet && arc.userData.ready) {
-      var ct = ((now / 2600) % 1);
-      comet.position.copy(arc.userData.curve.getPointAt(ct)); comet.visible = true;
-    }
+    plane(flying);
     stars.rotation.y += 0.00008;
-    label('from', now); label('to', now);
+    label('from', now); label('to', now); deal();
     renderer.render(scene, camera);
+  }
+
+  // screen position of a point on the globe (local coordinates); null when it is on the far side
+  function screenOf(local) {
+    var p = globe.localToWorld(local.clone());
+    var vis = p.clone().normalize().dot(camera.position.clone().normalize());
+    p.project(camera);
+    return { x: (p.x + 1) / 2 * stage.clientWidth, y: (1 - p.y) / 2 * stage.clientHeight, vis: vis };
+  }
+  function plane(e) {
+    if (e < 0 || !arc) { planeEl.style.opacity = 0; return; }
+    var c = arc.userData.curve, a = screenOf(c.getPointAt(Math.min(e, 0.995))), b = screenOf(c.getPointAt(Math.min(e + 0.01, 1)));
+    var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90;      // the icon points up
+    planeEl.style.transform = 'translate(' + a.x.toFixed(1) + 'px,' + a.y.toFixed(1) + 'px) rotate(' + ang.toFixed(1) + 'deg)';
+    planeEl.style.opacity = a.vis > -0.05 ? 1 : 0;
+  }
+  function deal() {
+    if (!landed || !pts.to) { dealEl.classList.remove('on'); return; }
+    var s = screenOf(pins.to.position);
+    dealEl.style.transform = 'translate(' + s.x.toFixed(1) + 'px,' + s.y.toFixed(1) + 'px)';
+    dealEl.classList.toggle('on', s.vis > 0.15);
+  }
+  function land() {
+    landed = true; if (arc) arc.userData.ready = true;
+    track('globe_landed');
+    try { D.dispatchEvent(new Event('jc-globe-landed')); } catch (x) {}
   }
 
   function miles(a, b) {
@@ -288,7 +331,7 @@
   }
   function setHud() {
     var f = pts.from, t = pts.to;
-    if (f && t) hud.innerHTML = '<b>' + esc(f.code || f.city) + '</b><i>✈</i><b>' + esc(t.code || t.city) + '</b><span>' + miles(f.ll, t.ll).toLocaleString('en-US') + ' miles</span>';
+    if (f && t) hud.innerHTML = '<b>' + esc(f.code || f.city) + '</b><i>✈</i><b>' + esc(t.code || t.city) + '</b><span>' + miles(f.ll, t.ll).toLocaleString('en-US') + ' miles</span>' + (datesTx ? '<span class="sg-dt">' + esc(datesTx) + '</span>' : '');
     else if (f) hud.innerHTML = '<span>From</span><b>' + esc(f.city || f.code) + '</b>';
     else if (t) hud.innerHTML = '<span>To</span><b>' + esc(t.city || t.code) + '</b>';
     else hud.innerHTML = '<span>Drag the globe · type your cities</span>';
@@ -303,7 +346,7 @@
   function show(k) {
     if (!built || failed) return;
     var f = pts.from, t = pts.to;
-    anim = null; queue = [];
+    anim = null; queue = []; landed = false;
     if (arc) { globe.remove(arc); arc = null; } comet.visible = false;
     pins.from.visible = !!f; pins.to.visible = !!t;
     if (f) placePin(pins.from, f.ll);
@@ -313,7 +356,7 @@
       var ang = makeArc(f.ll, t.ll);
       camZTo = PHONE() ? 3.3 + ang * 0.45 : 3.6 + ang * 0.55;
       if (k === 'from') run(flyTo(f.ll));
-      run(flyTo(t.ll, { arc: true, done: function () { if (arc) arc.userData.ready = true; } }));
+      run(flyTo(t.ll, { arc: true, done: land }));
     } else if (f || t) {
       camZTo = PHONE() ? 3.15 : 3.4;
       run(flyTo((f || t).ll));
@@ -354,6 +397,7 @@
         pts.from = null; pts.to = null;
         if (from) pts.from = resolve(from);
         if (to) pts.to = resolve(to);
+        landed = false;
         if (!pts.from && !pts.to) { pins.from.visible = pins.to.visible = false; if (arc) { globe.remove(arc); arc = null; } comet.visible = false; setLabel('from'); setLabel('to'); setHud(); camZTo = PHONE() ? 3.7 : 4.3; }
         else show(pts.from ? 'from' : 'to');
         if (!raf) raf = requestAnimationFrame(loop);
@@ -361,6 +405,9 @@
     },
     set: function (k, text) { pending[k] = text || ''; if (built) set(k, text); },
     close: function () { isOpen = false; W.jcCosmosPause = false; if (W.jcCosmos && W.jcCosmos.kick) W.jcCosmos.kick(); },
+    // the calendar card takes px at the bottom of the screen (computers): the globe moves up and gets smaller
+    dock: function (px) { dockPx = px || 0; if (stage) stage.classList.toggle('sg-dock', dockPx > 0); },
+    dates: function (tx) { datesTx = tx || ''; if (built && !failed) setHud(); },
     preload: function () { ensure(); }
   };
   // The form may already be open (a ?quote=1 link or #book opened it before this file loaded).
