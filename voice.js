@@ -62,7 +62,7 @@
     '.jv-mid{position:relative;flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px;min-height:0}' +
     '.jv-state{font:600 12px Oswald,Inter,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#7ff0f4;margin-bottom:12px;text-shadow:0 0 14px rgba(92,225,230,.7)}' +
     '.jv-you{font:400 15px Inter,system-ui,sans-serif;color:#9fb0c4;text-align:center;max-width:720px;min-height:1.4em;margin-bottom:8px}' +
-    '.jv-cap{max-width:760px;text-align:center;font:400 clamp(19px,2.6vw,27px)/1.42 "Cormorant Garamond",Georgia,serif;color:#fff;min-height:2.9em;max-height:34vh;overflow-y:auto;white-space:pre-line}' +
+    '.jv-cap{max-width:760px;text-align:center;font:400 clamp(19px,2.6vw,27px)/1.42 "Cormorant Garamond",Georgia,serif;color:#fff;min-height:2.9em;max-height:34vh;overflow-y:auto;white-space:pre-line;text-shadow:0 2px 16px rgba(3,8,18,.85)}' +
     '.jv-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;min-height:8px}' +
     '.jv-links a{font:500 14px Inter,system-ui,sans-serif;color:#0b1726;background:linear-gradient(135deg,#ecc77a,#d4a853);padding:8px 15px;border-radius:20px;text-decoration:none}' +
     '.jv-links .jv-br{flex-basis:100%;height:0}' +
@@ -267,7 +267,7 @@
   var warp = [];
   for (var wi = 0; wi < (REDUCED ? 140 : 260); wi++) warp.push({ a: Math.random() * 6.283, z: Math.random(), s: 0.4 + Math.random() * 1.1, c: Math.random() < 0.12 ? 1 : Math.random() < 0.2 ? 2 : 0 });
   var WARPC = ['255,255,255', '236,199,122', '127,240,244'], shoot = null, nextShoot = 2500, warpSpeed = 0.00006;
-  var dpr = 1;
+  var dpr = 1, orbCy = null, orbR = null, orbCyT = 0, orbRT = 0, elTop = q('.jv-top');
   function size() { dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr; }
   function frame(t) {
     raf = requestAnimationFrame(frame);
@@ -278,7 +278,17 @@
     var base = { idle: 0.16, listening: 0.32, thinking: 0.28, speaking: 0.42 }[mode];
     if (mode === 'speaking') target = Math.max(target, base + 0.25 * Math.abs(Math.sin(t * 0.011)) * Math.abs(Math.sin(t * 0.0047)));
     target += (base - target) * 0.04; energy += (target - energy) * 0.12;
-    var k = REDUCED ? 0.35 : 1, cx = w / 2, cy = h * (w < 600 ? 0.34 : 0.37), R = Math.min(w, h) * (w < 600 ? 0.2 : 0.16);
+    // Joe 2026-12-15 ("the text overlaps animation, not good"): the orb sits in the free space between the top bar and the
+    // text, and gets smaller when an answer is long, so the text never covers it.
+    if (!frame.lay || t - frame.lay > 200) {
+      frame.lay = t;
+      var topB = elTop.getBoundingClientRect().bottom, textT = elState.getBoundingClientRect().top;
+      var room = Math.max(70, textT - topB - 10), Rmax = Math.min(w, h) * (w < 600 ? 0.2 : 0.16);
+      orbCyT = topB + room / 2; orbRT = Math.max(20, Math.min(Rmax, room * 0.3));
+    }
+    if (orbCy === null) { orbCy = orbCyT; orbR = orbRT; }
+    orbCy += (orbCyT - orbCy) * 0.08; orbR += (orbRT - orbR) * 0.08;
+    var k = REDUCED ? 0.35 : 1, cx = w / 2, cy = orbCy, R = orbR;
     var cyan = mode === 'listening' ? 1 : mode === 'thinking' ? 0.5 + 0.5 * Math.sin(t * 0.003) : 0.25;
     // nebula (two slow clouds)
     c.save(); c.globalCompositeOperation = 'lighter';
