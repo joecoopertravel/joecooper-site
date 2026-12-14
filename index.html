@@ -1477,8 +1477,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       <input type="hidden" id="sDepart" name="depart"><input type="hidden" id="sReturn" name="return"><input type="hidden" id="sTrip" name="trip"><input type="hidden" id="sFlex" name="flex">
       <div class="s-when" id="sWhen"><label for="sWhenBtn">Dates</label><button type="button" class="s-when-btn" id="sWhenBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="sWhenTx">Pick them on the calendar</span></button></div>
       <p class="s-route" id="sRoute" hidden></p>
-      <label for="sName">Your name</label>
-      <input id="sName" name="name" autocomplete="name" maxlength="80">
       <label for="sPhone">Your phone</label>
       <input id="sPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567">
       <label for="sEmail">Your email</label>
@@ -3412,7 +3410,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         go();
         if (k === 'from') { try { f.to.focus({ preventScroll: true }); } catch (e) {} }
         else if (phone()) { inp.blur(); m.scrollTo({ top: 0, behavior: 'smooth' }); }   // let them watch the flight
-        else { try { f.name.focus({ preventScroll: true }); } catch (e) {} }
+        else { try { f.phone.focus({ preventScroll: true }); } catch (e) {} }
         if (f.from.value.trim() && f.to.value.trim()) calSoon();
       });
       inp.addEventListener('change', go);
@@ -3498,7 +3496,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       if (oneWay || !cDep || cRet || d < cDep) { cDep = d; cRet = null; }
       else cRet = d;
       cHover = null; calRender(); calWrite(); track(cRet ? 'cal_return' : 'cal_depart');
-      if (cDep && (oneWay || cRet) && phone()) setTimeout(() => { try { f.name.focus(); } catch (x) {} }, 350);
+      if (cDep && (oneWay || cRet) && phone()) setTimeout(() => { try { f.phone.focus(); } catch (x) {} }, 350);
     });
     calMonths.addEventListener('mouseover', e => {
       const b = e.target.closest('button[data-d]'); if (!b || !cDep || cRet || oneWay) return;
@@ -3516,7 +3514,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     }));
     calFlex.addEventListener('change', calWrite);
     cal.querySelector('.sc-clear').addEventListener('click', () => { cDep = cRet = cHover = null; calRender(); calWrite(); });
-    cal.querySelector('.sc-done').addEventListener('click', () => { try { f.name.focus(); } catch (x) {} });
+    cal.querySelector('.sc-done').addEventListener('click', () => { try { f.phone.focus(); } catch (x) {} });
     document.getElementById('sWhenBtn').addEventListener('click', () => {
       if (cal.hidden) calShow();
       cal.classList.remove('pulse'); void cal.offsetWidth; cal.classList.add('pulse');
@@ -3537,7 +3535,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       if (window.jcGlobe) { window.jcGlobe.open(f.from.value, f.to.value); track('globe_open'); }
       if (f.from.value.trim() && f.to.value.trim()) calSoon();
       // Computers: start in From (or the name when the route is already there). Phones: no keyboard, so the globe shows first.
-      if (!phone()) setTimeout(() => { try { (f.from.value && f.to.value ? f.name : f.from.value ? f.to : f.from).focus({ preventScroll: true }); } catch (e) {} }, 80);
+      if (!phone()) setTimeout(() => { try { (f.from.value && f.to.value ? f.phone : f.from.value ? f.to : f.from).focus({ preventScroll: true }); } catch (e) {} }, 80);
     };
     m.addEventListener('click', e => {
       if (e.target === m || e.target.closest('.s-x') || e.target.closest('.s-close2') || e.target.closest('a[href="#privacy"]')) close();
@@ -3573,7 +3571,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         notes: '🌍 Globe form' + (depart ? '' : ' (no dates picked)') + ' · ' + (pr && pr !== 'JOE2027' ? `🏷 PROMO CLICKED: ${pr}` : '🎟 JOE2027 $300 coupon' + (pr ? ' (clicked in Promos)' : ''))
       };
       try {
-        const head = { access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject: `New inquiry ${ref} · ${name || 'no name'} · ${phone}${from || to ? ' · ' + [from, to].filter(Boolean).join(' → ') : ''}${depart ? ' · ' + depart + (ret ? ' – ' + ret : '') : ''}`, from_name: 'joecooper.travel' };
+        const head = { access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', subject: `New inquiry ${ref} · ${phone} · ${email}${from || to ? ' · ' + [from, to].filter(Boolean).join(' → ') : ''}${depart ? ' · ' + depart + (ret ? ' – ' + ret : '') : ''}`, from_name: 'joecooper.travel' };
         if (email) head.replyto = email;
         const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(Object.assign(head, fields)) });
