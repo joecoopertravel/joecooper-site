@@ -1409,7 +1409,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       <p>Business class to <a href="/business-class-to-london.html">London</a> · <a href="/business-class-to-paris.html">Paris</a> · <a href="/business-class-to-rome.html">Rome</a> · <a href="/business-class-to-tel-aviv.html">Tel Aviv</a> · <a href="/business-class-to-india.html">India</a> · <a href="/business-class-to-tokyo.html">Tokyo</a> · <a href="/travel.html">All destinations</a></p>
     </div>
     <div id="privacy" style="max-width:420px">
-      <p><strong style="color:#c4ccd6">Privacy note.</strong> Details you send are used to answer your request and, only if you sign up for them, to send deals or fare alerts (stop any time with one reply). They are never sold. To have your data deleted, email sales@joecooper.travel. This site uses a Microsoft Advertising cookie to count visits from our ads; your request details are never shared with it. <a href="/privacy.html">Full privacy page</a>.</p>
+      <p><strong style="color:#c4ccd6">Privacy note.</strong> Details you send are used to answer your request (in the globe quote form, a phone number and email you have typed reach Joe even if you don't press Send) and, only if you sign up for them, to send deals or fare alerts (stop any time with one reply). They are never sold. To have your data deleted, email sales@joecooper.travel. This site uses a Microsoft Advertising cookie to count visits from our ads; your request details are never shared with it. <a href="/privacy.html">Full privacy page</a>.</p>
       <p style="margin-top:10px">© <span id="yr"></span> Joe Cooper</p>
     </div>
   </div>
@@ -1471,7 +1471,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       <p class="s-msg" id="sMsg" role="alert"></p>
       <button class="s-send" type="submit">Send my request</button>
       <a class="s-call" href="tel:+16305665249"><svg class="s-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Rather talk? Call Joe: (630) 566-5249</a>
-      <p class="s-fine">Joe will call or email you about this trip only. See the <a href="#privacy">privacy note</a>.</p>
+      <p class="s-fine">Joe contacts you about this trip only, even if you don't press Send. See the <a href="#privacy">privacy note</a>.</p>
       <button type="button" class="s-detail" id="sDetail">Prefer the detailed form with calendars?</button>
     </form>
     <div class="s-done">
@@ -3378,7 +3378,48 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     const box = document.getElementById('sBox'), f = document.getElementById('simpleForm'), smsg = document.getElementById('sMsg'), sbtn = f.querySelector('.s-send');
     let last = null;
     const sRoute = document.getElementById('sRoute');
+    // Joe 2026-12-15: "if the client completed all those fields but didn't submit, either way create a lead and send it to me".
+    // Phone AND email valid but Send not pressed: when they close the form, leave the page, or stop for 2 minutes, the lead goes to
+    // Joe marked NOT SUBMITTED (Web3Forms email "Unfinished form ..." -> call alert in watch-replies.ps1; Telegram via the worker).
+    // No automatic email goes to the client. The form's fine print and privacy.html say so.
+    let ufSig = '', ufTimer = 0;
+    const ufArm = () => { clearTimeout(ufTimer); ufTimer = setTimeout(() => unfinished('no Send after 2 minutes'), 120000); };
+    function unfinished(why) {
+      clearTimeout(ufTimer);
+      if (m.hidden || box.classList.contains('sent') || f.website.value) return;
+      const v = k => ((f.elements[k] && f.elements[k].value) || '').trim();
+      const phone = v('phone'), email = v('email');
+      if (phone.replace(/\D/g, '').length < 7) return;
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email) || /@(example|test|email|domain)\.(com|org|net)$|^(you|test|asdf|abc)@|@joe\.joe$/i.test(email)) return;
+      const from = v('from'), to = v('to'), depart = v('depart'), ret = v('return'), trip = v('trip'), flex = v('flex');
+      const sig = [from, to, depart, ret, phone, email].join('|'); if (sig === ufSig) return; ufSig = sig;
+      const d = new Date(), p2 = n => String(n).padStart(2, '0');
+      const ref = 'JC-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
+      const pr = (last && last.dataset && last.dataset.promo) || '';
+      const fields = {
+        reference: ref, from, to, cabin: v('cabin'), name: '', email, phone,
+        trip, depart, return: ret, departure_flexibility: flex || (depart ? 'Exact dates' : ''), return_flexibility: ret ? (flex || 'Exact dates') : '',
+        promo: pr || 'JOE2027',
+        notes: `⚠️ UNFINISHED: filled the globe form but did NOT press Send (${why}). Call them. · 🌍 Globe form` + (depart ? '' : ' (no dates picked)')
+      };
+      const route = [from, to].filter(Boolean).join(' → ');
+      const w3 = Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', from_name: 'joecooper.travel', replyto: email,
+        subject: `Unfinished form ${ref} · ${phone} · ${email}${route ? ' · ' + route : ''}${depart ? ' · ' + depart + (ret ? ' – ' + ret : '') : ''}` }, fields);
+      const tgf = Object.assign({}, fields, { reference: ref + ' ⚠️ NOT SUBMITTED' });
+      // sendBeacon survives closing the tab (no CORS preflight: form data / text body); fetch keepalive is the fallback.
+      let ok1 = false, ok2 = false;
+      try { const fd = new FormData(); Object.keys(w3).forEach(k => fd.append(k, w3[k])); ok1 = navigator.sendBeacon('https://api.web3forms.com/submit', fd); } catch (e) {}
+      try { ok2 = navigator.sendBeacon('https://joecooper-leads.sales-41f.workers.dev/', new Blob([JSON.stringify(tgf)], { type: 'text/plain' })); } catch (e) {}
+      if (!ok1) fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(w3), keepalive: true }).catch(() => {});
+      if (!ok2) fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', body: JSON.stringify(tgf), keepalive: true }).catch(() => {});
+      track('simple_unfinished'); flushEv();
+    }
+    f.addEventListener('input', ufArm);
+    document.getElementById('sCal').addEventListener('click', ufArm);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') unfinished('left the page'); });
+    window.addEventListener('pagehide', () => unfinished('left the page'));
     const close = () => {
+      unfinished('closed the form');
       m.hidden = true; document.body.classList.remove('modal-open');
       if (window.jcGlobe) window.jcGlobe.close();
       if (!box.classList.contains('sent')) track('simple_closed_unsent');
@@ -3876,6 +3917,20 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   .pr-morebtn{border-color:rgba(127,240,244,.45);color:#cfe7f1;background:rgba(9,20,36,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .pr-morebtn:hover{background:rgba(127,240,244,.1);box-shadow:0 0 22px rgba(127,240,244,.2)}
   @media(max-width:900px){.pr-card.pr-main .pr-pic{height:280px}.pr-card.pr-main .pr-pic-txt .pr-amt{font-size:54px}}
+  /* Fare alerts nudge 12-15 (Joe: "adjust this to the new cosmic design as well"): space glass like the Promos cards */
+  .nudge{background:rgba(9,20,36,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden;
+    border:1px solid rgba(127,240,244,.3);border-top:3px solid var(--gold);border-radius:18px;color:#dce5ee;
+    box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 30px rgba(127,240,244,.1),inset 0 0 30px rgba(127,240,244,.05)}
+  .nudge::before{content:"";position:absolute;right:-30%;bottom:-45%;width:80%;height:80%;background:radial-gradient(closest-side,rgba(127,240,244,.14),transparent);pointer-events:none}
+  .nudge .n-head,.nudge #nudgeText,.nudge .btn{position:relative}
+  .nudge .n-bell{border-color:rgba(127,240,244,.55);color:#7ff0f4;background:rgba(127,240,244,.06);animation:nBell 3s ease-in-out infinite}
+  @keyframes nBell{0%,100%{box-shadow:0 0 14px rgba(127,240,244,.2),inset 0 0 12px rgba(127,240,244,.1)}50%{box-shadow:0 0 28px rgba(127,240,244,.45),inset 0 0 12px rgba(127,240,244,.16)}}
+  .nudge .n-bell svg{transform-origin:50% 12%;animation:nRing 4s ease-in-out infinite}
+  @keyframes nRing{0%,84%,100%{transform:none}87%{transform:rotate(14deg)}90%{transform:rotate(-12deg)}93%{transform:rotate(8deg)}96%{transform:rotate(-4deg)}}
+  .nudge .btn{border:0;border-radius:999px;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#0b1726;transition:box-shadow .3s}
+  .nudge .btn:hover{box-shadow:0 0 26px rgba(212,168,83,.5)}
+  .nudge .nx:hover{color:#7ff0f4}
+  @media (prefers-reduced-motion:reduce){.nudge .n-bell,.nudge .n-bell svg{animation:none}}
 </style>
 <script defer src="/cosmos.js"></script>
 <script defer src="/voice.js"></script>
