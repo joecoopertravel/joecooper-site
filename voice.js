@@ -65,6 +65,10 @@
     '.jv-cap{max-width:760px;text-align:center;font:400 clamp(19px,2.6vw,27px)/1.42 "Cormorant Garamond",Georgia,serif;color:#fff;min-height:2.9em;max-height:34vh;overflow-y:auto}' +
     '.jv-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;min-height:8px}' +
     '.jv-links a{font:500 14px Inter,system-ui,sans-serif;color:#0b1726;background:linear-gradient(135deg,#ecc77a,#d4a853);padding:8px 15px;border-radius:20px;text-decoration:none}' +
+    '.jv-links .jv-br{flex-basis:100%;height:0}' +
+    '.jv-links a.jv-call{display:inline-flex;align-items:center;gap:9px;background:#22c55e;color:#fff;font-weight:600;font-size:15px;padding:11px 20px;border-radius:999px;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:jvCall 2.6s ease-out infinite}' +
+    '.jv-links a.jv-call svg{width:18px;height:18px;flex:none}' +
+    '@keyframes jvCall{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 14px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}' +
     '.jv-bot{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 20px calc(20px + env(safe-area-inset-bottom))}' +
     '.jv-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:780px}' +
     '.jv-chips button{font:500 13.5px Inter,system-ui,sans-serif;color:#e9eef5;background:rgba(255,255,255,.06);border:1px solid rgba(92,225,230,.4);border-radius:20px;padding:8px 14px;cursor:pointer}' +
@@ -89,13 +93,14 @@
       '.jv-fab.home{right:16px;bottom:calc(140px + env(safe-area-inset-bottom));width:48px;height:48px}.jv-fab.home svg{width:22px;height:22px}' +
       '.jv-fab.home.hint .jv-lbl{display:block;right:58px}' +
     '}@media(max-width:600px){.jv-mic{width:70px;height:70px}.jv-top{padding:14px 16px}.jv-chips button{font-size:13px;padding:7px 12px}}' +
-    '@media(prefers-reduced-motion:reduce){.jv-fab{animation:none}}' +
+    '@media(prefers-reduced-motion:reduce){.jv-fab,.jv-links a.jv-call{animation:none}}' +
     'body.jv-lock{overflow:hidden}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>';
   var SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   var KBD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>';
+  var PHONE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>';
 
   // ---------- overlay ----------
   var root = document.createElement('div');
@@ -141,6 +146,11 @@
     out.forEach(function (c) { add('/business-class-to-' + c[0] + '.html', 'Business class to ' + c[1] + ' →'); });
     if (seat) add(out.length ? '/aircraft.html?to=' + out[0][0].replace('-', '') : '/aircraft.html', out.length ? 'Seat maps to ' + out[0][1] + ' →' : 'Seat maps →');
     if (!out.length && /deal|offer|promo|code|discount|joe2027|santa/i.test(text)) add('/#promos', 'Current offers →');
+    // Joe 2026-12-14: the options, "and below the call button" - every answer ends with a call button on its own line
+    var br = document.createElement('i'); br.className = 'jv-br'; elLinks.appendChild(br);
+    var call = document.createElement('a'); call.className = 'jv-call'; call.href = 'tel:+16305665249';
+    call.innerHTML = PHONE + '<span>Call Joe to book &middot; (630) 566-5249</span>';
+    call.onclick = function () { ev('voice_call'); }; elLinks.appendChild(call);
   }
 
   // ---------- speaking (browser voices, free) ----------
