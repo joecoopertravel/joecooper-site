@@ -1951,7 +1951,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       try { sessionStorage.setItem('bfSeen', '1'); } catch {}
       document.getElementById('bfGo').focus({ preventScroll: true });
     }
-    if (promoOn && !seen && !new URLSearchParams(location.search).has('quote')) setTimeout(show, 5000);
+    if (promoOn && !seen && !new URLSearchParams(location.search).has('quote') && new URLSearchParams(location.search).get('utm_source') !== 'cold') setTimeout(show, 5000);
     pop.addEventListener('click', e => { if (e.target === pop || e.target.closest('[data-bf-close]')) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) close(); });
     document.getElementById('bfGo').addEventListener('click', () => { track('bf_claim'); close(); loadAirports(); openQuote(null); });
@@ -2757,7 +2757,9 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   // Links from emails: joecooper.travel/?quote=1&to=Europe opens the request chat straight away.
   (function () {
     const qp = new URLSearchParams(location.search);
-    if (!qp.has('quote')) return;
+    // Joe 2026-12-15 "make the priority to the globe flight request page": the new-domain (cold) email links forward here as
+    // ?utm_source=cold without the path, so they open the globe request form too.
+    if (!qp.has('quote') && qp.get('utm_source') !== 'cold') return;
     // Fill both the chat form and the short form the popup shows (route pages link here with ?quote=1&to=London).
     const put = (k, el) => { const v = (qp.get(k) || '').slice(0, 80); if (v) { form[k].value = v; const s = document.getElementById(el); if (s) s.value = v; } };
     put('from', 'sFrom'); put('to', 'sTo');
@@ -3591,12 +3593,15 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       cHover = null; calRender(); calWrite(); track(cRet ? 'cal_return' : 'cal_depart');
       if (cDep && (oneWay || cRet) && phone()) setTimeout(() => { try { f.phone.focus(); } catch (x) {} }, 350);
     });
-    calMonths.addEventListener('mouseover', e => {
+    // The range preview follows a real MOUSE only (Joe 2026-12-15: "fix the bug with the dates on the mobile phone version").
+    // A finger tap also fires a hover event first; redrawing the days there swallowed the tap, so the return date needed 2 taps.
+    calMonths.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'mouse') return;
       const b = e.target.closest('button[data-d]'); if (!b || !cDep || cRet || oneWay) return;
       const [y, mo, dd] = b.dataset.d.split('-').map(Number), d = new Date(y, mo - 1, dd);
       if (+d !== +(cHover || 0)) { cHover = d; calRender(); }
     });
-    calMonths.addEventListener('mouseleave', () => { if (cHover) { cHover = null; calRender(); } });
+    calMonths.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && cHover) { cHover = null; calRender(); } });
     calPrev.addEventListener('click', () => { cView = new Date(cView.getFullYear(), cView.getMonth() - 1, 1); calRender(); });
     calNext.addEventListener('click', () => { cView = new Date(cView.getFullYear(), cView.getMonth() + 1, 1); calRender(); });
     cal.querySelectorAll('.sc-trip button').forEach(b => b.addEventListener('click', () => {
