@@ -22,7 +22,23 @@
     ['dublin', 'Dublin', /dublin/i], ['frankfurt', 'Frankfurt', /frankfurt/i], ['india', 'India', /india|delhi|mumbai|bangalore|bengaluru|hyderabad|chennai/i],
     ['istanbul', 'Istanbul', /istanbul/i], ['lisbon', 'Lisbon', /lisbon/i], ['madrid', 'Madrid', /madrid/i], ['milan', 'Milan', /milan/i],
     ['tel-aviv', 'Tel Aviv', /tel aviv|israel/i], ['tokyo', 'Tokyo', /tokyo|japan/i], ['zurich', 'Zurich', /zurich|switzerland/i], ['sydney', 'Sydney', /sydney|australia/i]];
-  var CHIPS = ['Business class to London in March', 'Best seats for two to Tokyo', 'Do you have any deals right now?'];
+  // Joe 2026-12-15: no promos in the AI voice (the "deals" chip is gone)
+  var CHIPS = ['Business class to London in March', 'Best seats for two to Tokyo', 'Speak to Joe'];
+  var TEL = 'tel:+16305665249';
+  // Joe 2026-12-15: "when clients ask can I speak to joe, start a call to my line right away, or if they ask how to call joe,
+  // or any interpretation that leads to calling me". Clear phrases dial at once, here in the page; the AI (tool call_joe) catches the rest.
+  function wantsCall(t) {
+    t = String(t || '').toLowerCase().replace(/[’`]/g, "'");
+    if (/\d[\d\s().-]{6,}\d/.test(t)) return false;                     // they are giving their own number
+    if (/\bmy\s+(phone|number|cell|mobile|e-?mail)\b/.test(t)) return false; // "where do I type my phone"
+    return /\b(speak|talk|chat)\s+(to|with)\s+(joe|jo|joey|joel|him|someone|somebody|anyone|a\s+(real\s+|live\s+)?(person|human|agent))\b/.test(t) ||
+      /\b(call|phone|ring|dial|reach|contact)\s+(joe|jo|joey|joel|him)\b/.test(t) ||
+      /\b(how|where)\s+(do|can|could|should|would)\s+i\s+(call|phone|ring)\b/.test(t) ||
+      /\b(joe's|joes|your|his)\s+(phone|number|telephone|cell|mobile)\b/.test(t) ||
+      /\b(real|live)\s+(person|human|agent)\b/.test(t) ||
+      /^\s*(call|phone|ring)( (now|please))?\s*[.!]?\s*$/.test(t);
+  }
+  window.jcWantsCall = wantsCall;
 
   // ---------- anonymous counts ----------
   var once = {};
@@ -145,12 +161,24 @@
     function add(href, t) { var a = document.createElement('a'); a.href = href; a.textContent = t; a.onclick = function () { ev('voice_link'); }; elLinks.appendChild(a); }
     out.forEach(function (c) { add('/business-class-to-' + c[0] + '.html', 'Business class to ' + c[1] + ' →'); });
     if (seat) add(out.length ? '/aircraft.html?to=' + out[0][0].replace('-', '') : '/aircraft.html', out.length ? 'Seat maps to ' + out[0][1] + ' →' : 'Seat maps →');
-    if (!out.length && /deal|offer|promo|code|discount|joe2027|santa/i.test(text)) add('/#promos', 'Current offers →');
     // Joe 2026-12-14: the options, "and below the call button" - every answer ends with a call button on its own line
     var br = document.createElement('i'); br.className = 'jv-br'; elLinks.appendChild(br);
     var call = document.createElement('a'); call.className = 'jv-call'; call.href = 'tel:+16305665249';
     call.innerHTML = PHONE + '<span>Call Joe to book &middot; (630) 566-5249</span>';
     call.onclick = function () { ev('voice_call'); }; elLinks.appendChild(call);
+  }
+  // dial Joe now; browsers that block it without a fresh tap still get the big call button
+  function callJoe() {
+    ev('voice_call_joe');
+    try { if (rec) rec.abort(); } catch (x) {}
+    try { window.location.href = TEL; } catch (x) {}
+    elCap.textContent = 'Calling Joe now…';
+    elLinks.innerHTML = '';
+    var a = document.createElement('a'); a.className = 'jv-call'; a.href = TEL;
+    a.innerHTML = PHONE + '<span>Tap to call Joe &middot; (630) 566-5249</span>';
+    a.onclick = function () { ev('voice_call'); }; elLinks.appendChild(a);
+    speak('Calling Joe now.', function () { setMode('idle'); });
+    if (!voiceOn || !TTS) setMode('idle');
   }
 
   // ---------- speaking (browser voices, free) ----------
@@ -234,21 +262,27 @@
   function ask(text, via) {
     text = String(text || '').trim().slice(0, 800);
     if (!text || busy) return;
-    busy = true; chips(false); stopSpeaking(); try { if (rec) rec.abort(); } catch (x) {}
+    chips(false); stopSpeaking(); try { if (rec) rec.abort(); } catch (x) {}
     elYou.textContent = '“' + text + '”'; elCap.textContent = ''; elLinks.innerHTML = '';
-    setMode('thinking');
     ev('voice_msg', via === 'voice' ? 'voice_talk' : 'voice_typed');
-    var s = load(); s.shown.push({ text: text, who: 'me' }); save(s);
-    var reply = 'Sorry, something went wrong. Please call Joe at (630) 566-5249.';
+    var s = load(); s.shown.push({ text: text, who: 'me' });
+    if (wantsCall(text)) {                                                 // "can I speak to Joe?": dial now, no AI round trip
+      s.shown.push({ text: 'Calling Joe now… (630) 566-5249', who: 'bot', call: 1 }); save(s);
+      try { window.dispatchEvent(new Event('jc-chat-updated')); } catch (x) {}
+      callJoe(); return;
+    }
+    save(s); busy = true; setMode('thinking');
+    var reply = 'Sorry, something went wrong. Please call Joe at (630) 566-5249.', dial = false;
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, history: s.history, website: '' }) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.reply) reply = j.reply; if (j && Array.isArray(j.history)) s.history = j.history; if (j && j.lead) ev('voice_lead'); })
+      .then(function (j) { if (j && j.reply) reply = j.reply; if (j && Array.isArray(j.history)) s.history = j.history; if (j && j.lead) ev('voice_lead'); if (j && j.call) dial = true; })
       .catch(function () {})
       .then(function () {
         busy = false;
-        s.shown.push({ text: reply, who: 'bot' }); save(s);
+        s.shown.push(dial ? { text: reply + ' (630) 566-5249', who: 'bot', call: 1 } : { text: reply, who: 'bot' }); save(s);
         try { window.dispatchEvent(new Event('jc-chat-updated')); } catch (x) {}
         if (!isOpen) return;
+        if (dial) { callJoe(); return; }
         elCap.textContent = reply; links(text + ' ' + reply);
         if (/e-?mail|phone|number/i.test(reply)) showType(true, 'You can also type your email and phone here');
         speak(reply, function () {
