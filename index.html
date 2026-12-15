@@ -1162,38 +1162,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   </div>
 </section>
 
-<section id="beat" class="center beat" hidden aria-label="Beat my booking">
-  <div class="wrap">
-    <div class="alert-card reveal" id="beatCard">
-      <div class="eyebrow">Found a price already?</div>
-      <h2>Show Joe the price. <em>He'll beat it.</em></h2>
-      <p class="lead">Send a screenshot of the flights and price. If it's real and still available, Joe beats it, usually within a few hours. <a href="/price-promise.html">How it works</a></p>
-      <form class="beat-form" id="beatForm" novalidate>
-        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-        <div class="bk">
-          <label class="shot-drop" id="shotDrop" for="bShot">
-            <input type="file" id="bShot" accept="image/*" class="shot-input">
-            <span class="shot-ico" aria-hidden="true">📷</span>
-            <b id="shotTitle">Add a screenshot or photo</b>
-            <small id="shotHint">Tap to choose, or drag or paste it here.</small>
-            <img id="shotPrev" alt="Your screenshot" hidden>
-          </label>
-          <details class="shot-how"><summary>How do I take a screenshot?</summary>
-            <p><b>iPhone:</b> press the side button and the volume-up button together. <b>Android:</b> press the power and volume-down buttons together. <b>Windows:</b> press the Windows key + Shift + S, then select the area. <b>Mac:</b> press Shift + Command + 4, then select the area. Or simply take a photo of the screen with your phone.</p>
-          </details>
-        </div>
-        <div class="bk"><label for="bBooking">Or type it <i>(airline, cities, dates, price)</i></label><textarea id="bBooking" name="booking" maxlength="1500" placeholder="e.g. Delta business, Boston to Rome, Mar 10–24, 2 people, $9,840 total"></textarea></div>
-        <div><label for="bEmail">Email</label><input id="bEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="Your email"></div>
-        <div><label for="bPhone">Phone</label><input id="bPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567"></div>
-        <button class="btn btn-gold" type="submit">Beat my price &rarr;</button>
-      </form>
-      <p class="err" id="beatMsg" role="alert"></p>
-      <p class="beat-note">Or email it to <a href="mailto:sales@joecooper.travel?subject=Beat%20my%20price">sales@joecooper.travel</a> · call <a href="tel:+16305665249">(630) 566-5249</a></p>
-      <p class="ok" id="beatOk"><b>Thank you!</b> Joe is checking your booking and will reply within a few hours. Urgent? Call <a href="tel:+16305665249">(630) 566-5249</a>.</p>
-    </div>
-  </div>
-</section>
-
 <section id="how" class="center how">
   <div class="wrap">
     <div class="eyebrow reveal">How it works</div>
@@ -1377,6 +1345,38 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       <p class="rv-msg" id="rvMsg" role="alert"></p>
       <button class="rv-btn" type="submit" id="rvSend">Post my review</button>
     </form>
+  </div>
+</section>
+
+<section id="beat" class="center beat" hidden aria-label="Beat my booking">
+  <div class="wrap">
+    <div class="alert-card reveal" id="beatCard">
+      <div class="eyebrow">Found a price already?</div>
+      <h2>Show Joe the price. <em>He'll beat it.</em></h2>
+      <p class="lead">Send a screenshot of the flights and price. If it's real and still available, Joe beats it, usually within a few hours. <a href="/price-promise.html">How it works</a></p>
+      <form class="beat-form" id="beatForm" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <div class="bk">
+          <label class="shot-drop" id="shotDrop" for="bShot">
+            <input type="file" id="bShot" accept="image/*" class="shot-input">
+            <span class="shot-ico" aria-hidden="true">📷</span>
+            <b id="shotTitle">Add a screenshot or photo</b>
+            <small id="shotHint">Tap to choose, or drag or paste it here.</small>
+            <img id="shotPrev" alt="Your screenshot" hidden>
+          </label>
+          <details class="shot-how"><summary>How do I take a screenshot?</summary>
+            <p><b>iPhone:</b> press the side button and the volume-up button together. <b>Android:</b> press the power and volume-down buttons together. <b>Windows:</b> press the Windows key + Shift + S, then select the area. <b>Mac:</b> press Shift + Command + 4, then select the area. Or simply take a photo of the screen with your phone.</p>
+          </details>
+        </div>
+        <div class="bk"><label for="bBooking">Or type it <i>(airline, cities, dates, price)</i></label><textarea id="bBooking" name="booking" maxlength="1500" placeholder="e.g. Delta business, Boston to Rome, Mar 10–24, 2 people, $9,840 total"></textarea></div>
+        <div><label for="bEmail">Email</label><input id="bEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="Your email"></div>
+        <div><label for="bPhone">Phone</label><input id="bPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567"></div>
+        <button class="btn btn-gold" type="submit">Beat my price &rarr;</button>
+      </form>
+      <p class="err" id="beatMsg" role="alert"></p>
+      <p class="beat-note">Or email it to <a href="mailto:sales@joecooper.travel?subject=Beat%20my%20price">sales@joecooper.travel</a> · call <a href="tel:+16305665249">(630) 566-5249</a></p>
+      <p class="ok" id="beatOk"><b>Thank you!</b> Joe is checking your booking and will reply within a few hours. Urgent? Call <a href="tel:+16305665249">(630) 566-5249</a>.</p>
+    </div>
   </div>
 </section>
 
