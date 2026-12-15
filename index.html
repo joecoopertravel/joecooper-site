@@ -1321,7 +1321,6 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     <div class="alert-card fa-card reveal" id="alertCard">
       <div class="bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
       <h2>Business class fare drops, <em>by email</em></h2>
-      <p class="lead">The best business class and premium economy fares I find, sent to you personally. Plus your coupon <b class="fa-code">JOE2027</b>: $300 off business class, $100 off premium economy, on trips from or to the US.</p>
       <form class="fa-form" id="alertForm" novalidate>
         <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <label class="fa-email" for="aEmail"><span class="sr">Your email</span>
@@ -1478,6 +1477,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       <div class="s-tick" aria-hidden="true">✅</div>
       <h3>Thank you<span id="sDoneName"></span>!</h3>
       <p class="s-sub">Joe has your request (reference <b id="sRef"></b>) and will call or email you, usually within 1 hour.</p>
+      <a class="s-price" id="sPrice" href="tel:+16305665249" hidden></a>
       <a class="s-call" href="tel:+16305665249"><svg class="s-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Urgent? Call Joe: (630) 566-5249</a>
       <button type="button" class="s-send s-close2">Close</button>
     </div>
@@ -3424,6 +3424,44 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       if (!ok2) fetch('https://joecooper-leads.sales-41f.workers.dev/', { method: 'POST', body: JSON.stringify(tgf), keepalive: true }).catch(() => {});
       track('simple_unfinished'); flushEv();
     }
+    // Joe 2026-12-15: "after they press send my request, here must appear the online price -30% for the route they check, when
+    // they press on it, it redirects straight to call me". The worker's /price checks the live fare (Duffel, like the voice
+    // assistant) and returns it with Joe's price (x 0.7). The card is a tel: link. No price (no dates, unknown city, Duffel not
+    // set up, limit) -> the same card without a number: "30% below the online fare, tap to call Joe".
+    const sPrice = document.getElementById('sPrice'), sDoneCall = box.querySelector('.s-done .s-call');
+    async function showPrice(ref, from, to, depart, ret, cabin) {
+      const code = t => {
+        let c = ''; try { c = window.jcGlobe && window.jcGlobe.code ? window.jcGlobe.code(t) : ''; } catch (e) {}
+        if (!c) { const mm = String(t || '').match(/\(([A-Za-z]{3})\)\s*$/) || String(t || '').trim().match(/^([A-Za-z]{3})$/); c = mm ? mm[1].toUpperCase() : ''; }
+        return /^[A-Z]{3}$/.test(c) ? c : '';
+      };
+      const o = code(from), d = code(to), route = o && d ? `${o} → ${d}` : '';
+      const cab = /first/i.test(cabin) ? 'first' : /premium/i.test(cabin) ? 'premium_economy' : 'business';
+      const fd = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const when = depart ? fd(depart) + (ret ? ' – ' + fd(ret) : ', one way') : '';
+      const fallback = () => {
+        sPrice.className = 's-price sp-call';
+        sPrice.innerHTML = `<span class="sp-k">${route ? route + ' · ' : ''}Your price</span><span class="sp-new">30% below the online fare</span><span class="sp-cta">📞 Tap to call Joe and get it</span>`;
+      };
+      sPrice.hidden = false; if (sDoneCall) sDoneCall.hidden = true;
+      if (!o || !d || !depart) { fallback(); track('price_none'); return; }
+      sPrice.className = 's-price sp-load';
+      sPrice.innerHTML = `<span class="sp-k">${route} · ${when}</span><span class="sp-new">Checking live ${cab.replace('_', ' ')} prices…</span>`;
+      try {
+        const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 30000);
+        const r = await fetch('https://joecooper-leads.sales-41f.workers.dev/price', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ from: o, to: d, depart, return: ret, cabin: cab, ref }), signal: ctl.signal });
+        clearTimeout(tm);
+        const j = await r.json();
+        if (!j.ok) { fallback(); track('price_none'); return; }
+        const esc = s => String(s || '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+        sPrice.className = 's-price sp-ok';
+        sPrice.innerHTML = `<span class="sp-k">${route} · ${when} · ${esc(j.cabin)}</span><span class="sp-old">Online price: <s>${esc(j.market)}</s></span>` +
+          `<span class="sp-new">Your price from <b>${esc(j.price)}</b> <i>−30%</i></span><span class="sp-pp">per person</span><span class="sp-cta">📞 Tap to call Joe and get it</span>`;
+        track('price_shown');
+      } catch (e) { fallback(); track('price_none'); }
+    }
+    sPrice.addEventListener('click', () => { track('price_call'); flushEv(); });
     ['input', 'change', 'click'].forEach(t => f.addEventListener(t, ufArm));   // click also covers picking a city from the list
     document.getElementById('sCal').addEventListener('click', ufArm);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') unfinished('left the page'); });
@@ -3559,7 +3597,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     window.addEventListener('resize', () => { if (!cal.hidden) { calRender(); calPlace(); } });
     window.openSimple = btn => {
       last = btn;
-      if (box.classList.contains('sent')) { box.classList.remove('sent'); f.reset(); calReset(); }
+      if (box.classList.contains('sent')) { box.classList.remove('sent'); f.reset(); calReset(); sPrice.hidden = true; if (sDoneCall) sDoneCall.hidden = false; }
       calHide();
       smsg.textContent = '';
       // A route or offer button passes its route along; a plain "Get a quote" button clears an old one (?quote=1&to=... links keep theirs).
@@ -3619,6 +3657,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         document.getElementById('sRef').textContent = ref;
         document.getElementById('sDoneName').textContent = name ? ', ' + name.split(/\s+/)[0] : '';
         box.classList.add('sent'); m.scrollTop = 0; calHide();
+        showPrice(ref, from, to, depart, ret, cabin);
       } catch (err) {
         smsg.textContent = 'Sorry, something went wrong. Please call Joe at (630) 566-5249.';
       } finally { sbtn.disabled = false; sbtn.textContent = 'Send my request'; }
@@ -3947,6 +3986,22 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   .nudge .btn:hover{box-shadow:0 0 26px rgba(212,168,83,.5)}
   .nudge .nx:hover{color:#7ff0f4}
   @media (prefers-reduced-motion:reduce){.nudge .n-bell,.nudge .n-bell svg{animation:none}}
+  /* Live price after Send (Joe 12-15): online fare -30%, the whole card calls Joe */
+  #simpleModal .s-price{display:flex;flex-direction:column;align-items:center;gap:4px;margin:16px 0 6px;padding:16px 18px 18px;border-radius:16px;text-decoration:none;text-align:center;
+    background:linear-gradient(160deg,rgba(212,168,83,.2),rgba(212,168,83,.05));border:1px solid rgba(212,168,83,.75);color:#fff;
+    box-shadow:0 0 26px rgba(212,168,83,.22);transition:box-shadow .3s,transform .3s}
+  #simpleModal .s-price[hidden],#simpleModal .s-done .s-call[hidden]{display:none}
+  #simpleModal .s-price:hover{box-shadow:0 0 38px rgba(212,168,83,.5);transform:translateY(-2px)}
+  .s-price .sp-k{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7ff0f4}
+  .s-price .sp-old{font-size:15px;color:#a9b6c6}
+  .s-price .sp-old s{color:#d5dde6}
+  .s-price .sp-new{font:600 19px Inter,sans-serif;color:#fff;line-height:1.25}
+  .s-price .sp-new b{font:600 42px/1.05 Oswald,sans-serif;color:var(--gold-2);margin:0 4px;vertical-align:-4px}
+  .s-price .sp-new i{font-style:normal;font-size:14px;font-weight:700;color:#0b1726;background:var(--gold-2);border-radius:999px;padding:2px 8px;vertical-align:4px}
+  .s-price .sp-pp{font-size:13px;color:#a9b6c6;margin-top:-2px}
+  .s-price .sp-cta{align-self:stretch;margin-top:8px;font:600 17px Inter,sans-serif;color:#0b1726;background:linear-gradient(135deg,var(--gold-2),var(--gold));border-radius:999px;padding:13px 16px}
+  .s-price.sp-load .sp-new{font-size:16px;color:#cfe7f1;animation:spPulse 1.4s ease-in-out infinite}
+  @keyframes spPulse{50%{opacity:.45}}
 </style>
 <script defer src="/cosmos.js"></script>
 <script defer src="/voice.js"></script>

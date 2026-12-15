@@ -408,6 +408,8 @@
     // the calendar card takes px at the bottom of the screen (computers): the globe moves up and gets smaller
     dock: function (px) { dockPx = px || 0; if (stage) stage.classList.toggle('sg-dock', dockPx > 0); },
     dates: function (tx) { datesTx = tx || ''; if (built && !failed) setHud(); },
+    // 3-letter airport / city code for a typed place ('' for a region or unknown): the live price after Send uses it
+    code: function (text) { var r = resolve(text); return r && r.code ? r.code : ''; },
     preload: function () { ensure(); }
   };
   // The form may already be open (a ?quote=1 link or #book opened it before this file loaded).
