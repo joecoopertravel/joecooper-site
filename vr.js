@@ -5,7 +5,11 @@
    - Tap a seat in the 3D cabin to sit there; Prev / Next seat; Stand up = view from the aisle.
    - "Enter VR": headsets with WebXR (Meta Quest browser, Apple Vision Pro...). "VR box": split screen for phone headsets.
    Uses three.js (free, open source, MIT license), loaded from jsDelivr only when someone opens the view.
-   It is an illustration of the typical layout, not a photo: the page says so. */
+   It is an illustration of the typical layout, not a photo: the page says so.
+   Joe, 2026-12-16 ("in the VR I must feel exactly as on the airplane"): when the card shows a REAL seat map (data-cfg on the
+   map on screen, made by make-aircraft.ps1 from seatmaps\*.json), the cabin is built from it in metres: the same seat numbers,
+   rows, exits, galleys, washrooms and snack bar, the airline's cabin colors (window.JC_LOOKS), sky and clouds in the windows,
+   engine sound and a dinner on the table. Our own 3D drawing from published facts: no airline images, logos or photos. */
 (function () {
   'use strict';
   if (window.jcVR) return;
@@ -51,11 +55,14 @@
     '.vr-load.off{opacity:0;pointer-events:none}' +
     '.vr-load i{width:58px;height:58px;border-radius:50%;border:2px solid rgba(127,240,244,.2);border-top-color:#7ff0f4;border-right-color:#ecc77a;animation:vrSpin 1s linear infinite}' +
     '@keyframes vrSpin{to{transform:rotate(360deg)}}' +
+    '.vr-cap{position:absolute;right:16px;top:98px;max-width:min(380px,calc(100% - 32px));padding:12px 16px;border-radius:14px;background:rgba(2,6,13,.74);border:1px solid rgba(236,199,122,.5);font-size:14px;line-height:1.45;color:#e9edf2;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}' +
+    '.vr-cap b{display:block;font:600 11px Oswald,Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ecc77a;margin-bottom:5px}' +
+    '.vr-cap[hidden],.vr.box .vr-cap{display:none}' +
     '.vr-exitbox{display:none;position:absolute;top:8px;left:50%;transform:translateX(-50%);font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(2,6,13,.55);color:#fff;cursor:pointer}' +
     '.vr.box .vr-top,.vr.box .vr-bot,.vr.box .vr-hint{display:none}.vr.box .vr-exitbox{display:block}' +
     '.vr.box::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#000;pointer-events:none}' +
     'body.vr-lock{overflow:hidden}' +
-    '@media(max-width:600px){.vr-t b{font-size:20px}.vr-t span{font-size:13px}.vr-row{gap:6px}.vr-row button,.vr-row a{padding:9px 12px;font-size:13px}.vr-note{font-size:11px}.vr-hint{font-size:13px;white-space:normal;text-align:center;width:80%}}' +
+    '@media(max-width:600px){.vr-cap{top:112px;left:12px;right:12px;font-size:13px}.vr-t b{font-size:20px}.vr-t span{font-size:13px}.vr-row{gap:6px}.vr-row button,.vr-row a{padding:9px 12px;font-size:13px}.vr-note{font-size:11px}.vr-hint{font-size:13px;white-space:normal;text-align:center;width:80%}}' +
     '@media(prefers-reduced-motion:reduce){.vr-load i{animation:none}}';
   D.head.appendChild(css);
 
@@ -70,15 +77,20 @@
       '<button type="button" class="vr-prev" aria-label="Previous seat">&lsaquo; Seat</button>' +
       '<button type="button" class="vr-stand" aria-pressed="false">Stand up</button>' +
       '<button type="button" class="vr-look">Look at window</button>' +
+      '<button type="button" class="vr-meal" aria-pressed="false" hidden>Dinner</button>' +
+      '<button type="button" class="vr-snd" aria-pressed="false" hidden>Engine sound</button>' +
       '<button type="button" class="vr-gyro" aria-pressed="false" hidden>Move phone to look</button>' +
       '<button type="button" class="vr-box" hidden>VR box</button>' +
       '<button type="button" class="vr-xr" hidden>Enter VR</button>' +
       '<button type="button" class="vr-next" aria-label="Next seat">Seat &rsaquo;</button>' +
     '</div><div class="vr-row"><a class="go" href="/?quote=1">Get options on this seat &rarr;</a></div>' +
     '<p class="vr-note">3D illustration of the typical layout, not a photo: real seats, colors and spacing differ by aircraft and change with refits. I check the seat map of your exact flight before you book.</p></div>' +
+    '<div class="vr-cap" hidden></div>' +
     '<button type="button" class="vr-exitbox">Exit VR box</button>' +
     '<div class="vr-load"><i></i><span class="vr-lt">Boarding&hellip; building your cabin</span></div>';
   const $ = s => root.querySelector(s);
+  const NOTE_STD = root.querySelector('.vr-note').textContent;
+  const NOTE_REAL = '3D illustration drawn from the real seat map of this aircraft: the same seats, rows, exits, galleys and washrooms, in the airline’s cabin colors. Not a photo: details vary and airlines refit their planes. I check the seat map of your exact flight before you book.';
   const cv = $('canvas'), elAir = $('.vr-air'), elSeat = $('.vr-seat'), elFacts = $('.vr-facts'), elHint = $('.vr-hint'), elLoad = $('.vr-load');
 
   let THREE = null, loading = null;
@@ -89,16 +101,22 @@
 
   // ---------- read the card: the seat map drawing is the source of truth ----------
   function readCard(card) {
+    const dest = card.querySelector('.to a');
+    const data = { card, airline: card.dataset.airline, product: card.querySelector('h3').textContent, layout: card.dataset.layout,
+             aisle: card.dataset.aisle === '1', doors: card.dataset.door, dest: dest ? dest.textContent : '',
+             facts: [...card.querySelectorAll('.facts li')].slice(1).map(li => li.textContent).join(' · ') };
+    // a real seat map on screen: build that exact aircraft
+    const rm = card.querySelector('.rm:not([hidden])');
+    if (rm && rm.dataset.cfg) {
+      try { data.real = JSON.parse(rm.dataset.cfg); data.mapEl = rm; data.acName = rm.dataset.name || ''; data.look = (window.JC_LOOKS || {})[data.airline] || null; return data; } catch (e) {}
+    }
     const svg = card.querySelector('.map svg');
-    const seats = [...svg.querySelectorAll('g.st')].map(g => {
+    data.seats = [...svg.querySelectorAll('g.st')].map(g => {
       const r = g.querySelector('rect.s'), d = g.querySelector('rect.d'), x = +r.getAttribute('x'), w = +r.getAttribute('width');
       return { g, pos: g.dataset.pos, row: +g.dataset.row, col: +g.dataset.col, cx: x + w / 2, w,
                door: d ? (+d.getAttribute('x') > x ? 1 : -1) : 0, name: (g.getAttribute('aria-label') || 'Seat').split(',')[0] };
     });
-    const dest = card.querySelector('.to a');
-    return { card, seats, airline: card.dataset.airline, product: card.querySelector('h3').textContent, layout: card.dataset.layout,
-             aisle: card.dataset.aisle === '1', doors: card.dataset.door, dest: dest ? dest.textContent : '',
-             facts: [...card.querySelectorAll('.facts li')].slice(1).map(li => li.textContent).join(' · ') };
+    return data;
   }
 
   // ---------- scene ----------
@@ -112,6 +130,21 @@
   }
   function rr(x, cx, cy, w, h, r) { x.beginPath(); x.moveTo(cx + r, cy); x.arcTo(cx + w, cy, cx + w, cy + h, r); x.arcTo(cx + w, cy + h, cx, cy + h, r); x.arcTo(cx, cy + h, cx, cy, r); x.arcTo(cx, cy, cx + w, cy, r); x.closePath(); }
   function stars(x, w, h, n, maxY) { for (let i = 0; i < n; i++) { x.globalAlpha = 0.3 + Math.random() * 0.7; x.fillStyle = Math.random() < 0.15 ? '#ecc77a' : '#fff'; const s = Math.random() < 0.1 ? 2 : 1; x.fillRect(Math.random() * w, Math.random() * h * (maxY || 1), s, s); } x.globalAlpha = 1; }
+
+  // the seat-back screen: the flight map
+  function ifeTex(data) {
+    return texture(512, 300, (x, w, h) => {
+      const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#05122a'); g.addColorStop(1, '#0f2d5a'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+      stars(x, w, h, 70);
+      x.strokeStyle = 'rgba(127,240,244,.12)'; for (let i = 0; i < w; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); } for (let j = 0; j < h; j += 32) { x.beginPath(); x.moveTo(0, j); x.lineTo(w, j); x.stroke(); }
+      x.setLineDash([8, 8]); x.strokeStyle = '#ecc77a'; x.lineWidth = 3; x.beginPath(); x.moveTo(70, 220); x.quadraticCurveTo(250, 40, 440, 150); x.stroke(); x.setLineDash([]);
+      x.fillStyle = '#7ff0f4'; x.beginPath(); x.arc(70, 220, 7, 0, 7); x.fill(); x.beginPath(); x.arc(440, 150, 7, 0, 7); x.fill();
+      x.save(); x.translate(255, 118); x.rotate(0.12); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(18, 0); x.lineTo(-10, -14); x.lineTo(-4, 0); x.lineTo(-10, 14); x.closePath(); x.fill(); x.restore();
+      x.fillStyle = '#fff'; x.font = '600 26px Inter, Arial, sans-serif'; x.fillText(data.dest ? 'To ' + data.dest : data.airline, 22, 42);
+      x.fillStyle = '#c4d0de'; x.font = '18px Inter, Arial, sans-serif'; x.fillText('Time to destination  6h 05m', 22, 70);
+      x.fillStyle = '#ecc77a'; x.font = '600 15px Inter, Arial, sans-serif'; x.fillText('JOE COOPER TRAVEL', w - 190, h - 18);
+    });
+  }
 
   function build(data, startIdx) {
     scene = new THREE.Scene();
@@ -135,18 +168,7 @@
       lamp: new THREE.MeshBasicMaterial({ color: 0xffe2a8 }),
       light: new THREE.MeshBasicMaterial({ color: 0xfff4de })
     };
-    const screenTex = texture(512, 300, (x, w, h) => {
-      const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#05122a'); g.addColorStop(1, '#0f2d5a'); x.fillStyle = g; x.fillRect(0, 0, w, h);
-      stars(x, w, h, 70);
-      x.strokeStyle = 'rgba(127,240,244,.12)'; for (let i = 0; i < w; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); } for (let j = 0; j < h; j += 32) { x.beginPath(); x.moveTo(0, j); x.lineTo(w, j); x.stroke(); }
-      x.setLineDash([8, 8]); x.strokeStyle = '#ecc77a'; x.lineWidth = 3; x.beginPath(); x.moveTo(70, 220); x.quadraticCurveTo(250, 40, 440, 150); x.stroke(); x.setLineDash([]);
-      x.fillStyle = '#7ff0f4'; x.beginPath(); x.arc(70, 220, 7, 0, 7); x.fill(); x.beginPath(); x.arc(440, 150, 7, 0, 7); x.fill();
-      x.save(); x.translate(255, 118); x.rotate(0.12); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(18, 0); x.lineTo(-10, -14); x.lineTo(-4, 0); x.lineTo(-10, 14); x.closePath(); x.fill(); x.restore();
-      x.fillStyle = '#fff'; x.font = '600 26px Inter, Arial, sans-serif'; x.fillText(data.dest ? 'To ' + data.dest : data.airline, 22, 42);
-      x.fillStyle = '#c4d0de'; x.font = '18px Inter, Arial, sans-serif'; x.fillText('Time to destination  6h 05m', 22, 70);
-      x.fillStyle = '#ecc77a'; x.font = '600 15px Inter, Arial, sans-serif'; x.fillText('JOE COOPER TRAVEL', w - 190, h - 18);
-    });
-    M.screen = new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false });
+    M.screen = new THREE.MeshBasicMaterial({ map: ifeTex(data), toneMapped: false });
     const winTex = texture(128, 176, (x, w, h) => {
       rr(x, 0, 0, w, h, 54); x.fillStyle = '#ddd8ce'; x.fill();
       rr(x, 9, 9, w - 18, h - 18, 46); x.fillStyle = '#b9b2a6'; x.fill();
@@ -281,8 +303,363 @@
     stereo = new THREE.StereoCamera(); stereo.aspect = 0.5; stereo.eyeSep = 0.064;
   }
 
+  // ---------- real cabins: built from the aircraft's own seat map (metres) ----------
+  const SEATNAME = { win1: 'window seat', win2: 'window seat', ais2: 'aisle seat', ctr1: 'center seat', pair: 'center pair seat', mbE: 'center aisle seat', mbI: 'center middle seat' };
+  const Y3 = 0.6, SF = 0.72, SA = 0.46;   // suites: seat angle, reach to the screen side and to the aisle side (m)
+  function zoneTex(kind, L) {
+    return texture(256, 512, (x, w, h) => {
+      x.fillStyle = { lav: '#dedbd5', closet: '#dcd9d3', galley: '#b7bcc2', kitchen: L.shellIn || '#3a3d44', stairs: '#2b3039' }[kind] || '#dcd9d3';
+      x.fillRect(0, 0, w, h);
+      x.strokeStyle = 'rgba(0,0,0,.2)'; x.lineWidth = 3; x.textAlign = 'center';
+      if (kind === 'lav') {
+        rr(x, 22, 30, w - 44, h - 50, 10); x.stroke();
+        rr(x, w / 2 - 46, 62, 92, 40, 8); x.fillStyle = '#2a2e35'; x.fill();
+        x.fillStyle = '#fff'; x.font = '700 26px Inter, Arial, sans-serif'; x.fillText('WC', w / 2 - 10, 92);
+        x.fillStyle = '#3ecf6e'; x.beginPath(); x.arc(w / 2 + 26, 82, 6, 0, 7); x.fill();
+        x.fillStyle = '#a9adb3'; rr(x, w - 62, h / 2 - 30, 14, 60, 6); x.fill();
+      } else if (kind === 'closet') {
+        rr(x, 22, 24, w - 44, h - 44, 8); x.stroke(); x.beginPath(); x.moveTo(w / 2, 24); x.lineTo(w / 2, h - 20); x.stroke();
+        x.fillStyle = '#a9adb3'; rr(x, w / 2 - 22, h / 2 - 26, 8, 52, 4); x.fill(); rr(x, w / 2 + 14, h / 2 - 26, 8, 52, 4); x.fill();
+      } else if (kind === 'galley') {
+        const cw = (w - 32) / 2;
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) { rr(x, 20 + c * cw, 20 + r * 62, cw - 8, 54, 5); x.fillStyle = '#c9cdd2'; x.fill(); x.stroke(); x.fillStyle = '#6e737a'; x.fillRect(20 + c * cw + cw / 2 - 18, 20 + r * 62 + 42, 28, 4); }
+        x.fillStyle = '#8d9298'; x.fillRect(0, 214, w, 10);
+        for (let c = 0; c < 2; c++) { rr(x, 20 + c * cw, 240, cw - 8, h - 262, 6); x.fillStyle = '#c4c8cd'; x.fill(); x.stroke(); x.fillStyle = '#6e737a'; x.fillRect(32 + c * cw, 262, cw - 32, 5); x.fillStyle = '#c0392b'; x.fillRect(34 + c * cw, h - 42, 26, 10); }
+      } else if (kind === 'kitchen') {
+        x.fillStyle = '#ffe2a8'; x.fillRect(14, 66, w - 28, 4);
+        x.fillStyle = '#e9e6df'; x.font = '600 24px Inter, Arial, sans-serif'; x.fillText(L.kitchen || 'Snack bar', w / 2, 50);
+        x.fillStyle = 'rgba(255,255,255,.07)'; x.fillRect(14, 70, w - 28, 300);
+        x.fillStyle = L.wood || '#6b4a30'; [150, 240, 330].forEach(y => x.fillRect(14, y, w - 28, 8));
+        const cols = ['#c0392b', '#e67e22', '#7cb342', '#f1c40f', '#8e44ad', '#2c3e50', '#d35400'];
+        for (let i = 0; i < 9; i++) { x.fillStyle = cols[i % 3]; x.beginPath(); x.arc(32 + i * 24, 138, 10, 0, 7); x.fill(); }
+        for (let i = 0; i < 8; i++) { x.fillStyle = cols[(i + 3) % cols.length]; x.fillRect(26 + i * 26, 210, 20, 30); }
+        for (let i = 0; i < 7; i++) { x.fillStyle = i % 2 ? '#d9e8f2' : '#9fc9a8'; x.fillRect(30 + i * 30, 272, 16, 58); x.fillStyle = '#e9e6df'; x.fillRect(33 + i * 30, 264, 10, 8); }
+        x.fillStyle = L.wood || '#6b4a30'; x.fillRect(0, 380, w, 14);
+        rr(x, 16, 404, w - 32, h - 420, 6); x.fillStyle = 'rgba(255,255,255,.06)'; x.fill();
+      } else if (kind === 'stairs') {
+        for (let i = 0; i < 12; i++) { x.fillStyle = i % 2 ? '#3a404b' : '#454c58'; x.fillRect(30, h - 30 - i * 36, w - 60, 32); }
+        x.strokeStyle = '#a9adb3'; x.lineWidth = 6; [24, w - 24].forEach(px => { x.beginPath(); x.moveTo(px, h - 20); x.lineTo(px, 60); x.stroke(); });
+        x.fillStyle = '#e9e6df'; x.font = '600 26px Inter, Arial, sans-serif'; x.fillText('Stairs', w / 2, 40);
+      }
+    });
+  }
+
+  function buildReal(data) {
+    const cfg = data.real, L = data.look || {}, suite = cfg.style !== 'cw', upper = /-u$/.test(cfg.id);
+    const RAD = cfg.W / 2 + 0.05, CY = 1.15, wallX = y => Math.sqrt(Math.max(0.01, RAD * RAD - (y - CY) * (y - CY)));
+    const fr = cfg.first && cfg.first.length ? cfg.first[cfg.first.length - 1] : null;
+    const zF = fr ? fr[0] + fr[1] : 0.05, zB = cfg.len, len = zB - zF, zM = (zF + zB) / 2;
+    const exits = cfg.zones.filter(z => z.exit);
+    const inExit = (z, m) => exits.some(e => z > e.z - m && z < e.z + e.len + m);
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1220);
+    scene.fog = new THREE.Fog(0xd9dcdf, 15, 48);
+    const col = (k, d) => new THREE.Color(L[k] || d);
+    const std = (c, r, m) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m || 0 });
+    const M = {
+      seat: std(col('seat', '#2f3d5c'), 0.9), shell: std(col('shell', '#e3e0da'), 0.45, 0.05), shellIn: std(col('shellIn', '#3a3d44'), 0.6),
+      wood: std(col('wood', '#6a543d'), 0.42), trim: std(col('trim', '#a9adb3'), 0.32, 0.55), pillow: std(col('pillow', '#f3efe7'), 1),
+      door: std(new THREE.Color('#c9ccd0'), 0.45, 0.1),
+      bin: new THREE.MeshStandardMaterial({ color: 0xf1f0ec, roughness: 0.5, emissive: 0x3c3b38 }),
+      ceil: new THREE.MeshStandardMaterial({ color: 0xf3f2ee, roughness: 0.6, emissive: 0x777672 }),
+      glow: new THREE.MeshBasicMaterial({ color: col('mood', '#7ff0f4') }), lamp: new THREE.MeshBasicMaterial({ color: 0xffe2a8 }),
+      light: new THREE.MeshBasicMaterial({ color: 0xfff6e8 }), screen: new THREE.MeshBasicMaterial({ map: ifeTex(data), toneMapped: false })
+    };
+    // windows: a frame with a hole, and the sky behind it (clouds drift past: see frame())
+    M.frame = new THREE.MeshStandardMaterial({ roughness: 0.55, alphaTest: 0.5, map: texture(128, 184, (x, w, h) => {
+      rr(x, 0, 0, w, h, 56); x.fillStyle = '#ebe9e4'; x.fill();
+      rr(x, 9, 9, w - 18, h - 18, 48); x.fillStyle = '#d3d0c9'; x.fill();
+      x.globalCompositeOperation = 'destination-out'; rr(x, 19, 19, w - 38, h - 38, 39); x.fill(); x.globalCompositeOperation = 'source-over';
+    }) });
+    const sky = texture(1024, 256, (x, w, h) => {
+      const g = x.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#1d5bb5'); g.addColorStop(0.42, '#5f9fe3'); g.addColorStop(0.6, '#cfe3f6'); g.addColorStop(1, '#f4f7fa');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+      const puff = (cx, cy, rx, ry, a) => [cx - w, cx, cx + w].forEach(px => {
+        x.save(); x.translate(px, cy); x.scale(1, ry / rx);
+        const gg = x.createRadialGradient(0, 0, 1, 0, 0, rx); gg.addColorStop(0, 'rgba(255,255,255,' + a + ')'); gg.addColorStop(0.6, 'rgba(248,251,255,' + (a * 0.7) + ')'); gg.addColorStop(1, 'rgba(255,255,255,0)');
+        x.fillStyle = gg; x.beginPath(); x.arc(0, 0, rx, 0, 7); x.fill(); x.restore();
+      });
+      for (let i = 0; i < 150; i++) puff(Math.random() * w, h * (0.66 + Math.random() * 0.34), 18 + Math.random() * 46, 7 + Math.random() * 12, 0.75 + Math.random() * 0.25);
+      for (let i = 0; i < 10; i++) puff(Math.random() * w, h * (0.1 + Math.random() * 0.25), 40 + Math.random() * 60, 3 + Math.random() * 3, 0.35);
+    });
+    sky.wrapS = THREE.RepeatWrapping; sky.repeat.set(0.14, 1);
+    const sky2 = sky.clone(); sky2.needsUpdate = true;
+    M.skyL = new THREE.MeshBasicMaterial({ map: sky, toneMapped: false }); M.skyR = new THREE.MeshBasicMaterial({ map: sky2, toneMapped: false });
+    scene.userData.sky = [sky, sky2];
+
+    const BOX = new THREE.BoxGeometry(1, 1, 1), PLANE = new THREE.PlaneGeometry(1, 1);
+    const buckets = {};
+    const bucket = (name, geo, mat) => (buckets[name] = { geo, mat, list: [], ids: [] });
+    ['shell', 'shellIn', 'trim', 'wood', 'pillow', 'door', 'bin', 'ceil', 'glow', 'lamp', 'light'].forEach(k => bucket(k, BOX, M[k]));
+    bucket('cush', BOX, M.seat); bucket('seat', BOX, M.seat); bucket('back', BOX, M.seat);
+    ['screen', 'frame', 'skyL', 'skyR'].forEach(k => bucket(k, PLANE, M[k]));
+    const P = new THREE.Object3D(), C = new THREE.Object3D(); P.add(C);
+    const W0 = { x: 0, z: 0, face: 0 };
+    function put(name, base, lx, ly, lz, sx, sy, sz, rx, ry, id) {
+      P.position.set(base.x, 0, base.z); P.rotation.set(0, base.face, 0);
+      C.position.set(lx, ly, lz); C.rotation.set(rx || 0, ry || 0, 0, 'YXZ'); C.scale.set(sx, sy, sz);
+      P.updateMatrixWorld(true); buckets[name].list.push(C.matrixWorld.clone()); buckets[name].ids.push(id === undefined ? -1 : id);
+    }
+
+    // ----- the seats, where the seat map puts them -----
+    const winX = wallX(1.12) - SF, pairX = SF + 0.01;
+    seats3 = cfg.seats.map(([n, x, z, yw, pos, ds]) => {
+      const sd = Math.sign(x) || 1, back = !suite && Math.abs(yw) > 1;
+      let ox = x, oz = z, y3 = yw;
+      if (suite) { y3 = Math.sign(yw) * Y3; oz = z + 0.1; if (pos === 'win1') ox = sd * winX; else if (pos === 'pair') ox = sd * pairX; }
+      const word = suite && pos === 'win1' ? 'window suite' : suite && pos === 'pair' ? 'center pair suite' : SEATNAME[pos];
+      return { real: true, n, rowN: parseInt(n, 10), letter: n.replace(/^\d+/, ''), x: ox, z: oz, zc: z, yaw: y3, pos, a: ds, sd, back,
+               eyeY: 1.12, eyeZ: suite ? 0.24 : 0.26, name: 'Seat ' + n, label: 'Seat ' + n + ' · ' + word + (back ? ' · faces backward' : ''),
+               svg: data.mapEl.querySelector('.st[data-seat="' + n + '"]') };
+    }).sort((p, q) => p.rowN - q.rowN || p.x - q.x);
+    if (suite && seats3.some(s => s.pos === 'pair') && seats3.some(s => s.pos === 'win1')) { const c = (winX - SA + pairX + SA) / 2; aisles = [-c, c]; }
+    else aisles = cfg.aisles.slice();
+    const pitch = suite ? 1.07 : 1.9;
+    seats3.forEach((s, i) => {
+      const B = { x: s.x, z: s.z, face: s.yaw }, O = { x: s.x, z: s.z, face: 0 }, a = s.a;
+      const firstInCol = !seats3.some(t => t.letter === s.letter && Math.abs(t.zc - (s.zc - pitch)) < 0.3);
+      if (suite) {
+        // the seat, angled (herringbone): the window seats toward the window, the center pair toward each other
+        put('trim', B, 0, 0.16, 0.06, 0.4, 0.32, 0.56);
+        put('seat', B, 0, 0.41, 0.05, 0.44, 0.13, 0.62, 0, 0, i);             // cushion
+        put('back', B, 0, 0.82, 0.4, 0.44, 0.74, 0.11, 0.18, 0, i);          // backrest, reclined a little
+        put('pillow', B, 0, 1.1, 0.46, 0.28, 0.16, 0.06, 0.18);
+        put('cush', B, a * 0.26, 0.6, 0.05, 0.06, 0.07, 0.5);                // aisle-side armrest
+        put('shell', B, a * 0.26, 0.29, 0.05, 0.06, 0.54, 0.5);
+        put('cush', B, 0, 0.45, -0.62, 0.32, 0.08, 0.26);                    // ottoman
+        put('shellIn', B, 0, 0.2, -0.62, 0.3, 0.4, 0.24);
+        put('shell', B, 0, 0.31, -0.86, 0.36, 0.62, 0.2);                    // footwell box under the screen
+        put('wood', B, 0, 0.63, -0.86, 0.37, 0.02, 0.2);
+        put('shellIn', B, 0, 1.08, -0.975, 0.42, 0.62, 0.03);                // the screen wall
+        put('trim', B, 0, 1.08, -0.957, 0.39, 0.25, 0.01);
+        put('screen', B, 0, 1.08, -0.951, 0.36, 0.215, 1);
+        // the wing between this seat's screen and the suite ahead: a side table for the seat ahead, then a privacy wall
+        put('shell', B, a * 0.3, 0.34, -0.83, 0.1, 0.68, 0.74);
+        put('wood', B, a * 0.3, 0.69, -0.83, 0.11, 0.02, 0.74);
+        put('shellIn', B, a * 0.265, 0.95, -0.83, 0.03, 0.54, 0.74);
+        put('glow', B, a * 0.355, 0.67, -0.83, 0.006, 0.01, 0.7);
+        // the suite walls along the aisle: the door is open (slid back), a reading lamp on the back wall
+        put('shell', O, a * SA, 0.6, 0.23, 0.04, 1.2, 0.66);
+        put('door', O, a * (SA - 0.035), 0.6, 0.2, 0.025, 1.12, 0.5);
+        put('glow', O, a * SA, 1.206, 0.23, 0.045, 0.01, 0.66);
+        put('shell', O, a * (SA - 0.02) / 2, 0.6, 0.57, SA + 0.02, 1.2, 0.03);
+        put('lamp', O, a * 0.3, 1.02, 0.55, 0.03, 0.1, 0.02);
+        if (s.pos === 'pair' && s.sd < 0) put('shellIn', { x: 0, z: s.z, face: 0 }, 0, 0.52, 0.03, 0.03, 1.04, 1.06);   // divider between the pair
+        if (firstInCol) put('shell', O, a * (SA - 0.74) / 2, 0.75, -1.22, 1.2, 1.5, 0.1);   // bulkhead in front of the first row
+      } else {
+        // Club World style: seats face forward or backward, pairs side by side with a privacy screen
+        put('trim', B, 0, 0.16, 0.1, 0.42, 0.32, 0.56);
+        put('seat', B, 0, 0.42, 0.06, 0.5, 0.13, 0.6, 0, 0, i);
+        put('back', B, 0, 0.83, 0.4, 0.5, 0.74, 0.11, 0.2, 0, i);
+        put('pillow', B, 0, 1.11, 0.47, 0.3, 0.16, 0.06, 0.2);
+        put('cush', B, 0.27, 0.58, 0.08, 0.05, 0.08, 0.5); put('cush', B, -0.27, 0.58, 0.08, 0.05, 0.08, 0.5);
+        put('shell', B, 0, 0.62, 0.52, 0.6, 1.24, 0.05);                      // the tall shell around the head
+        put('shell', B, 0.3, 0.62, 0.36, 0.03, 1.24, 0.34); put('shell', B, -0.3, 0.62, 0.36, 0.03, 1.24, 0.34);
+        put('shellIn', B, 0, 0.19, -0.8, 0.4, 0.38, 0.38);                    // footstool
+        put('cush', B, 0, 0.41, -0.8, 0.4, 0.06, 0.38);
+        put('trim', B, 0.21, 0.62, -0.55, 0.02, 0.5, 0.02);                   // screen on its arm
+        put('shellIn', B, 0.12, 0.92, -0.55, 0.3, 0.2, 0.02);
+        put('screen', B, 0.12, 0.92, -0.538, 0.27, 0.16, 1);
+        put('lamp', B, 0.27, 0.95, 0.4, 0.025, 0.12, 0.025);
+        if (!s.back) {
+          const t = seats3.find(u => u.back && Math.abs(u.x - s.x) < 0.75 && s.zc - u.zc > 0.6 && s.zc - u.zc < 1.1);
+          if (t) put('shellIn', { x: (s.x + t.x) / 2, z: (s.z + t.z) / 2, face: 0 }, 0, 0.56, 0, 0.03, 1.12, s.z - t.z + 0.9);
+        }
+      }
+    });
+
+    // ----- galleys, washrooms, snack bar, closets, stairs: where the map has them -----
+    const ext = s => suite ? [1.3, 0.62] : s.back ? [0.6, 1.04] : [1.04, 0.6];   // how far a seat reaches forward / back
+    const span = s => suite ? [s.x + Math.min(-s.a * 0.74, s.a * SA), s.x + Math.max(-s.a * 0.74, s.a * SA)] : [s.x - 0.32, s.x + 0.32];
+    const texCache = {}, sideM = M.shell, ZH = 2.15;
+    cfg.zones.forEach(zn => {
+      if (zn.exit) return;
+      zn.items.forEach(([kind, x0, x1]) => {
+        let zs = zn.z + 0.08, ze = zn.z + zn.len - 0.08;
+        seats3.forEach(s => {
+          const sp = span(s), e = ext(s); if (sp[1] < x0 || sp[0] > x1) return;
+          if (s.z > zs) ze = Math.min(ze, s.z - e[0]); else zs = Math.max(zs, s.z + e[1]);
+        });
+        if (ze - zs < 0.25) return;
+        if (!texCache[kind]) texCache[kind] = new THREE.MeshStandardMaterial({ map: zoneTex(kind, L), roughness: 0.55 });
+        const h = kind === 'stairs' ? 2.3 : ZH;
+        const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h, ze - zs), [sideM, sideM, sideM, sideM, texCache[kind], texCache[kind]]);
+        m.position.set((x0 + x1) / 2, h / 2, (zs + ze) / 2); scene.add(m);
+      });
+    });
+    // exits: the doors, with EXIT signs over the aisles
+    const doorM = new THREE.MeshStandardMaterial({ roughness: 0.5, map: texture(256, 512, (x, w, h) => {
+      x.fillStyle = '#1b1e24'; x.fillRect(0, 0, w, 52); x.fillStyle = '#ff3b30'; x.font = '700 34px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.fillText('EXIT', w / 2, 38);
+      x.fillStyle = '#d6d4cf'; x.fillRect(0, 52, w, h - 52);
+      rr(x, 16, 66, w - 32, h - 80, 26); x.fillStyle = '#e4e2dd'; x.fill(); x.strokeStyle = 'rgba(0,0,0,.25)'; x.lineWidth = 3; x.stroke();
+      rr(x, w / 2 - 34, 150, 68, 92, 30); const g = x.createLinearGradient(0, 150, 0, 242); g.addColorStop(0, '#3f7fd6'); g.addColorStop(1, '#dbe9f6'); x.fillStyle = g; x.fill(); x.stroke();
+      x.fillStyle = '#9da2a9'; rr(x, w / 2 - 50, 300, 100, 16, 8); x.fill();
+      x.fillStyle = '#c8ccd1'; rr(x, 40, h - 120, w - 80, 70, 8); x.fill(); x.fillStyle = '#c0392b'; x.fillRect(48, h - 112, 60, 8);
+    }) });
+    const signM = new THREE.MeshBasicMaterial({ toneMapped: false, map: texture(256, 96, (x, w, h) => {
+      x.fillStyle = '#111317'; x.fillRect(0, 0, w, h); x.fillStyle = '#ff3b30'; x.shadowColor = '#ff3b30'; x.shadowBlur = 12;
+      x.font = '700 58px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.fillText('EXIT', w / 2, 68);
+    }) });
+    const PL = new THREE.PlaneGeometry(1, 1), xd = wallX(0.05) - 0.06;
+    exits.forEach(zn => {
+      const zc = zn.z + zn.len / 2;
+      [-1, 1].forEach(sd => { const m = new THREE.Mesh(PL, doorM); m.scale.set(1.0, 2.1, 1); m.position.set(sd * xd, 1.1, zc); m.rotation.y = -sd * Math.PI / 2; scene.add(m); });
+      aisles.forEach(ax => [0, Math.PI].forEach(r => { const m = new THREE.Mesh(PL, signM); m.scale.set(0.34, 0.13, 1); m.position.set(ax, 2.28, zc + (r ? -0.004 : 0.004)); m.rotation.y = r; scene.add(m); }));
+    });
+
+    // ----- the cabin: fuselage, floor, ceiling, bins, windows -----
+    const wall = new THREE.Mesh(new THREE.CylinderGeometry(RAD, RAD, len, 96, 1, true), new THREE.MeshStandardMaterial({ color: 0xebe9e4, roughness: 0.7, side: THREE.BackSide }));
+    wall.rotation.x = Math.PI / 2; wall.position.set(0, CY, zM); scene.add(wall);
+    const carpet = texture(256, 256, (x, w, h) => {
+      x.fillStyle = L.carpet || '#1c283c'; x.fillRect(0, 0, w, h);
+      for (let i = 0; i < 3000; i++) { x.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.05) + ')'; x.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
+      x.strokeStyle = 'rgba(255,255,255,.045)'; x.lineWidth = 2; for (let i = -h; i < w; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + h, h); x.stroke(); }
+    });
+    carpet.wrapS = carpet.wrapT = THREE.RepeatWrapping;
+    const fw = 2 * wallX(0) + 0.2; carpet.repeat.set(fw / 1.2, len / 1.2);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(fw, len), new THREE.MeshStandardMaterial({ map: carpet, roughness: 1 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, zM); scene.add(floor);
+    put('ceil', W0, 0, 2.43, zM, 2 * wallX(2.43), 0.05, len);
+    aisles.forEach(ax => put('light', W0, ax, 2.4, zM, 0.22, 0.01, len - 0.4));
+    const binIn = wallX(1.85) - 0.78, centerBins = !upper && seats3.some(s => Math.abs(s.x) < 1.0);
+    [-1, 1].forEach(sd => {
+      for (let z = zF + 0.1; z < zB - 0.6; z += 1.6) {
+        const zc = z + 0.78; if (inExit(zc, 0.7)) continue;
+        put('bin', W0, sd * (binIn + 0.4), 2.06, zc, 0.8, 0.44, 1.54);
+        put('trim', W0, sd * binIn, 1.845, zc, 0.012, 0.03, 1.3);
+        if (centerBins && sd < 0) { put('bin', W0, 0, 2.12, zc, 1.5, 0.42, 1.54); [-0.75, 0.75].forEach(cx => put('trim', W0, cx, 1.915, zc, 0.012, 0.03, 1.3)); }
+      }
+      put('glow', W0, sd * binIn, 1.83, zM, 0.03, 0.02, len - 0.2);
+      if (centerBins) put('glow', W0, sd * 0.75, 1.9, zM, 0.03, 0.02, len - 0.2);
+      const wx = wallX(1.2) - 0.02;
+      for (let z = zF + 0.45; z < zB - 0.3; z += 0.53) {
+        if (inExit(z, 0.12)) continue;
+        put('frame', W0, sd * wx, 1.2, z, 0.27, 0.39, 1, 0, -sd * Math.PI / 2);
+        put(sd < 0 ? 'skyL' : 'skyR', W0, sd * (wx + 0.008), 1.2, z, 0.2, 0.32, 1, 0, -sd * Math.PI / 2);
+      }
+    });
+    aisles.forEach(ax => [-0.24, 0.24].forEach(o => put('glow', W0, ax + o, 0.006, zM, 0.016, 0.008, len - 0.4)));   // floor path lights
+    // front and back walls: curtains over the aisles (First or the galley in front, the next cabin behind)
+    const bulk = label => texture(1024, 512, (x, w, h) => {
+      x.fillStyle = '#e4e2dd'; x.fillRect(0, 0, w, h);
+      x.strokeStyle = 'rgba(0,0,0,.07)'; x.lineWidth = 2; for (let i = 1; i < 8; i++) { x.beginPath(); x.moveTo(i * w / 8, 0); x.lineTo(i * w / 8, h); x.stroke(); }
+      const top = h * (1 - 2.12 / 2.6);
+      aisles.forEach(ax => {
+        const cx = (ax + RAD) / (2 * RAD) * w, cw = 0.66 / (2 * RAD) * w;
+        for (let i = 0; i < cw; i += 8) { const g = x.createLinearGradient(cx - cw / 2 + i, 0, cx - cw / 2 + i + 8, 0); g.addColorStop(0, '#272b33'); g.addColorStop(0.5, '#454b57'); g.addColorStop(1, '#272b33'); x.fillStyle = g; x.fillRect(cx - cw / 2 + i, top, 8, h - top); }
+        if (label) { x.fillStyle = '#2a2e35'; x.fillRect(cx - 50, top - 34, 100, 26); x.fillStyle = '#e9e6df'; x.font = '600 17px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.fillText(label, cx, top - 15); }
+      });
+    });
+    const fwall = new THREE.Mesh(new THREE.PlaneGeometry(2 * RAD, 2.6), new THREE.MeshStandardMaterial({ map: bulk(fr ? 'First' : ''), roughness: 0.7 }));
+    fwall.position.set(0, 1.3, zF); scene.add(fwall);
+    const bwall = new THREE.Mesh(new THREE.PlaneGeometry(2 * RAD, 2.6), new THREE.MeshStandardMaterial({ map: bulk(''), roughness: 0.7 }));
+    bwall.position.set(0, 1.3, zB); bwall.rotation.y = Math.PI; scene.add(bwall);
+
+    pickMeshes = [];
+    Object.keys(buckets).forEach(n => {
+      const b = buckets[n]; if (!b.list.length) return;
+      const im = new THREE.InstancedMesh(b.geo, b.mat, b.list.length);
+      b.list.forEach((m, i) => im.setMatrixAt(i, m)); im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere();
+      im.userData.ids = b.ids; scene.add(im);
+      if (n === 'seat' || n === 'back') pickMeshes.push(im);
+    });
+    scene.add(new THREE.HemisphereLight(0xfff8ee, 0x4a5262, 1.55));
+    const sun = new THREE.DirectionalLight(0xfff4e2, 0.7); sun.position.set(-3, 6, -2); scene.add(sun);
+    const fill = new THREE.PointLight(0xfff0dc, 2.0, 7, 1.4); fill.position.set(0, 2.0, zM); scene.add(fill); scene.userData.fill = fill;
+    camera = new THREE.PerspectiveCamera(68, 1, 0.03, 60);
+    rig = new THREE.Group(); rig.add(camera); scene.add(rig);
+    stereo = new THREE.StereoCamera(); stereo.aspect = 0.5; stereo.eyeSep = 0.064;
+  }
+
+  // ---------- dinner on the table (our own simple 3D food: the menu text comes from the airline's published service) ----------
+  let mealOn = false, mealG = null;
+  function makeMeal() {
+    const g = new THREE.Group(), L = (info && info.look) || {};
+    const mat = (c, r, extra) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r }, extra || {}));
+    const m = (geo, mt, x, y, z, f) => { const o = new THREE.Mesh(geo, mt); o.position.set(x, y, z); if (f) f(o); g.add(o); return o; };
+    const wood = mat(L.wood || '#6b4a30', 0.4), white = mat(0xf7f6f2, 0.35), silver = mat(0xd0d3d8, 0.25, { metalness: 0.9 }),
+      glass = mat(0xdfeaf2, 0.05, { transparent: true, opacity: 0.28 }), T = 0.72, top = T + 0.017;
+    m(new THREE.BoxGeometry(0.56, 0.025, 0.4), wood, 0, T, 0);                                        // table
+    m(new THREE.BoxGeometry(0.52, 0.004, 0.36), mat(0xfbfaf7, 0.9), 0, T + 0.0145, 0);               // tablecloth
+    m(new THREE.CylinderGeometry(0.125, 0.105, 0.016, 48), white, 0, top + 0.008, 0.02);              // main course
+    m(new THREE.CylinderGeometry(0.075, 0.075, 0.004, 32), mat(0x7a3b22, 0.5), -0.01, top + 0.018, 0.03);
+    m(new THREE.SphereGeometry(0.05, 24, 12), mat(0xa0643a, 0.55), -0.02, top + 0.03, 0.03, o => o.scale.set(1.2, 0.42, 0.8));
+    for (let i = 0; i < 5; i++) m(new THREE.CylinderGeometry(0.007, 0.007, 0.085, 8), mat(0x3f7a2c, 0.7), 0.055 + i * 0.011, top + 0.022, -0.02 + (i % 2) * 0.01, o => { o.rotation.z = Math.PI / 2; o.rotation.y = 0.5; });
+    m(new THREE.SphereGeometry(0.03, 16, 10), mat(0xe9d6a0, 0.8), 0.05, top + 0.026, 0.07, o => o.scale.set(1.3, 0.6, 1));
+    m(new THREE.CylinderGeometry(0.055, 0.05, 0.01, 32), white, -0.19, top + 0.005, -0.1);           // bread
+    m(new THREE.SphereGeometry(0.035, 16, 10), mat(0xc58b4c, 0.75), -0.19, top + 0.027, -0.1, o => o.scale.set(1.1, 0.72, 0.9));
+    m(new THREE.CylinderGeometry(0.045, 0.032, 0.035, 32), white, 0.17, top + 0.0175, -0.11);        // dessert
+    m(new THREE.SphereGeometry(0.036, 16, 10), mat(0x4a2a1a, 0.5), 0.17, top + 0.036, -0.11, o => o.scale.set(1, 0.5, 1));
+    m(new THREE.BoxGeometry(0.014, 0.003, 0.18), silver, -0.145, top + 0.002, 0.04);                  // cutlery
+    m(new THREE.BoxGeometry(0.012, 0.003, 0.18), silver, 0.145, top + 0.002, 0.04);
+    m(new THREE.BoxGeometry(0.09, 0.012, 0.12), mat(0x2e3b55, 0.9), -0.215, top + 0.006, 0.07);      // napkin
+    m(new THREE.CylinderGeometry(0.03, 0.03, 0.003, 24), glass, 0.2, top + 0.002, 0.05);              // sparkling wine
+    m(new THREE.CylinderGeometry(0.004, 0.004, 0.09, 8), glass, 0.2, top + 0.047, 0.05);
+    m(new THREE.CylinderGeometry(0.026, 0.017, 0.15, 24, 1, true), glass, 0.2, top + 0.167, 0.05);
+    m(new THREE.CylinderGeometry(0.0235, 0.017, 0.11, 24), mat(0xf1dc9a, 0.1, { transparent: true, opacity: 0.85 }), 0.2, top + 0.147, 0.05);
+    m(new THREE.CylinderGeometry(0.032, 0.028, 0.1, 24, 1, true), glass, 0.215, top + 0.05, -0.08);   // water
+    m(new THREE.CylinderGeometry(0.029, 0.027, 0.07, 24), mat(0xe8f2f8, 0.05, { transparent: true, opacity: 0.35 }), 0.215, top + 0.035, -0.08);
+    g.position.z = info && info.real && info.real.style !== 'cw' ? -0.36 : -0.42;
+    return g;
+  }
+  function placeMeal(s) { if (mealG && s) { mealG.position.set(s.x, 0, s.z); mealG.rotation.set(0, s.yaw, 0); } }
+  function setMeal(on) {
+    mealOn = !!(on && info && info.real && scene);
+    $('.vr-meal').setAttribute('aria-pressed', String(mealOn));
+    const cap = $('.vr-cap');
+    if (!mealOn) { if (mealG) mealG.visible = false; cap.hidden = true; return; }
+    if (!mealG) { mealG = new THREE.Group(); mealG.add(makeMeal()); scene.add(mealG); }
+    if (standing) setStand(false, true);
+    const s = seats3[cur]; placeMeal(s); mealG.visible = true;
+    const L = info.look || {}, t = D.createElement('b'), p = D.createElement('span');
+    t.textContent = 'Dinner · ' + info.product;
+    p.textContent = (L.meal || '') + ' (Illustration: menus change by route and season.)';
+    cap.replaceChildren(t, p); cap.hidden = false;
+    const v = seatView(s, false); let yb = v.yaw; while (yb - yaw > Math.PI) yb -= 2 * Math.PI; while (yaw - yb > Math.PI) yb += 2 * Math.PI;
+    anim = { a: rig.position.clone(), b: v.p, ya: yaw, yb, pa: pitch, pb: -0.6, t0: performance.now(), d: REDUCED ? 1 : 900, lift: 0 };
+    ev('aircraft_vr_meal');
+  }
+
+  // ---------- engine sound: soft cabin rumble made in the browser (no audio file) ----------
+  let actx = null, snd = null;
+  function setSound(on) {
+    if (on && !snd) {
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === 'suspended') actx.resume();
+        const sr = actx.sampleRate, n = sr * 6, buf = actx.createBuffer(2, n, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = buf.getChannelData(ch); let v = 0;
+          for (let i = 0; i < n; i++) { v = (v + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = v * 3.5; }
+          const e = d[n - 1] - d[0]; for (let i = 0; i < n; i++) d[i] -= e * i / (n - 1);   // loops without a click
+        }
+        const src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
+        const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 28;
+        const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380;
+        const g = actx.createGain(); g.gain.setValueAtTime(0, actx.currentTime); g.gain.linearRampToValueAtTime(0.55, actx.currentTime + 1.5);
+        const o = actx.createOscillator(); o.frequency.value = 86; const og = actx.createGain(); og.gain.value = 0.025;
+        src.connect(hp); hp.connect(lp); lp.connect(g); o.connect(og); og.connect(g); g.connect(actx.destination);
+        src.start(); o.start(); snd = { src, o, g };
+        ev('aircraft_vr_sound');
+      } catch (e) { snd = null; }
+    } else if (!on && snd) {
+      const s = snd, t = actx.currentTime; snd = null;
+      s.g.gain.cancelScheduledValues(t); s.g.gain.setValueAtTime(s.g.gain.value, t); s.g.gain.linearRampToValueAtTime(0, t + 0.35);
+      setTimeout(() => { try { s.src.stop(); s.o.stop(); } catch (e) {} }, 450);
+    }
+    $('.vr-snd').setAttribute('aria-pressed', String(!!snd));
+  }
+
   // ---------- where you are ----------
   function seatView(s, stand) {
+    if (s.real) {
+      if (stand) {
+        const ax = aisles.length ? aisles.reduce((a, b) => (Math.abs(b - s.x) < Math.abs(a - s.x) ? b : a)) : s.x;
+        return { p: new THREE.Vector3(ax, 1.64, s.z + 0.35), yaw: 0, pitch: -0.14 };
+      }
+      return { p: new THREE.Vector3(s.x + s.eyeZ * Math.sin(s.yaw), s.eyeY, s.z + s.eyeZ * Math.cos(s.yaw)), yaw: s.yaw, pitch: -0.1 };
+    }
     const f = s.face ? -1 : 1;
     if (stand) {
       const ax = aisles.length ? aisles.reduce((a, b) => (Math.abs(b - s.x) < Math.abs(a - s.x) ? b : a)) : s.x + s.aisleW * (s.W / 2 + 0.35);
@@ -305,8 +682,14 @@
       } else into();
     }
     if (scene.userData.fill) scene.userData.fill.position.z = s.z;
-    elSeat.textContent = s.name + ' · Row ' + (s.row + 1) + (s.face ? ' · faces backward' : '');
+    elSeat.textContent = s.label || (s.name + ' · Row ' + (s.row + 1) + (s.face ? ' · faces backward' : ''));
     $('.vr-look').hidden = !(s.pos === 'win1' || s.pos === 'win2') || standing;
+    if (s.real) {   // the request carries this exact seat (same words as the seat map's "I want seat" link)
+      const g = $('.go');
+      g.href = '/?quote=1&seat=' + encodeURIComponent(info.airline + ' ' + info.product + ', ' + info.acName + ', seat ' + s.n + ' (' + SEATNAME[s.pos] + ')');
+      g.textContent = 'I want seat ' + s.n + ' →';
+      if (mealOn) placeMeal(s);
+    }
     // keep the page's seat map in step
     if (s.svg && !(opts && opts.quiet)) { try { s.svg.dispatchEvent(new MouseEvent('click', { bubbles: true })); } catch (e) {} }
   }
@@ -426,6 +809,8 @@
   $('.vr-box').addEventListener('click', () => setBox(true));
   $('.vr-exitbox').addEventListener('click', () => setBox(false));
   $('.vr-xr').addEventListener('click', enterXR);
+  $('.vr-meal').addEventListener('click', () => setMeal(!mealOn));
+  $('.vr-snd').addEventListener('click', () => setSound(!snd));
   $('.go').addEventListener('click', () => ev('aircraft_vr_go'));
 
   // ---------- render loop ----------
@@ -443,6 +828,8 @@
       yaw = anim.ya + (anim.yb - anim.ya) * e; pitch = anim.pa + (anim.pb - anim.pa) * e;
       if (k >= 1) { const n = anim.then; anim = null; if (n) n(); }
     }
+    const sk = scene.userData.sky;
+    if (sk && !REDUCED) { const dt = Math.min(0.1, Math.max(0, (t - lastT) / 1000)); sk[0].offset.x += dt * 0.006; sk[1].offset.x -= dt * 0.006; }   // clouds drift past
     if (renderer.xr.isPresenting) { rig.rotation.set(0, yaw, 0); }
     else if (gyroOn && ori) { rig.rotation.set(0, 0, 0); camera.quaternion.copy(gyroQuat()); }
     else { rig.rotation.set(0, 0, 0); camera.rotation.set(pitch, yaw, 0, 'YXZ'); }
@@ -462,7 +849,12 @@
   async function open(card, btn) {
     opener = btn; openCard = card;
     const data = readCard(card); info = data;
-    elAir.textContent = data.airline + ' · ' + data.product; elFacts.textContent = data.facts ? '· ' + data.facts : '';
+    elAir.textContent = data.airline + ' · ' + data.product + (data.acName ? ' · ' + data.acName : ''); elFacts.textContent = data.facts ? '· ' + data.facts : '';
+    $('.vr-note').textContent = data.real ? NOTE_REAL : NOTE_STD;
+    $('.go').href = '/?quote=1'; $('.go').textContent = 'Get options on this seat →';
+    $('.vr-meal').hidden = !(data.real && data.look && data.look.meal);
+    $('.vr-snd').hidden = !(window.AudioContext || window.webkitAudioContext);
+    $('.vr-cap').hidden = true;
     elSeat.textContent = ''; elLoad.classList.remove('off'); elHint.classList.remove('off');
     $('.vr-lt').textContent = 'Boarding… building your cabin';
     if (!root.parentNode) D.body.appendChild(root);
@@ -479,15 +871,21 @@
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
     renderer.xr.enabled = true;
     // start in the seat that was tapped on the map, else a window seat in the second row
-    const on = card.querySelector('.st.on') || card.querySelector('.st.hl');
-    build(data, 0);
+    const mapRoot = data.mapEl || card;
+    const on = mapRoot.querySelector('.st.on') || mapRoot.querySelector('.st.hl');
+    mealOn = false; mealG = null;
+    if (data.real) buildReal(data); else build(data, 0);
     let start = seats3.findIndex(s => on && s.svg === on);
+    if (start < 0 && data.real) {
+      const rows = [...new Set(seats3.map(s => s.rowN))].sort((p, q) => p - q), r2 = rows[Math.min(1, rows.length - 1)];
+      start = seats3.findIndex(s => s.rowN === r2 && /^win/.test(s.pos));
+    }
     if (start < 0) start = seats3.findIndex(s => s.row === 1 && (s.pos === 'win1' || s.pos === 'win2'));
     if (start < 0) start = 0;
     resize();
     // boarding: you walk in from the back of the cabin and sit down
     const v0 = seatView(seats3[start], true);
-    rig.position.set(v0.p.x, 1.66, (NROWS - 1) * PITCH + SL / 2 + 1.2); yaw = 0; pitch = -0.08;
+    rig.position.set(v0.p.x, 1.66, data.real ? Math.min(data.real.len - 0.8, seats3[start].z + 6) : (NROWS - 1) * PITCH + SL / 2 + 1.2); yaw = 0; pitch = -0.08;
     standing = false; $('.vr-stand').setAttribute('aria-pressed', 'false'); $('.vr-stand').textContent = 'Stand up';
     goTo(start, { walk: 2300, quiet: true });
     renderer.setAnimationLoop(frame);
@@ -501,12 +899,13 @@
   function close() {
     if (boxMode) setBox(false);
     if (gyroOn) setGyro(false);
+    setSound(false); setMeal(false); mealG = null;
     try { const s = renderer && renderer.xr.getSession(); if (s) s.end(); } catch (e) {}
     root.classList.remove('open'); D.body.classList.remove('vr-lock'); window.jcCosmosPause = false;
     if (window.jcCosmos && window.jcCosmos.kick) window.jcCosmos.kick();
     if (renderer) {
       renderer.setAnimationLoop(null);
-      scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { const m = o.material; if (m.map) m.map.dispose(); if (m.emissiveMap) m.emissiveMap.dispose(); m.dispose(); } });
+      scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => { if (m.map) m.map.dispose(); if (m.emissiveMap) m.emissiveMap.dispose(); m.dispose(); }); });
       renderer.renderLists.dispose(); scene = null;   // the renderer stays for the next cabin
     }
     openCard = null; anim = null;

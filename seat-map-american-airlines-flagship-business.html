@@ -180,6 +180,40 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   .lay{font-size:13px;color:var(--muted);margin-top:4px}
   .map .want{margin:10px 8px 0 0}
   .map .want[hidden]{display:none}
+  /* real seat maps (Joe 2026-12-16 "seat maps for all the airplanes ... real design"): a tab per aircraft, our own drawing with the real seat numbers */
+  .mtabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}
+  .mtabs button{font:600 12.5px Inter,sans-serif;padding:6px 11px;border-radius:999px;border:1px solid rgba(127,240,244,.35);background:transparent;color:var(--navy);cursor:pointer}
+  .mtabs button:hover{border-color:#d4a853}
+  .mtabs button[aria-pressed="true"]{background:#d4a853;border-color:#d4a853;color:#0b1726}
+  .rms{max-height:560px;overflow-y:auto;overscroll-behavior:contain;border-radius:10px;scrollbar-width:thin}
+  .one .rms{max-height:none}
+  .rm[hidden]{display:none}
+  .rsvg{display:block;margin:0 auto;max-width:100%;height:auto}
+  .rsvg .fus{fill:#0c1829;stroke:rgba(127,240,244,.35);stroke-width:1.2}
+  .rsvg .fr{font:600 9px Inter,sans-serif;fill:#7f93a8;text-anchor:middle;letter-spacing:.08em;text-transform:uppercase}
+  .rsvg .wn{fill:#2b4466}
+  .rsvg .fst{fill:rgba(212,168,83,.08);stroke:rgba(212,168,83,.45);stroke-dasharray:3 3}
+  .rsvg .fstt{font:600 10px Inter,sans-serif;fill:#d4a853;text-anchor:middle}
+  .rsvg .dr{fill:#e0533d}
+  .rsvg .ext{font:700 8px Inter,sans-serif;fill:#ff7a63;letter-spacing:.06em}
+  .rsvg .z-lav{fill:#173a52;stroke:#2f6f96}
+  .rsvg .z-galley{fill:#1d2737;stroke:#33445e}
+  .rsvg .z-kitchen{fill:#3a2f17;stroke:#d4a853}
+  .rsvg .z-closet{fill:#162131;stroke:#27354b}
+  .rsvg .z-stairs{fill:#1d2737;stroke:#5b6f8a;stroke-dasharray:2 2}
+  .rsvg .zt{font:600 8px Inter,sans-serif;fill:#a9c3d6;text-anchor:middle}
+  .rsvg .ltr{font:700 9px Inter,sans-serif;fill:#c9d4e0;text-anchor:middle}
+  .rsvg .rn{font:600 9px Inter,sans-serif;fill:#8a9bb0;text-anchor:end}
+  .rsvg .st .sh{fill:#16243a;stroke:#3a5276;stroke-width:1;transition:fill .2s,stroke .2s}
+  .rsvg .st .s{fill:#3b5174}
+  .rsvg .st .h{fill:#d4a853}
+  .rsvg .st .d{fill:#7ff0f4}
+  .rsvg .st:hover .sh{stroke:#d4a853}
+  .rsvg .st.hl .sh{fill:#173d2e;stroke:#2f9d6a}
+  .rsvg .st.hl .s{fill:#2f7d55}
+  .rsvg .st.on .sh{fill:#3a2f17;stroke:#d4a853;stroke-width:2}
+  .rsvg .st.on .s{fill:#d4a853}
+  .rsvg .st.on .h{fill:#fff}
   .sinfo{font-size:14.5px;color:var(--muted);margin-top:8px;min-height:2.9em;line-height:1.45}
   .sinfo.live{color:var(--ink)}
   .pick{font-size:14.5px;background:#e6f3eb;color:#1e5a3b;border-radius:8px;padding:8px 10px;margin-top:8px;line-height:1.4}
@@ -369,6 +403,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       const ok = (!f.air.value || c.dataset.airline === f.air.value) && (!f.to.value || c.dataset.cities.split(' ').includes(f.to.value)) &&
         (!f.ac.value || c.dataset.ac.split(' ').includes(f.ac.value)) && (!f.door.checked || c.dataset.door !== 'no') && (!f.aisle.checked || c.dataset.aisle === '1');
       c.hidden = !ok; if (ok) n++;
+      if (ok && f.ac.value) { const rm = c.querySelector('.rm[data-ac="' + f.ac.value + '"]'); if (rm) showMap(c, rm.dataset.m, true); }
     });
     const city = f.to.value ? ' to ' + f.to.options[f.to.selectedIndex].text : '';
     byId('count').textContent = n ? n + ' business class cabin' + (n > 1 ? 's' : '') + city : 'No match. Clear a filter, or ask me: I search every airline.';
@@ -379,6 +414,21 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   const toQ = () => (f.to && f.to.value) ? '&to=' + encodeURIComponent(f.to.options[f.to.selectedIndex].text) : '';
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="/?quote=1"]'); if (a && !/[?&]to=/.test(a.getAttribute('href'))) a.setAttribute('href', a.getAttribute('href') + toQ()); }, true);
   const SEATNAME = { win1: 'window seat', win2: 'window seat', ais2: 'aisle seat', ctr1: 'center seat', pair: 'center pair seat', mbE: 'center aisle seat', mbI: 'center middle seat' };
+  // Real seat maps (Joe 2026-12-16): a tab per aircraft; only the seats of the map on screen count.
+  const visMap = card => card.querySelector('.rm:not([hidden])');
+  const visSeats = card => [...(visMap(card) || card).querySelectorAll('.st')];
+  function showMap(card, id, quiet) {
+    const rms = [...card.querySelectorAll('.rm')]; if (!rms.length) return;
+    if (!rms.some(r => r.dataset.m === id)) id = rms[0].dataset.m;
+    rms.forEach(r => { r.hidden = r.dataset.m !== id; });
+    card.querySelectorAll('.mtabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === id)));
+    card.querySelector('.lay').innerHTML = visMap(card).dataset.lay;
+    card.querySelectorAll('.st.on').forEach(x => x.classList.remove('on')); card.querySelector('.want').hidden = true;
+    const si = card.querySelector('.sinfo'); si.textContent = 'Tap a seat to see what itâ€™s like, then sit in it with the VR seat view.'; si.classList.remove('live');
+    if (who) setWho(who);
+    if (!quiet) beacon(['aircraft_map', 'aircraft_map_' + id.replace(/[^a-z0-9]+/g, '_')]);
+  }
+  document.querySelectorAll('.mtabs button').forEach(b => b.addEventListener('click', () => showMap(b.closest('.cab'), b.dataset.m)));
   // Tap a seat: what that seat is like.
   const INFO = {
     win1: d => 'Window seat on its own: the most private choice, and the best pick when you travel alone.' + (d.door === 'yes' ? ' Close the door to sleep.' : '') + ' In many cabins every other window seat sits right against the window: I can request that one for you.',
@@ -394,9 +444,9 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     card.querySelectorAll('.st').forEach(s => {
       const go = () => {
         card.querySelectorAll('.st.on').forEach(x => x.classList.remove('on')); s.classList.add('on');
-        info.textContent = 'Row ' + (+s.dataset.row + 1) + ': ' + INFO[s.dataset.pos](card.dataset); info.classList.add('live'); beaconOnce('aircraft_seat');
+        info.textContent = (s.dataset.seat ? 'Seat ' + s.dataset.seat : 'Row ' + (+s.dataset.row + 1)) + ': ' + INFO[s.dataset.pos](card.dataset); info.classList.add('live'); beaconOnce('aircraft_seat');
         // Joe 2026-12-16 seat -> request: the tapped seat goes into the globe form and the lead (index.html ?seat=).
-        const want = card.querySelector('.want'); want.href = '/?quote=1&seat=' + encodeURIComponent(card.dataset.airline + ' ' + card.querySelector('h3').textContent + ', ' + SEATNAME[s.dataset.pos]); want.hidden = false;
+        const want = card.querySelector('.want'); const vm = visMap(card); want.href = '/?quote=1&seat=' + encodeURIComponent(card.dataset.airline + ' ' + card.querySelector('h3').textContent + (vm ? ', ' + vm.dataset.name + ', seat ' + s.dataset.seat + ' (' + SEATNAME[s.dataset.pos] + ')' : ', ' + SEATNAME[s.dataset.pos])); want.textContent = s.dataset.seat ? 'I want seat ' + s.dataset.seat + ' â†’' : 'I want this seat â†’'; want.hidden = false;
       };
       s.addEventListener('click', go);
       s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -405,7 +455,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
 
   // Who's flying? Highlights the best seats on every map and says why.
   function plan(card, w) {
-    const seats = [...card.querySelectorAll('.st')], has = p => seats.some(s => s.dataset.pos === p);
+    const seats = visSeats(card), has = p => seats.some(s => s.dataset.pos === p);
     const pick = (pos, rows) => seats.filter(s => pos.includes(s.dataset.pos) && (!rows || rows.includes(+s.dataset.row)));
     const q = card.dataset.airline === 'Qatar Airways', door = card.dataset.door === 'yes';
     if (w === 'solo') {
@@ -506,6 +556,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
 
   apply(); if (who) setWho(who);
 </script>
+<script>window.JC_LOOKS = {"British Airways":{"_from":"our licensed Club Suite photo (img/cabins/ba-club-suite.jpg) + Head for Points 2026 (\u0027dark grey interiors\u0027)","kitchen":"Club Kitchen","seat":"#2a2c31","shell":"#d9dbde","shellIn":"#3a3d44","wood":"#6b4a30","trim":"#a9adb3","mood":"#4f86ff","carpet":"#252b36","pillow":"#f2f2f0","meal":"Dinner after take-off: a choice of mains (on many flights chicken, beef or a pasta), dessert and English sparkling wine from Gusbourne. From London, many transatlantic flights add a second meal before landing. Snacks anytime from the Club Kitchen.","mealDish":["Main course","Dessert","English sparkling wine"]}};</script>
 <script defer src="/email-check.js"></script>
 <script defer src="/deals-popup.js"></script>
 <script defer src="/cosmos.js"></script>
