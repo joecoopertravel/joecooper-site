@@ -105,15 +105,12 @@
     const data = { card, airline: card.dataset.airline, product: card.querySelector('h3').textContent, layout: card.dataset.layout,
              aisle: card.dataset.aisle === '1', doors: card.dataset.door, dest: dest ? dest.textContent : '',
              facts: [...card.querySelectorAll('.facts li')].slice(1).map(li => li.textContent).join(' · ') };
+    const LK = window.JC_LOOKS || {};   // the airline's look and meal, then this cabin's own (e.g. the older Club World)
+    data.look = Object.assign({}, LK[data.airline] || {}, LK[data.airline + ' ' + data.product] || {});
     // a real seat map on screen: build that exact aircraft
     const rm = card.querySelector('.rm:not([hidden])');
     if (rm && rm.dataset.cfg) {
-      try {
-        data.real = JSON.parse(rm.dataset.cfg); data.mapEl = rm; data.acName = rm.dataset.name || '';
-        const LK = window.JC_LOOKS || {};   // the airline's look, then this cabin's own (e.g. the older Club World)
-        data.look = Object.assign({}, LK[data.airline] || {}, LK[data.airline + ' ' + data.product] || {});
-        return data;
-      } catch (e) {}
+      try { data.real = JSON.parse(rm.dataset.cfg); data.mapEl = rm; data.acName = rm.dataset.name || ''; return data; } catch (e) { data.real = null; }
     }
     const svg = card.querySelector('.map svg');
     data.seats = [...svg.querySelectorAll('g.st')].map(g => {
@@ -669,38 +666,134 @@
 
   // ---------- dinner on the table (our own simple 3D food: the menu text comes from the airline's published service) ----------
   let mealOn = false, mealG = null;
+  // the table faces you: +z is your side, -z the far side. L.mealStyle: western (default) | japanese | mezze | tea;
+  // L.dessert 'sundae'; L.mealExtra 'cheese' | 'house' (KLM's Delft Blue house). Food shapes are simple and our own.
   function makeMeal() {
-    const g = new THREE.Group(), L = (info && info.look) || {};
+    const g = new THREE.Group(), L = (info && info.look) || {}, st = L.mealStyle || 'western';
     const mat = (c, r, extra) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r }, extra || {}));
     const m = (geo, mt, x, y, z, f) => { const o = new THREE.Mesh(geo, mt); o.position.set(x, y, z); if (f) f(o); g.add(o); return o; };
+    const cyl = (rt, rb, h, seg, open) => new THREE.CylinderGeometry(rt, rb, h, seg || 32, 1, !!open);
+    const box = (a, b, c) => new THREE.BoxGeometry(a, b, c), ball = (r, s) => new THREE.SphereGeometry(r, s || 16, s ? s / 2 : 10);
     const wood = mat(L.wood || '#6b4a30', 0.4), white = mat(0xf7f6f2, 0.35), silver = mat(0xd0d3d8, 0.25, { metalness: 0.9 }),
       glass = mat(0xdfeaf2, 0.05, { transparent: true, opacity: 0.28 }), T = 0.72, top = T + 0.017;
-    m(new THREE.BoxGeometry(0.56, 0.025, 0.4), wood, 0, T, 0);                                        // table
-    m(new THREE.BoxGeometry(0.52, 0.004, 0.36), mat(0xfbfaf7, 0.9), 0, T + 0.0145, 0);               // tablecloth
-    m(new THREE.CylinderGeometry(0.125, 0.105, 0.016, 48), white, 0, top + 0.008, 0.02);              // main course
-    m(new THREE.CylinderGeometry(0.075, 0.075, 0.004, 32), mat(0x7a3b22, 0.5), -0.01, top + 0.018, 0.03);
-    m(new THREE.SphereGeometry(0.05, 24, 12), mat(0xa0643a, 0.55), -0.02, top + 0.03, 0.03, o => o.scale.set(1.2, 0.42, 0.8));
-    for (let i = 0; i < 5; i++) m(new THREE.CylinderGeometry(0.007, 0.007, 0.085, 8), mat(0x3f7a2c, 0.7), 0.055 + i * 0.011, top + 0.022, -0.02 + (i % 2) * 0.01, o => { o.rotation.z = Math.PI / 2; o.rotation.y = 0.5; });
-    m(new THREE.SphereGeometry(0.03, 16, 10), mat(0xe9d6a0, 0.8), 0.05, top + 0.026, 0.07, o => o.scale.set(1.3, 0.6, 1));
-    m(new THREE.CylinderGeometry(0.055, 0.05, 0.01, 32), white, -0.19, top + 0.005, -0.1);           // bread
-    m(new THREE.SphereGeometry(0.035, 16, 10), mat(0xc58b4c, 0.75), -0.19, top + 0.027, -0.1, o => o.scale.set(1.1, 0.72, 0.9));
-    m(new THREE.CylinderGeometry(0.045, 0.032, 0.035, 32), white, 0.17, top + 0.0175, -0.11);        // dessert
-    m(new THREE.SphereGeometry(0.036, 16, 10), mat(0x4a2a1a, 0.5), 0.17, top + 0.036, -0.11, o => o.scale.set(1, 0.5, 1));
-    m(new THREE.BoxGeometry(0.014, 0.003, 0.18), silver, -0.145, top + 0.002, 0.04);                  // cutlery
-    m(new THREE.BoxGeometry(0.012, 0.003, 0.18), silver, 0.145, top + 0.002, 0.04);
-    m(new THREE.BoxGeometry(0.09, 0.012, 0.12), mat(0x2e3b55, 0.9), -0.215, top + 0.006, 0.07);      // napkin
-    m(new THREE.CylinderGeometry(0.03, 0.03, 0.003, 24), glass, 0.2, top + 0.002, 0.05);              // sparkling wine
-    m(new THREE.CylinderGeometry(0.004, 0.004, 0.09, 8), glass, 0.2, top + 0.047, 0.05);
-    m(new THREE.CylinderGeometry(0.026, 0.017, 0.15, 24, 1, true), glass, 0.2, top + 0.167, 0.05);
-    m(new THREE.CylinderGeometry(0.0235, 0.017, 0.11, 24), mat(0xf1dc9a, 0.1, { transparent: true, opacity: 0.85 }), 0.2, top + 0.147, 0.05);
-    m(new THREE.CylinderGeometry(0.032, 0.028, 0.1, 24, 1, true), glass, 0.215, top + 0.05, -0.08);   // water
-    m(new THREE.CylinderGeometry(0.029, 0.027, 0.07, 24), mat(0xe8f2f8, 0.05, { transparent: true, opacity: 0.35 }), 0.215, top + 0.035, -0.08);
-    g.position.z = info && info.real && info.real.style !== 'cw' ? -0.36 : -0.42;
+    const liquid = (c, o) => mat(c, 0.1, { transparent: true, opacity: o || 0.85 });
+    m(box(0.56, 0.025, 0.4), wood, 0, T, 0);                                         // table
+    m(box(0.52, 0.004, 0.36), mat(0xfbfaf7, 0.9), 0, T + 0.0145, 0);                  // tablecloth
+    if (st !== 'japanese') m(box(0.09, 0.012, 0.12), mat(0x2e3b55, 0.9), -0.215, top + 0.006, 0.07);   // napkin
+    const flute = (x, z) => {                                                       // sparkling wine
+      m(cyl(0.03, 0.03, 0.003, 24), glass, x, top + 0.002, z); m(cyl(0.004, 0.004, 0.09, 8), glass, x, top + 0.047, z);
+      m(cyl(0.026, 0.017, 0.15, 24, true), glass, x, top + 0.167, z); m(cyl(0.0235, 0.017, 0.11, 24), liquid(0xf1dc9a), x, top + 0.147, z);
+    };
+    const water = (x, z) => { m(cyl(0.032, 0.028, 0.1, 24, true), glass, x, top + 0.05, z); m(cyl(0.029, 0.027, 0.07, 24), liquid(0xe8f2f8, 0.35), x, top + 0.035, z); };
+    const cutlery = () => { m(box(0.014, 0.003, 0.18), silver, -0.145, top + 0.002, 0.04); m(box(0.012, 0.003, 0.18), silver, 0.145, top + 0.002, 0.04); };
+    const bread = () => { m(cyl(0.055, 0.05, 0.01), white, -0.19, top + 0.005, -0.1); m(ball(0.035), mat(0xc58b4c, 0.75), -0.19, top + 0.027, -0.1, o => o.scale.set(1.1, 0.72, 0.9)); };
+    const bowl = (r, h, c, x, z, fill, y0) => { const y = (y0 || top) + h / 2; m(cyl(r, r * 0.7, h), mat(c, 0.35), x, y, z); if (fill) m(cyl(r * 0.86, r * 0.86, 0.002), mat(fill, 0.6), x, y + h / 2 + 0.0012, z); };
+
+    if (st === 'japanese') {                                                        // lacquer tray: rice, miso soup, sashimi, grilled fish, pickles
+      const ty = top + 0.012, tx = -0.04;
+      m(box(0.4, 0.012, 0.3), mat(0x16100e, 0.22), tx, top + 0.006, -0.01);
+      [[-1, 0], [1, 0]].forEach(([s]) => m(box(0.4, 0.016, 0.008), mat(0x5c1712, 0.3), tx, top + 0.01, -0.01 + s * 0.146));
+      bowl(0.045, 0.04, 0xf0ebe0, tx - 0.1, 0.07, 0, ty); m(ball(0.04), mat(0xfbfaf4, 0.85), tx - 0.1, ty + 0.04, 0.07, o => o.scale.set(1, 0.42, 1));
+      bowl(0.045, 0.045, 0x6e1414, tx + 0.07, 0.07, 0x9a6a3a, ty);
+      m(box(0.11, 0.008, 0.11), mat(0xe8e3d8, 0.4), tx - 0.1, ty + 0.004, -0.08);
+      m(box(0.05, 0.002, 0.04), mat(0x3d7a2a, 0.7), tx - 0.11, ty + 0.009, -0.08, o => { o.rotation.y = 0.4; });
+      [[0xb3242c, -0.03], [0xf08a5d, 0], [0xf4efe8, 0.03]].forEach(([c, d]) => m(box(0.022, 0.012, 0.04), mat(c, 0.45), tx - 0.1 + d, ty + 0.014, -0.08 + d * 0.3, o => { o.rotation.y = 0.25; }));
+      m(box(0.12, 0.008, 0.07), mat(0xdfe6ee, 0.35), tx + 0.06, ty + 0.004, -0.09);
+      m(box(0.075, 0.016, 0.035), mat(0xc4874a, 0.55), tx + 0.06, ty + 0.016, -0.09);
+      bowl(0.026, 0.014, 0x2c3e66, tx + 0.155, -0.01, 0xe8c13a, ty);
+      m(box(0.012, 0.008, 0.026), white, tx - 0.1, ty + 0.004, 0.127);                // chopsticks on their rest
+      [0.122, 0.132].forEach(z => m(cyl(0.0028, 0.0035, 0.2, 8), mat(0x6b3d22, 0.5), tx, ty + 0.01, z, o => { o.rotation.z = Math.PI / 2; }));
+      m(cyl(0.028, 0.024, 0.06), mat(0xb9a98a, 0.6), 0.215, top + 0.03, -0.09);       // green tea
+      m(cyl(0.025, 0.025, 0.002), mat(0x9cb04a, 0.4), 0.215, top + 0.057, -0.09);
+      m(cyl(0.022, 0.015, 0.025), white, 0.215, top + 0.0125, 0.05);                   // sake cup
+      m(cyl(0.02, 0.02, 0.002), liquid(0xf2efe0), 0.215, top + 0.022, 0.05);
+      m(cyl(0.012, 0.012, 0.075, 16), mat(0xfbfbf8, 0.95), 0.215, top + 0.012, 0.13, o => { o.rotation.z = Math.PI / 2; });   // rolled hot towel
+    } else if (st === 'mezze') {                                                    // mezze plate, bread, baklava, Turkish tea
+      cutlery(); bread();
+      m(box(0.25, 0.012, 0.17), white, -0.005, top + 0.006, 0.035);
+      const py = top + 0.012;
+      bowl(0.03, 0.022, 0xf4f2ec, -0.1, -0.01, 0xe3cf9e, py);                         // hummus
+      bowl(0.03, 0.022, 0xf4f2ec, -0.025, -0.01, 0xb8361f, py);                        // ezme
+      bowl(0.03, 0.022, 0xf4f2ec, 0.05, -0.01, 0xf2f1ea, py);                          // yogurt
+      bowl(0.028, 0.018, 0x2c4a6e, -0.1, 0.073, 0, py);                                // olives
+      for (let i = 0; i < 5; i++) m(ball(0.008), mat(i % 2 ? 0x2b2a1a : 0x6b7a2a, 0.4), -0.1 + Math.cos(i * 1.3) * 0.014, py + 0.02, 0.073 + Math.sin(i * 1.3) * 0.014);
+      for (let i = 0; i < 3; i++) m(cyl(0.009, 0.009, 0.045, 12), mat(0x55652a, 0.6), -0.025, py + 0.009, 0.055 + i * 0.019, o => { o.rotation.z = Math.PI / 2; });   // vine leaves
+      for (let i = 0; i < 3; i++) m(box(0.02, 0.018, 0.02), mat(0xf6f3ea, 0.7), 0.045 + (i % 2) * 0.024, py + 0.009, 0.06 + i * 0.012);   // white cheese
+      m(cyl(0.05, 0.045, 0.008), white, 0.1, top + 0.004, -0.13);                      // baklava
+      [[-0.02, 0], [0.012, -0.015], [0.012, 0.018]].forEach(([dx, dz]) => { m(box(0.026, 0.016, 0.026), mat(0xc98a2e, 0.5), 0.1 + dx, top + 0.016, -0.13 + dz, o => { o.rotation.y = 0.78; }); m(box(0.012, 0.003, 0.012), mat(0x6f9a3a, 0.6), 0.1 + dx, top + 0.025, -0.13 + dz, o => { o.rotation.y = 0.78; }); });
+      m(cyl(0.034, 0.03, 0.005), mat(0xb3202a, 0.4), 0.215, top + 0.0025, -0.1);       // tulip tea glass on its saucer
+      m(cyl(0.017, 0.021, 0.035, 24, true), glass, 0.215, top + 0.0225, -0.1); m(cyl(0.022, 0.017, 0.035, 24, true), glass, 0.215, top + 0.0575, -0.1);
+      m(cyl(0.016, 0.02, 0.03, 24), liquid(0x8a2a12), 0.215, top + 0.02, -0.1); m(cyl(0.02, 0.016, 0.02, 24), liquid(0x8a2a12), 0.215, top + 0.045, -0.1);
+      flute(0.215, 0.03);
+    } else if (st === 'tea') {                                                      // afternoon tea: three tiers, scones, cream and jam, teapot
+      const sx = -0.05, sz = -0.06;
+      m(cyl(0.005, 0.005, 0.22, 12), silver, sx, top + 0.11, sz); m(new THREE.TorusGeometry(0.014, 0.003, 8, 24), silver, sx, top + 0.232, sz);
+      [[0.11, 0.01], [0.09, 0.09], [0.07, 0.17]].forEach(([r, h]) => m(cyl(r, r * 0.92, 0.006, 40), white, sx, top + h, sz));
+      for (let i = 0; i < 6; i++) {                                                 // finger sandwiches
+        const a = i / 6 * Math.PI * 2, x = sx + Math.cos(a) * 0.07, z = sz + Math.sin(a) * 0.07;
+        m(box(0.05, 0.02, 0.018), mat(0xf3ead6, 0.8), x, top + 0.023, z, o => { o.rotation.y = -a; });
+        m(box(0.051, 0.004, 0.019), mat(i % 2 ? 0x8fb35a : 0xf0b6a0, 0.6), x, top + 0.023, z, o => { o.rotation.y = -a; });
+      }
+      for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + 0.5; m(cyl(0.022, 0.025, 0.026, 20), mat(0xd29a52, 0.75), sx + Math.cos(a) * 0.05, top + 0.106, sz + Math.sin(a) * 0.05); }   // scones
+      [0xf2a7b8, 0x5a321e, 0xf4e6c8, 0x9bc4a8].forEach((c, i) => { const a = i / 4 * Math.PI * 2 + 0.3; m(cyl(0.015, 0.015, 0.02, 16), mat(c, 0.5), sx + Math.cos(a) * 0.04, top + 0.183, sz + Math.sin(a) * 0.04); });   // little cakes
+      bowl(0.018, 0.02, 0xf7f6f2, 0.08, -0.13, 0xf6e9c4); bowl(0.018, 0.02, 0xf7f6f2, 0.08, -0.08, 0xa3172a);   // clotted cream, jam
+      m(cyl(0.05, 0.045, 0.006), white, 0.12, top + 0.003, 0.08);                    // teacup and saucer
+      m(cyl(0.035, 0.025, 0.04), white, 0.12, top + 0.026, 0.08); m(cyl(0.032, 0.032, 0.002), mat(0x8a4a1c, 0.3), 0.12, top + 0.043, 0.08);
+      m(new THREE.TorusGeometry(0.012, 0.003, 8, 16), white, 0.159, top + 0.028, 0.08);
+      m(ball(0.05, 32), white, 0.2, top + 0.045, -0.12, o => o.scale.set(1, 0.85, 1));   // teapot
+      m(ball(0.01), white, 0.2, top + 0.092, -0.12); m(cyl(0.006, 0.01, 0.06, 12), white, 0.16, top + 0.06, -0.12, o => { o.rotation.z = 0.9; });
+      m(box(0.012, 0.003, 0.15), silver, -0.205, top + 0.008, 0.07);                // tea knife on the napkin
+      flute(0.215, 0.03);
+    } else {                                                                        // western: starter done, main, bread, dessert
+      cutlery(); bread();
+      m(cyl(0.125, 0.105, 0.016, 48), white, 0, top + 0.008, 0.02);                  // main course
+      m(cyl(0.075, 0.075, 0.004), mat(0x7a3b22, 0.5), -0.01, top + 0.018, 0.03);
+      m(ball(0.05, 24), mat(0xa0643a, 0.55), -0.02, top + 0.03, 0.03, o => o.scale.set(1.2, 0.42, 0.8));
+      for (let i = 0; i < 5; i++) m(cyl(0.007, 0.007, 0.085, 8), mat(0x3f7a2c, 0.7), 0.055 + i * 0.011, top + 0.022, -0.02 + (i % 2) * 0.01, o => { o.rotation.z = Math.PI / 2; o.rotation.y = 0.5; });
+      m(ball(0.03), mat(0xe9d6a0, 0.8), 0.05, top + 0.026, 0.07, o => o.scale.set(1.3, 0.6, 1));
+      if (L.dessert === 'sundae') {                                                 // ice cream sundae in a footed glass
+        const dx = 0.1, dz = -0.13;
+        m(cyl(0.028, 0.03, 0.004), glass, dx, top + 0.002, dz); m(cyl(0.006, 0.006, 0.035, 8), glass, dx, top + 0.02, dz);
+        m(new THREE.SphereGeometry(0.048, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat(0xdfeaf2, 0.05, { transparent: true, opacity: 0.3, side: THREE.DoubleSide }), dx, top + 0.086, dz);
+        m(ball(0.04, 24), mat(0xf6ecd2, 0.7), dx, top + 0.088, dz, o => o.scale.set(1, 0.9, 1));
+        m(ball(0.041, 24), mat(0x4a2414, 0.25), dx, top + 0.115, dz, o => o.scale.set(1, 0.35, 1));
+        m(new THREE.ConeGeometry(0.024, 0.035, 16), mat(0xfbfaf7, 0.8), dx, top + 0.135, dz);
+        m(ball(0.01), mat(0xb3122a, 0.2), dx, top + 0.158, dz);
+      } else {                                                                      // chocolate dessert in a ramekin
+        m(cyl(0.045, 0.032, 0.035), white, 0.1, top + 0.0175, -0.13);
+        m(ball(0.036), mat(0x4a2a1a, 0.5), 0.1, top + 0.036, -0.13, o => o.scale.set(1, 0.5, 1));
+      }
+      if (L.mealExtra === 'cheese') {                                               // cheese course on a small board
+        m(box(0.1, 0.008, 0.06), mat(0x3a3936, 0.6), -0.035, top + 0.004, -0.15);
+        m(new THREE.CylinderGeometry(0.03, 0.03, 0.02, 12, 1, false, 0, 0.9), mat(0xf1d27a, 0.6), -0.07, top + 0.018, -0.165);
+        m(box(0.025, 0.018, 0.02), mat(0xf3ecd8, 0.7), -0.03, top + 0.017, -0.15);
+        m(box(0.022, 0.016, 0.022), mat(0xe2e0d4, 0.6), 0.0, top + 0.016, -0.145);
+        for (let i = 0; i < 3; i++) m(ball(0.008), mat(0x4b2340, 0.3), -0.06 + i * 0.012, top + 0.016, -0.132);
+      }
+      if (L.mealExtra === 'house') {                                                // KLM's Delft Blue miniature house
+        const tex = texture(64, 96, (x, w, h) => {
+          x.fillStyle = '#f4f6fb'; x.fillRect(0, 0, w, h); x.strokeStyle = x.fillStyle = '#1d3f94'; x.lineWidth = 3;
+          x.strokeRect(4, 4, w - 8, h - 8); x.fillRect(24, 62, 16, 30);
+          [[12, 18], [38, 18], [12, 40], [38, 40]].forEach(([a, b]) => { x.strokeRect(a, b, 14, 14); x.beginPath(); x.moveTo(a + 7, b); x.lineTo(a + 7, b + 14); x.moveTo(a, b + 7); x.lineTo(a + 14, b + 7); x.stroke(); });
+          for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(8 + i * 10, 92, 3, 0, 7); x.fill(); }
+        });
+        const hx = -0.05, hz = -0.155, hm = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.25 }), r = 0.023;
+        m(box(0.036, 0.06, 0.03), hm, hx, top + 0.03, hz);
+        m(new THREE.CylinderGeometry(r, r, 0.03, 3), hm, hx, top + 0.06 + r * 0.5, hz, o => { o.rotation.x = -Math.PI / 2; o.scale.set(0.95, 1, 0.9); });
+      }
+      flute(0.215, 0.03); water(0.215, -0.1);
+    }
+    // the meal sits on the table in front of you (suites: a bit closer; generic seats: the eye sits further back)
+    g.position.z = info && info.real ? (info.real.style !== 'cw' ? -0.36 : -0.42) : -0.26;
     return g;
   }
-  function placeMeal(s) { if (mealG && s) { mealG.position.set(s.x, 0, s.z); mealG.rotation.set(0, s.yaw, 0); } }
+  function placeMeal(s) {
+    if (!mealG || !s) return;
+    if (s.real) { mealG.position.set(s.x, 0, s.z); mealG.rotation.set(0, s.yaw, 0); }
+    else { mealG.position.set(s.x - s.aisleW * s.W * 0.07, 0, s.z); mealG.rotation.set(0, s.face || 0, 0); }
+  }
   function setMeal(on) {
-    mealOn = !!(on && info && info.real && scene);
+    mealOn = !!(on && info && info.look && info.look.meal && scene);
     $('.vr-meal').setAttribute('aria-pressed', String(mealOn));
     const cap = $('.vr-cap');
     if (!mealOn) { if (mealG) mealG.visible = false; cap.hidden = true; return; }
@@ -708,7 +801,7 @@
     if (standing) setStand(false, true);
     const s = seats3[cur]; placeMeal(s); mealG.visible = true;
     const L = info.look || {}, t = D.createElement('b'), p = D.createElement('span');
-    t.textContent = 'Dinner · ' + info.product;
+    t.textContent = (L.mealTitle || 'Dinner') + ' · ' + info.product;
     p.textContent = (L.meal || '') + ' (Illustration: menus change by route and season.)';
     cap.replaceChildren(t, p); cap.hidden = false;
     const v = seatView(s, false); let yb = v.yaw; while (yb - yaw > Math.PI) yb -= 2 * Math.PI; while (yaw - yb > Math.PI) yb += 2 * Math.PI;
@@ -783,8 +876,8 @@
       const g = $('.go');
       g.href = '/?quote=1&seat=' + encodeURIComponent(info.airline + ' ' + info.product + ', ' + info.acName + ', seat ' + s.n + ' (' + SEATNAME[s.pos] + ')');
       g.textContent = 'I want seat ' + s.n + ' →';
-      if (mealOn) placeMeal(s);
     }
+    if (mealOn) placeMeal(s);
     // keep the page's seat map in step
     if (s.svg && !(opts && opts.quiet)) { try { s.svg.dispatchEvent(new MouseEvent('click', { bubbles: true })); } catch (e) {} }
   }
@@ -947,7 +1040,8 @@
     elAir.textContent = data.airline + ' · ' + data.product + (data.acName ? ' · ' + data.acName : ''); elFacts.textContent = data.facts ? '· ' + data.facts : '';
     $('.vr-note').textContent = data.real ? NOTE_REAL : NOTE_STD;
     $('.go').href = '/?quote=1'; $('.go').textContent = 'Get options on this seat →';
-    $('.vr-meal').hidden = !(data.real && data.look && data.look.meal);
+    $('.vr-meal').hidden = !(data.look && data.look.meal);
+    $('.vr-meal').textContent = (data.look && data.look.mealTitle) || 'Dinner';
     $('.vr-snd').hidden = !(window.AudioContext || window.webkitAudioContext);
     $('.vr-cap').hidden = true;
     elSeat.textContent = ''; elLoad.classList.remove('off'); elHint.classList.remove('off');
