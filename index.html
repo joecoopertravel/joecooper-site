@@ -1439,6 +1439,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     <form id="simpleForm" novalidate>
       <h3 id="sTitle">Where are you <em>flying?</em></h3>
       <p class="s-sub">Type your cities and watch the globe. Joe replies personally, usually within 1 hour.</p>
+      <p class="s-seat" id="sSeat" hidden></p>
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <!-- 2026-12-11 (Joe: "requests with contact and phone, nothing else, all the rest is on me"); 2026-12-15 (Joe: "phone and
            email are mandatory"): phone AND email are required, everything else is optional.
@@ -1453,12 +1454,13 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       <input type="hidden" id="sDepart" name="depart"><input type="hidden" id="sReturn" name="return"><input type="hidden" id="sTrip" name="trip"><input type="hidden" id="sFlex" name="flex">
       <div class="s-when" id="sWhen"><label for="sWhenBtn">Dates</label><button type="button" class="s-when-btn" id="sWhenBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="sWhenTx">Pick them on the calendar</span></button></div>
       <p class="s-route" id="sRoute" hidden></p>
-      <label for="sPhone">Your phone</label>
-      <input id="sPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567">
-      <label for="sEmail">Your email</label>
-      <input id="sEmail" name="email" type="email" autocomplete="email" maxlength="120">
+      <div class="s-pe">
+        <div><label for="sPhone">Your phone</label>
+        <input id="sPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(555) 123-4567"></div>
+        <div><label for="sEmail">Your email</label>
+        <input id="sEmail" name="email" type="email" autocomplete="email" maxlength="120"></div>
+      </div>
       <p class="s-hint">Joe calls and emails you the options.</p>
-      <p class="s-coupon">🎁 <b>JOE2027</b>: $300 off business class on US trips, added automatically.</p>
       <p class="s-msg" id="sMsg" role="alert"></p>
       <button class="s-send" type="submit">Send my request</button>
       <a class="s-call" href="tel:+16305665249"><svg class="s-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> Rather talk? Call Joe: (630) 566-5249</a>
@@ -2763,6 +2765,9 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     // Fill both the chat form and the short form the popup shows (route pages link here with ?quote=1&to=London).
     const put = (k, el) => { const v = (qp.get(k) || '').slice(0, 80); if (v) { form[k].value = v; const s = document.getElementById(el); if (s) s.value = v; } };
     put('from', 'sFrom'); put('to', 'sTo');
+    // Joe 2026-12-16: a seat picked on the seat maps (?seat=British Airways Club Suite, row 2, window seat) shows in the form and goes to Joe.
+    const seat = (qp.get('seat') || '').replace(/[<>]/g, '').slice(0, 140);
+    if (seat) { window.jcSeat = seat; const el = document.getElementById('sSeat'); if (el) { el.textContent = 'Your seat: ' + seat; el.hidden = false; } }
     loadAirports();
     setTimeout(() => openQuote(null), 600);
   })();
@@ -3432,7 +3437,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         reference: ref, from, to, cabin: v('cabin'), name: '', email, phone,
         trip, depart, return: ret, departure_flexibility: flex || (depart ? 'Exact dates' : ''), return_flexibility: ret ? (flex || 'Exact dates') : '',
         promo: pr || 'JOE2027',
-        notes: `⚠️ UNFINISHED: filled the globe form but did NOT press Send (${why}). Call them. · 🌍 Globe form` + (depart ? '' : ' (no dates picked)')
+        notes: `⚠️ UNFINISHED: filled the globe form but did NOT press Send (${why}). Call them. · 🌍 Globe form` + (depart ? '' : ' (no dates picked)') + (window.jcSeat ? ' · 💺 SEAT MAPS: wants ' + window.jcSeat : '')
       };
       const route = [from, to].filter(Boolean).join(' → ');
       const w3 = Object.assign({ access_key: '11c0cf65-a965-4383-a2c8-1908f6f634d3', from_name: 'joecooper.travel', replyto: email,
@@ -3669,6 +3674,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         trip, depart, return: ret, departure_flexibility: flex || (depart ? 'Exact dates' : ''), return_flexibility: ret ? (flex || 'Exact dates') : '',
         promo: pr && pr !== 'JOE2027' ? `${pr} (clicked in Promos)` : 'JOE2027 ($300 off business / $100 off premium economy, US to/from anywhere)',
         notes: '🌍 Globe form' + (depart ? '' : ' (no dates picked)') + ' · ' + (pr && pr !== 'JOE2027' ? `🏷 PROMO CLICKED: ${pr}` : '🎟 JOE2027 $300 coupon' + (pr ? ' (clicked in Promos)' : '')) +
+          (window.jcSeat ? ' · 💺 SEAT MAPS: wants ' + window.jcSeat : '') +
           (ufRef ? ` · ✅ CONFIRMED: they pressed Send (the early copy ${ufRef} came before)` : '')
       };
       try {
@@ -3869,6 +3875,9 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     background:rgba(9,20,36,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(127,240,244,.26);border-top:3px solid var(--gold);box-shadow:0 30px 80px rgba(0,0,0,.5)}
   #simpleModal .sbox h3{font-size:32px;margin-right:40px}
   #simpleModal .s-sub{font-size:15px;margin-bottom:4px}
+  /* Joe 2026-12-16 seat maps: the seat the visitor tapped (aircraft.html ?seat=) shows here and goes into the lead notes */
+  #simpleModal .s-seat{display:inline-block;margin:6px 0 4px;padding:5px 12px;border:1px solid #d4a853;border-radius:999px;color:#f3d9a0;font-size:14px;background:rgba(212,168,83,.12)}
+  #simpleModal .s-seat[hidden]{display:none}
   #simpleModal .s-leg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   #simpleModal .sbox label{font-size:15px;margin:12px 0 5px}
   #simpleModal .sbox input{font-size:16px;padding:11px 13px}
@@ -3882,6 +3891,27 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   #simpleModal form .s-call{margin-top:10px;padding:10px;font-size:15px;background:none;border:1px solid rgba(212,168,83,.5);color:var(--gold-2) !important;box-shadow:none}
   #simpleModal .s-x{position:fixed;top:14px;right:16px;z-index:5;width:46px;height:46px;padding:0;border-radius:50%;font-size:30px;color:#fff;background:rgba(6,14,26,.7);border:1px solid rgba(255,255,255,.25)}
   #simpleModal .s-x:hover{border-color:var(--gold)}
+  /* Joe 2026-12-16 "make sure the panel on the left fits without scroll" (his laptop: 1536x695 window; the panel was 805px tall):
+     computers get a compact form, phone + email side by side. Phones (<=900px) keep the stacked form. */
+  @media(min-width:901px){
+    #simpleModal{padding:14px 0}
+    #simpleModal #sBox{max-width:500px;padding:18px 24px 14px}
+    #simpleModal .sbox h3{font-size:28px;margin-bottom:2px}
+    #simpleModal .s-sub{font-size:14px;margin-bottom:0}
+    #simpleModal .s-seat{font-size:13px;margin:6px 0 0;padding:4px 11px}
+    #simpleModal .sbox label{font-size:14px;margin:8px 0 4px}
+    #simpleModal .sbox input,#simpleModal .s-when-btn{padding:9px 12px}
+    #simpleModal .s-pe{display:grid;grid-template-columns:1fr 1.25fr;gap:10px}
+    #simpleModal .s-hint{font-size:13px;margin-top:6px}
+    #simpleModal .s-send{margin-top:10px;padding-top:13px;padding-bottom:13px}
+    #simpleModal form .s-call{margin-top:8px;padding:8px}
+    #simpleModal .s-fine{font-size:12px;margin-top:8px;line-height:1.4}
+    #simpleModal .s-detail{margin-top:4px;font-size:13px}
+  }
+  @media(min-width:901px) and (max-height:620px){
+    #simpleModal .s-hint,#simpleModal .s-detail{display:none}
+    #simpleModal .sbox h3{font-size:24px}
+  }
   .sg-hud{position:absolute;left:60%;bottom:7vh;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;
     background:rgba(6,14,26,.6);border:1px solid rgba(127,240,244,.3);color:#cfe7f1;font:500 14px Inter,sans-serif;white-space:nowrap;pointer-events:none;
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
