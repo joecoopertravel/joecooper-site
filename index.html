@@ -22,8 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://joecooper.travel/#website","url":"https://joecooper.travel/","name":"Joe Cooper Travel","alternateName":["Joe Cooper","joecooper.travel"],"publisher":{"@id":"https://joecooper.travel/#org"}},{"@type":"Organization","@id":"https://joecooper.travel/#org","name":"Joe Cooper Travel","url":"https://joecooper.travel/","logo":"https://joecooper.travel/logo.png","image":"https://joecooper.travel/og-image.jpg","description":"Business and first class flights from the US, personally arranged by Joe Cooper. Often below airline prices.","telephone":"+1-630-566-5249","email":"sales@joecooper.travel","areaServed":"US","contactPoint":{"@type":"ContactPoint","telephone":"+1-630-566-5249","email":"sales@joecooper.travel","contactType":"sales","areaServed":"US","availableLanguage":["English"]}}]}</script>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" as="image" fetchpriority="high" media="(max-width:860px)" href="https://images.unsplash.com/photo-1768346564233-d71f37bd19b6?w=900&q=60&fm=jpg&fit=max">
-<link rel="preload" as="image" fetchpriority="high" media="(min-width:861px)" href="https://images.unsplash.com/photo-1768346564233-d71f37bd19b6?w=1600&q=68&fm=jpg&fit=max">
+<link rel="preload" as="image" fetchpriority="high" href="/img/hero-cabin.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -67,8 +66,8 @@
         background:var(--navy)}
   .hero h1,.hero p.sub{text-shadow:0 2px 24px rgba(0,0,0,.45)}
   .sky{position:absolute;inset:0;pointer-events:none}
-  /* Photo: Andy Wang on Unsplash (Unsplash License), unsplash.com/photos/ogUyaf8JWA4 */
-  .photo{position:absolute;inset:-4%;background:url("https://images.unsplash.com/photo-1768346564233-d71f37bd19b6?w=1600&q=68&fm=jpg&fit=max") center 60%/cover no-repeat;
+  /* Joe 2026-12-16: our own 3D render of a business-class cabin on a night flight (vr.js real-cabin engine, night look in the site colors) */
+  .photo{position:absolute;inset:-4%;background:url("/img/hero-cabin.jpg") center 45%/cover no-repeat;
          animation:kenburns 28s ease-in-out infinite alternate;will-change:transform}
   @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08) translateY(-1.5%)}}
   .shade{position:absolute;inset:0;background:
@@ -664,7 +663,7 @@
   /* phones and tablets: smooth scrolling first. No parallax (see the scroll script), no always-running
      repaint effects, and a lighter hero photo. */
   @media (hover:none), (max-width:860px){
-    .photo{animation:none;will-change:auto;background-image:url("https://images.unsplash.com/photo-1768346564233-d71f37bd19b6?w=900&q=60&fm=jpg&fit=max")}
+    .photo{animation:none;will-change:auto}
     .sky,.hero-inner{will-change:auto}
     .cta-big{animation:none}
     .hero h1 .l2{animation:none}

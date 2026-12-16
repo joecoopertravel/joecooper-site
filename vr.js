@@ -371,8 +371,9 @@
     const exits = cfg.zones.filter(z => z.exit);
     const inExit = (z, m) => exits.some(e => z > e.z - m && z < e.z + e.len + m);
     scene = new THREE.Scene();
+    const night = !!L.night;   // a night flight: stars in the windows, cabin lights low, the ambient lines carry the light
     scene.background = new THREE.Color(0x0b1220);
-    scene.fog = new THREE.Fog(0xd9dcdf, 15, 48);
+    scene.fog = night ? new THREE.Fog(0x0b1424, 12, 40) : new THREE.Fog(0xd9dcdf, 15, 48);
     const col = (k, d) => new THREE.Color(L[k] || d);
     const std = (c, r, m) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m || 0 });
     const M = {
@@ -390,7 +391,10 @@
       rr(x, 9, 9, w - 18, h - 18, 48); x.fillStyle = '#d3d0c9'; x.fill();
       x.globalCompositeOperation = 'destination-out'; rr(x, 19, 19, w - 38, h - 38, 39); x.fill(); x.globalCompositeOperation = 'source-over';
     }) });
-    const sky = texture(1024, 256, (x, w, h) => {
+    const sky = night ? texture(1024, 256, (x, w, h) => {
+      const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#02050d'); g.addColorStop(0.55, '#0a1838'); g.addColorStop(0.8, '#24407a'); g.addColorStop(0.9, '#d9a35c'); g.addColorStop(1, '#3a2a3a');
+      x.fillStyle = g; x.fillRect(0, 0, w, h); stars(x, w, h, 420, 0.78);
+    }) : texture(1024, 256, (x, w, h) => {
       const g = x.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#1d5bb5'); g.addColorStop(0.42, '#5f9fe3'); g.addColorStop(0.6, '#cfe3f6'); g.addColorStop(1, '#f4f7fa');
       x.fillStyle = g; x.fillRect(0, 0, w, h);
@@ -407,7 +411,7 @@
     M.skyL = new THREE.MeshBasicMaterial({ map: sky, toneMapped: false }); M.skyR = new THREE.MeshBasicMaterial({ map: sky2, toneMapped: false });
     scene.userData.sky = [sky, sky2];
     // overhead bins: curved doors with a latch; underneath them the reading lights, air nozzles and the seatbelt sign
-    const binDoor = new THREE.MeshStandardMaterial({ roughness: 0.4, emissive: 0xffffff, emissiveIntensity: 0.16, map: texture(512, 160, (x, w, h) => {
+    const binDoor = new THREE.MeshStandardMaterial({ roughness: 0.4, emissive: 0xffffff, emissiveIntensity: night ? 0.05 : 0.16, map: texture(512, 160, (x, w, h) => {
       const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#e2e0db'); g.addColorStop(0.45, '#f8f7f4'); g.addColorStop(1, '#d6d3cd'); x.fillStyle = g; x.fillRect(0, 0, w, h);
       x.strokeStyle = 'rgba(0,0,0,.22)'; x.lineWidth = 4; x.strokeRect(2, 2, w - 4, h - 4);
       x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(8, h * 0.3, w - 16, 2);
@@ -415,7 +419,7 @@
       rr(x, w / 2 - 42, h - 39, 84, 14, 7); x.fillStyle = '#9aa0a8'; x.fill();
     }) });
     binDoor.emissiveMap = binDoor.map;
-    const psu = new THREE.MeshStandardMaterial({ roughness: 0.6, emissive: 0xffffff, emissiveIntensity: 0.42, map: texture(256, 512, (x, w, h) => {
+    const psu = new THREE.MeshStandardMaterial({ roughness: 0.6, emissive: 0xffffff, emissiveIntensity: night ? 0.14 : 0.42, map: texture(256, 512, (x, w, h) => {
       x.fillStyle = '#e4e2dd'; x.fillRect(0, 0, w, h);
       x.strokeStyle = 'rgba(0,0,0,.16)'; x.lineWidth = 3; x.strokeRect(2, 2, w - 4, h - 4);
       rr(x, w / 2 - 52, 34, 104, h - 68, 14); x.fillStyle = '#cfccc6'; x.fill();
@@ -600,7 +604,7 @@
     ceilTex.wrapT = THREE.RepeatWrapping; ceilTex.repeat.set(1, len / 2.12);
     const hw = binIn - 0.03, rise = 0.3, archTop = 2.58, Rr = (hw * hw + rise * rise) / (2 * rise), th = Math.asin(Math.min(1, hw / Rr));
     const arch = new THREE.Mesh(new THREE.CylinderGeometry(Rr, Rr, len, 32, 1, true, Math.PI - th, 2 * th),
-      new THREE.MeshStandardMaterial({ map: ceilTex, emissive: 0xffffff, emissiveMap: ceilTex, emissiveIntensity: 0.55, roughness: 0.7, side: THREE.BackSide }));
+      new THREE.MeshStandardMaterial({ map: ceilTex, emissive: 0xffffff, emissiveMap: ceilTex, emissiveIntensity: night ? 0.12 : 0.55, roughness: 0.7, side: THREE.BackSide }));
     arch.rotation.x = Math.PI / 2; arch.position.set(0, archTop - Rr, zM); scene.add(arch);
     // soft washes of light from the lines: down the side wall under the bins, up the ceiling above the center bins
     const haloTex = up => texture(8, 256, (x, w, h) => { const g = x.createLinearGradient(0, up ? h : 0, 0, up ? 0 : h); g.addColorStop(0, '#ffffff'); g.addColorStop(0.12, '#a0a0a0'); g.addColorStop(0.45, '#2c2c2c'); g.addColorStop(1, '#000000'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
@@ -655,8 +659,8 @@
       im.userData.ids = b.ids; scene.add(im);
       if (n === 'seat' || n === 'back') pickMeshes.push(im);
     });
-    scene.add(new THREE.HemisphereLight(0xfff8ee, 0x4a5262, 1.55));
-    const sun = new THREE.DirectionalLight(0xfff4e2, 0.7); sun.position.set(-3, 6, -2); scene.add(sun);
+    scene.add(new THREE.HemisphereLight(0xfff8ee, 0x4a5262, night ? 0.45 : 1.55));
+    const sun = new THREE.DirectionalLight(0xfff4e2, night ? 0.2 : 0.7); sun.position.set(-3, 6, -2); scene.add(sun);
     const fill = new THREE.PointLight(0xfff0dc, 2.0, 7, 1.4); fill.position.set(0, 2.0, zM); scene.add(fill); scene.userData.fill = fill;
     camera = new THREE.PerspectiveCamera(68, 1, 0.03, 60);
     rig = new THREE.Group(); rig.add(camera); scene.add(rig);
