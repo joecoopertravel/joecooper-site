@@ -66,7 +66,7 @@
         '<div class="xp-in">' +
           '<p class="xp-eye">Before you go</p>' +
           '<h2 id="xpT">Business class deals, <em>by email</em></h2>' +
-          '<p class="xp-lead">The best business class and premium economy fares I find, sent to you personally. Plus your coupon <b>JOE2027</b>: $300 off business class, $100 off premium economy, on trips from or to the US.</p>' +
+          '<p class="xp-lead">The best business class and premium economy fares I find, sent to you personally. Plus your coupon <b>JOE2027</b>: $500 off business class, $100 off premium economy, on trips from or to the US.</p>' +
           '<form novalidate>' +
             '<label class="xp-hp" aria-hidden="true">Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>' +
             '<input type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Your email" required>' +
