@@ -108,7 +108,12 @@
     // a real seat map on screen: build that exact aircraft
     const rm = card.querySelector('.rm:not([hidden])');
     if (rm && rm.dataset.cfg) {
-      try { data.real = JSON.parse(rm.dataset.cfg); data.mapEl = rm; data.acName = rm.dataset.name || ''; data.look = (window.JC_LOOKS || {})[data.airline] || null; return data; } catch (e) {}
+      try {
+        data.real = JSON.parse(rm.dataset.cfg); data.mapEl = rm; data.acName = rm.dataset.name || '';
+        const LK = window.JC_LOOKS || {};   // the airline's look, then this cabin's own (e.g. the older Club World)
+        data.look = Object.assign({}, LK[data.airline] || {}, LK[data.airline + ' ' + data.product] || {});
+        return data;
+      } catch (e) {}
     }
     const svg = card.querySelector('.map svg');
     data.seats = [...svg.querySelectorAll('g.st')].map(g => {
@@ -344,6 +349,20 @@
     });
   }
 
+  // the outer shell finish (fine vertical ribs) and the quilted seat back (diamond stitching, or channels)
+  const ribTex = c => texture(256, 256, (x, w, h) => {
+    x.fillStyle = c; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < w; i += 6) { x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(i, 0, 2, h); x.fillStyle = 'rgba(0,0,0,.08)'; x.fillRect(i + 3, 0, 1, h); }
+  });
+  const quiltTex = (c, kind) => texture(256, 256, (x, w, h) => {
+    x.fillStyle = c; x.fillRect(0, 0, w, h);
+    x.strokeStyle = 'rgba(255,255,255,.1)'; x.lineWidth = 3;
+    if (kind === 'channel') { for (let y = 16; y < h; y += 32) { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); } return; }
+    for (let i = -h; i < w + h; i += 48) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + h, h); x.stroke(); x.beginPath(); x.moveTo(i, h); x.lineTo(i + h, 0); x.stroke(); }
+    x.fillStyle = 'rgba(255,255,255,.4)';
+    for (let yy = 0; yy <= h; yy += 48) for (let xx = 0; xx <= w; xx += 48) { x.beginPath(); x.arc(xx, yy, 2.2, 0, 7); x.fill(); x.beginPath(); x.arc(xx + 24, yy + 24, 2.2, 0, 7); x.fill(); }
+  });
+
   function buildReal(data) {
     const cfg = data.real, L = data.look || {}, suite = cfg.style !== 'cw', upper = /-u$/.test(cfg.id);
     const RAD = cfg.W / 2 + 0.05, CY = 1.15, wallX = y => Math.sqrt(Math.max(0.01, RAD * RAD - (y - CY) * (y - CY)));
@@ -362,7 +381,7 @@
       door: std(new THREE.Color('#c9ccd0'), 0.45, 0.1),
       bin: new THREE.MeshStandardMaterial({ color: 0xf1f0ec, roughness: 0.5, emissive: 0x3c3b38 }),
       ceil: new THREE.MeshStandardMaterial({ color: 0xf3f2ee, roughness: 0.6, emissive: 0x777672 }),
-      glow: new THREE.MeshBasicMaterial({ color: col('mood', '#7ff0f4') }), lamp: new THREE.MeshBasicMaterial({ color: 0xffe2a8 }),
+      glow: new THREE.MeshBasicMaterial({ color: col('mood', '#7ff0f4'), toneMapped: false }), lamp: new THREE.MeshBasicMaterial({ color: 0xffe2a8 }),
       light: new THREE.MeshBasicMaterial({ color: 0xfff6e8 }), screen: new THREE.MeshBasicMaterial({ map: ifeTex(data), toneMapped: false })
     };
     // windows: a frame with a hole, and the sky behind it (clouds drift past: see frame())
@@ -387,12 +406,41 @@
     const sky2 = sky.clone(); sky2.needsUpdate = true;
     M.skyL = new THREE.MeshBasicMaterial({ map: sky, toneMapped: false }); M.skyR = new THREE.MeshBasicMaterial({ map: sky2, toneMapped: false });
     scene.userData.sky = [sky, sky2];
+    // overhead bins: curved doors with a latch; underneath them the reading lights, air nozzles and the seatbelt sign
+    const binDoor = new THREE.MeshStandardMaterial({ roughness: 0.4, emissive: 0xffffff, emissiveIntensity: 0.16, map: texture(512, 160, (x, w, h) => {
+      const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#e2e0db'); g.addColorStop(0.45, '#f8f7f4'); g.addColorStop(1, '#d6d3cd'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+      x.strokeStyle = 'rgba(0,0,0,.22)'; x.lineWidth = 4; x.strokeRect(2, 2, w - 4, h - 4);
+      x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(8, h * 0.3, w - 16, 2);
+      rr(x, w / 2 - 50, h - 44, 100, 24, 12); x.fillStyle = '#50555d'; x.fill();
+      rr(x, w / 2 - 42, h - 39, 84, 14, 7); x.fillStyle = '#9aa0a8'; x.fill();
+    }) });
+    binDoor.emissiveMap = binDoor.map;
+    const psu = new THREE.MeshStandardMaterial({ roughness: 0.6, emissive: 0xffffff, emissiveIntensity: 0.42, map: texture(256, 512, (x, w, h) => {
+      x.fillStyle = '#e4e2dd'; x.fillRect(0, 0, w, h);
+      x.strokeStyle = 'rgba(0,0,0,.16)'; x.lineWidth = 3; x.strokeRect(2, 2, w - 4, h - 4);
+      rr(x, w / 2 - 52, 34, 104, h - 68, 14); x.fillStyle = '#cfccc6'; x.fill();
+      const lamp = cy => { const gg = x.createRadialGradient(w / 2, cy, 2, w / 2, cy, 24); gg.addColorStop(0, '#fffbe6'); gg.addColorStop(0.5, '#ffe2a0'); gg.addColorStop(1, 'rgba(255,226,160,0)'); x.fillStyle = gg; x.beginPath(); x.arc(w / 2, cy, 24, 0, 7); x.fill(); x.strokeStyle = '#9a978f'; x.lineWidth = 2; x.beginPath(); x.arc(w / 2, cy, 13, 0, 7); x.stroke(); };
+      const nozzle = (cx, cy) => { x.fillStyle = '#8e9299'; x.beginPath(); x.arc(cx, cy, 11, 0, 7); x.fill(); x.fillStyle = '#3d4148'; x.beginPath(); x.arc(cx, cy, 5, 0, 7); x.fill(); };
+      lamp(108); lamp(h - 108); [190, h - 190].forEach(cy => { nozzle(w / 2 - 24, cy); nozzle(w / 2 + 24, cy); });
+      rr(x, w / 2 - 40, h / 2 - 22, 80, 44, 8); x.fillStyle = '#2a2e35'; x.fill();
+      x.strokeStyle = '#f4f1e6'; x.lineWidth = 3; x.strokeRect(w / 2 - 31, h / 2 - 6, 18, 12); x.beginPath(); x.moveTo(w / 2 - 37, h / 2); x.lineTo(w / 2 - 31, h / 2); x.moveTo(w / 2 - 13, h / 2); x.lineTo(w / 2 - 6, h / 2); x.stroke();   // seatbelt sign
+      x.beginPath(); x.arc(w / 2 + 20, h / 2, 12, 0, 7); x.moveTo(w / 2 + 12, h / 2 - 8); x.lineTo(w / 2 + 28, h / 2 + 8); x.stroke();   // no smoking
+    }) });
+    psu.emissiveMap = psu.map;
+    M.bin = [binDoor, binDoor, M.bin, psu, M.bin, M.bin];
+    // the suite: quilted seat back, light-grey tops, ribbed silver-grey outside and charcoal inside the walls
+    M.back = new THREE.MeshStandardMaterial({ map: quiltTex(L.seat || '#2f3d5c', L.quilt), roughness: 0.85 });
+    M.top = std(col('top', '#a9adb3'), 0.35, 0.25);
+    const outM = new THREE.MeshStandardMaterial({ map: ribTex(L.shellOut || L.shell || '#e3e0da'), roughness: 0.4, metalness: 0.12 });
+    M.shellAP = [outM, M.shellIn, M.shellIn, M.shellIn, M.shellIn, M.shellIn];   // outside faces +x (aisle on the right)
+    M.shellAN = [M.shellIn, outM, M.shellIn, M.shellIn, M.shellIn, M.shellIn];   // outside faces -x
+    M.shellR = [M.shellIn, M.shellIn, M.shellIn, M.shellIn, outM, M.shellIn];    // outside faces the suite behind
 
     const BOX = new THREE.BoxGeometry(1, 1, 1), PLANE = new THREE.PlaneGeometry(1, 1);
     const buckets = {};
     const bucket = (name, geo, mat) => (buckets[name] = { geo, mat, list: [], ids: [] });
-    ['shell', 'shellIn', 'trim', 'wood', 'pillow', 'door', 'bin', 'ceil', 'glow', 'lamp', 'light'].forEach(k => bucket(k, BOX, M[k]));
-    bucket('cush', BOX, M.seat); bucket('seat', BOX, M.seat); bucket('back', BOX, M.seat);
+    ['shell', 'shellIn', 'trim', 'wood', 'pillow', 'door', 'bin', 'ceil', 'glow', 'lamp', 'light', 'top', 'shellAP', 'shellAN', 'shellR'].forEach(k => bucket(k, BOX, M[k]));
+    bucket('cush', BOX, M.seat); bucket('seat', BOX, M.seat); bucket('back', BOX, M.back);
     ['screen', 'frame', 'skyL', 'skyR'].forEach(k => bucket(k, PLANE, M[k]));
     const P = new THREE.Object3D(), C = new THREE.Object3D(); P.add(C);
     const W0 = { x: 0, z: 0, face: 0 };
@@ -421,38 +469,48 @@
       const firstInCol = !seats3.some(t => t.letter === s.letter && Math.abs(t.zc - (s.zc - pitch)) < 0.3);
       if (suite) {
         // the seat, angled (herringbone): the window seats toward the window, the center pair toward each other
-        put('trim', B, 0, 0.16, 0.06, 0.4, 0.32, 0.56);
+        // (design from our licensed Club Suite photo: charcoal inside, quilted seat, white headrest cover, walnut band, grey tops)
+        put('shellIn', B, 0, 0.16, 0.06, 0.4, 0.32, 0.56);                    // seat base
         put('seat', B, 0, 0.41, 0.05, 0.44, 0.13, 0.62, 0, 0, i);             // cushion
-        put('back', B, 0, 0.82, 0.4, 0.44, 0.74, 0.11, 0.18, 0, i);          // backrest, reclined a little
-        put('pillow', B, 0, 1.1, 0.46, 0.28, 0.16, 0.06, 0.18);
+        put('back', B, 0, 0.82, 0.4, 0.44, 0.74, 0.11, 0.18, 0, i);          // quilted backrest, reclined a little
+        put('pillow', B, 0, 1.06, 0.443, 0.42, 0.27, 0.15, 0.18);          // white headrest cover
         put('cush', B, a * 0.26, 0.6, 0.05, 0.06, 0.07, 0.5);                // aisle-side armrest
-        put('shell', B, a * 0.26, 0.29, 0.05, 0.06, 0.54, 0.5);
-        put('cush', B, 0, 0.45, -0.62, 0.32, 0.08, 0.26);                    // ottoman
+        put('shellIn', B, a * 0.26, 0.29, 0.05, 0.06, 0.54, 0.5);
+        put('trim', B, a * 0.292, 0.6, 0.05, 0.004, 0.02, 0.5);              // silver line on the armrest
+        put('top', B, 0, 0.45, -0.62, 0.32, 0.08, 0.26);                     // ottoman: light-grey pad
         put('shellIn', B, 0, 0.2, -0.62, 0.3, 0.4, 0.24);
-        put('shell', B, 0, 0.31, -0.86, 0.36, 0.62, 0.2);                    // footwell box under the screen
-        put('wood', B, 0, 0.63, -0.86, 0.37, 0.02, 0.2);
-        put('shellIn', B, 0, 1.08, -0.975, 0.42, 0.62, 0.03);                // the screen wall
-        put('trim', B, 0, 1.08, -0.957, 0.39, 0.25, 0.01);
-        put('screen', B, 0, 1.08, -0.951, 0.36, 0.215, 1);
-        // the wing between this seat's screen and the suite ahead: a side table for the seat ahead, then a privacy wall
-        put('shell', B, a * 0.3, 0.34, -0.83, 0.1, 0.68, 0.74);
-        put('wood', B, a * 0.3, 0.69, -0.83, 0.11, 0.02, 0.74);
+        put('glow', B, 0, 0.05, -0.495, 0.24, 0.025, 0.004);                 // blue light in the footwell
+        put('shellIn', B, 0, 0.31, -0.86, 0.36, 0.62, 0.2);                  // console under the screen
+        put('wood', B, 0, 0.5, -0.758, 0.36, 0.13, 0.006);                   // walnut band
+        put('top', B, 0, 0.63, -0.86, 0.37, 0.02, 0.2);                      // grey table top
+        put('trim', B, 0, 0.641, -0.758, 0.37, 0.006, 0.006);
+        put('shellIn', B, 0, 1.08, -0.975, 0.42, 0.62, 0.03);                // the screen, on its silver frame
+        put('trim', B, 0, 1.08, -0.958, 0.4, 0.252, 0.012);
+        put('screen', B, 0, 1.08, -0.951, 0.37, 0.222, 1);
+        // the wing between this seat's screen and the suite ahead: the side table of the seat ahead, then a privacy wall
+        put('shellIn', B, a * 0.3, 0.34, -0.83, 0.1, 0.68, 0.74);
+        put('top', B, a * 0.3, 0.69, -0.83, 0.11, 0.02, 0.74);
+        put('wood', B, a * 0.352, 0.52, -0.83, 0.005, 0.12, 0.7);
         put('shellIn', B, a * 0.265, 0.95, -0.83, 0.03, 0.54, 0.74);
-        put('glow', B, a * 0.355, 0.67, -0.83, 0.006, 0.01, 0.7);
-        // the suite walls along the aisle: the door is open (slid back), a reading lamp on the back wall
-        put('shell', O, a * SA, 0.6, 0.23, 0.04, 1.2, 0.66);
+        put('trim', B, a * 0.265, 1.224, -0.83, 0.034, 0.01, 0.74);
+        put('glow', B, a * 0.356, 0.67, -0.83, 0.006, 0.01, 0.7);
+        // the suite walls: silver-grey ribbed outside, charcoal inside, silver edges; the door is open (slid back)
+        put(a > 0 ? 'shellAP' : 'shellAN', O, a * SA, 0.6, 0.23, 0.04, 1.2, 0.66);
+        put('trim', O, a * SA, 1.205, 0.23, 0.046, 0.012, 0.66);
         put('door', O, a * (SA - 0.035), 0.6, 0.2, 0.025, 1.12, 0.5);
-        put('glow', O, a * SA, 1.206, 0.23, 0.045, 0.01, 0.66);
-        put('shell', O, a * (SA - 0.02) / 2, 0.6, 0.57, SA + 0.02, 1.2, 0.03);
-        put('lamp', O, a * 0.3, 1.02, 0.55, 0.03, 0.1, 0.02);
+        put('glow', O, a * (SA - 0.028), 1.16, 0.23, 0.006, 0.012, 0.62);     // ambient line inside the suite
+        put('shellR', O, a * (SA - 0.02) / 2, 0.6, 0.57, SA + 0.02, 1.2, 0.03);
+        put('trim', O, a * (SA - 0.02) / 2, 1.205, 0.57, SA + 0.02, 0.012, 0.036);
+        put('trim', O, a * 0.3, 1.0, 0.553, 0.075, 0.075, 0.01);              // round reading light
+        put('lamp', O, a * 0.3, 1.0, 0.547, 0.04, 0.04, 0.01);
         if (s.pos === 'pair' && s.sd < 0) put('shellIn', { x: 0, z: s.z, face: 0 }, 0, 0.52, 0.03, 0.03, 1.04, 1.06);   // divider between the pair
-        if (firstInCol) put('shell', O, a * (SA - 0.74) / 2, 0.75, -1.22, 1.2, 1.5, 0.1);   // bulkhead in front of the first row
+        if (firstInCol) put('shellR', O, a * (SA - 0.74) / 2, 0.75, -1.22, 1.2, 1.5, 0.1);   // bulkhead in front of the first row
       } else {
         // Club World style: seats face forward or backward, pairs side by side with a privacy screen
         put('trim', B, 0, 0.16, 0.1, 0.42, 0.32, 0.56);
         put('seat', B, 0, 0.42, 0.06, 0.5, 0.13, 0.6, 0, 0, i);
         put('back', B, 0, 0.83, 0.4, 0.5, 0.74, 0.11, 0.2, 0, i);
-        put('pillow', B, 0, 1.11, 0.47, 0.3, 0.16, 0.06, 0.2);
+        put('pillow', B, 0, 1.07, 0.448, 0.48, 0.27, 0.15, 0.2);           // white headrest cover
         put('cush', B, 0.27, 0.58, 0.08, 0.05, 0.08, 0.5); put('cush', B, -0.27, 0.58, 0.08, 0.05, 0.08, 0.5);
         put('shell', B, 0, 0.62, 0.52, 0.6, 1.24, 0.05);                      // the tall shell around the head
         put('shell', B, 0.3, 0.62, 0.36, 0.03, 1.24, 0.34); put('shell', B, -0.3, 0.62, 0.36, 0.03, 1.24, 0.34);
@@ -509,7 +567,12 @@
     });
 
     // ----- the cabin: fuselage, floor, ceiling, bins, windows -----
-    const wall = new THREE.Mesh(new THREE.CylinderGeometry(RAD, RAD, len, 96, 1, true), new THREE.MeshStandardMaterial({ color: 0xebe9e4, roughness: 0.7, side: THREE.BackSide }));
+    const wallTex = texture(512, 256, (x, w, h) => {
+      x.fillStyle = '#ecebe7'; x.fillRect(0, 0, w, h);
+      x.fillStyle = 'rgba(0,0,0,.08)'; x.fillRect(0, 0, w, 3); x.fillStyle = 'rgba(255,255,255,.4)'; x.fillRect(0, 4, w, 2);   // panel joints
+    });
+    wallTex.wrapT = THREE.RepeatWrapping; wallTex.repeat.set(1, len / 1.06);
+    const wall = new THREE.Mesh(new THREE.CylinderGeometry(RAD, RAD, len, 96, 1, true), new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.7, side: THREE.BackSide }));
     wall.rotation.x = Math.PI / 2; wall.position.set(0, CY, zM); scene.add(wall);
     const carpet = texture(256, 256, (x, w, h) => {
       x.fillStyle = L.carpet || '#1c283c'; x.fillRect(0, 0, w, h);
@@ -520,9 +583,37 @@
     const fw = 2 * wallX(0) + 0.2; carpet.repeat.set(fw / 1.2, len / 1.2);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(fw, len), new THREE.MeshStandardMaterial({ map: carpet, roughness: 1 }));
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, zM); scene.add(floor);
-    put('ceil', W0, 0, 2.43, zM, 2 * wallX(2.43), 0.05, len);
-    aisles.forEach(ax => put('light', W0, ax, 2.4, zM, 0.22, 0.01, len - 0.4));
+    // ----- the upper cabin: a curved, lit ceiling and the mood lighting lines (the airline's ambient color) -----
+    const MOODC = L.mood || '#7ff0f4';
     const binIn = wallX(1.85) - 0.78, centerBins = !upper && seats3.some(s => Math.abs(s.x) < 1.0);
+    const ceilTex = texture(512, 512, (x, w, h) => {
+      x.fillStyle = '#eceae6'; x.fillRect(0, 0, w, h);
+      x.globalAlpha = 0.75;
+      [[0, 1], [w, -1]].forEach(([x0, d]) => { const g = x.createLinearGradient(x0, 0, x0 + d * w * 0.34, 0); g.addColorStop(0, MOODC); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(d > 0 ? 0 : w - w * 0.34, 0, w * 0.34, h); });
+      x.globalAlpha = 1;
+      x.fillStyle = 'rgba(0,0,0,.09)'; x.fillRect(0, 0, w, 3);                                                       // panel joints
+      const g2 = x.createLinearGradient(w / 2 - 50, 0, w / 2 + 50, 0); g2.addColorStop(0, 'rgba(255,250,236,0)'); g2.addColorStop(0.5, 'rgba(255,251,240,1)'); g2.addColorStop(1, 'rgba(255,250,236,0)');
+      x.fillStyle = g2; x.fillRect(w / 2 - 50, 0, 100, h);                                                            // soft light down the middle
+      x.fillStyle = 'rgba(70,74,82,.3)'; [w * 0.33, w * 0.67].forEach(ux => { for (let i = 0; i < 4; i++) x.fillRect(ux - 26, h * 0.42 + i * 10, 52, 3); });   // air outlets
+      [w * 0.22, w * 0.78].forEach(ux => [h * 0.2, h * 0.7].forEach(vy => { const gg = x.createRadialGradient(ux, vy, 1, ux, vy, 14); gg.addColorStop(0, '#fffbea'); gg.addColorStop(0.5, 'rgba(255,240,200,.7)'); gg.addColorStop(1, 'rgba(255,240,200,0)'); x.fillStyle = gg; x.beginPath(); x.arc(ux, vy, 14, 0, 7); x.fill(); }));   // downlights
+    });
+    ceilTex.wrapT = THREE.RepeatWrapping; ceilTex.repeat.set(1, len / 2.12);
+    const hw = binIn - 0.03, rise = 0.3, archTop = 2.58, Rr = (hw * hw + rise * rise) / (2 * rise), th = Math.asin(Math.min(1, hw / Rr));
+    const arch = new THREE.Mesh(new THREE.CylinderGeometry(Rr, Rr, len, 32, 1, true, Math.PI - th, 2 * th),
+      new THREE.MeshStandardMaterial({ map: ceilTex, emissive: 0xffffff, emissiveMap: ceilTex, emissiveIntensity: 0.55, roughness: 0.7, side: THREE.BackSide }));
+    arch.rotation.x = Math.PI / 2; arch.position.set(0, archTop - Rr, zM); scene.add(arch);
+    // soft washes of light from the lines: down the side wall under the bins, up the ceiling above the center bins
+    const haloTex = up => texture(8, 256, (x, w, h) => { const g = x.createLinearGradient(0, up ? h : 0, 0, up ? 0 : h); g.addColorStop(0, '#ffffff'); g.addColorStop(0.12, '#a0a0a0'); g.addColorStop(0.45, '#2c2c2c'); g.addColorStop(1, '#000000'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+    const haloM = up => new THREE.MeshBasicMaterial({ map: haloTex(up), color: new THREE.Color(MOODC), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+    const hDown = haloM(false), hUp = haloM(true);
+    const halo = (mt, x, y, h, op) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(len - 0.3, h), op === 1 ? mt : mt.clone()); if (op !== 1) m.material.opacity = op; m.position.set(x, y, zM); m.rotation.y = Math.PI / 2; scene.add(m); };
+    [-1, 1].forEach(sd => {
+      const xw = wallX(1.83) - 0.03;
+      halo(hDown, sd * xw, 1.625, 0.41, 1);                                            // wash on the side wall, above the windows
+      put('glow', W0, sd * (xw - 0.01), 1.835, zM, 0.03, 0.018, len - 0.2);           // the line under the bins, by the wall
+      put('glow', W0, sd * (binIn - 0.005), 2.272, zM, 0.02, 0.022, len - 0.2);         // the cove line on top of the bins
+      if (centerBins) { put('glow', W0, sd * 0.765, 2.338, zM, 0.02, 0.02, len - 0.2); halo(hUp, sd * 0.77, 2.43, 0.18, 0.8); }
+    });
     [-1, 1].forEach(sd => {
       for (let z = zF + 0.1; z < zB - 0.6; z += 1.6) {
         const zc = z + 0.78; if (inExit(zc, 0.7)) continue;
