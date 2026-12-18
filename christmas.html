@@ -44,7 +44,11 @@
   li{position:relative;padding-left:28px;color:var(--ink)}
   li::before{content:"\2726";position:absolute;left:4px;top:0;color:var(--gold)}
   li b{color:var(--navy)}
-  .gift{margin:30px auto 0;max-width:470px;background:var(--navy);color:#fff;border-radius:12px;padding:18px 20px;text-align:left;display:flex;gap:14px;align-items:center}
+  .gift+.gift{margin-top:12px}
+  .plan{max-width:470px;margin:0 auto;color:var(--ink)}
+  .more{margin-top:18px;font-size:14px;color:var(--muted)}
+  .more a{color:var(--navy);font-weight:600}
+  .gift{margin:0 auto;max-width:470px;background:var(--navy);color:#fff;border-radius:12px;padding:18px 20px;text-align:left;display:flex;gap:14px;align-items:center}
   .gift .tag{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:22px}
   .gift b{color:var(--gold-2);letter-spacing:.06em}
   .gift small{display:block;color:#c9d2df;font-size:13px;margin-top:2px}
@@ -83,16 +87,30 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       <li><b>Families and groups</b> kept together on the same flights.</li>
     </ul>
 
+    <h2>Your gifts from me</h2>
     <div class="gift">
       <span class="tag" aria-hidden="true">&#127873;</span>
-      <span>A Christmas gift: code <b>SANTA500</b> takes $500 off one business or first class booking made by December 31, 2026.
+      <span>Code <b>SANTA500</b>: $500 off one business or first class booking made by December 31, 2026.
         <small>Just mention it when you ask for your fare.</small></span>
     </div>
+    <div class="gift">
+      <span class="tag" aria-hidden="true">&#10024;</span>
+      <span>Code <b>JOE2027</b>: $500 off business class in the new year ($100 off premium economy).
+        <small>Mention it with your 2027 trip.</small></span>
+    </div>
+    <div class="gift">
+      <span class="tag" aria-hidden="true">&#129309;</span>
+      <span><b>Refer a friend</b>: they get $500 off, and you get a $500 voucher when they book.
+        <small>Introduce us by email with me in copy. Both can be used until January 31, 2027.</small></span>
+    </div>
 
+    <h2>Your 2027 trips</h2>
+    <p class="plan">Tell me where and roughly when you would like to fly in 2027, and I will send you my best options in early January.</p>
     <div class="cta">
-      <a class="btn gold" id="cQuote" href="mailto:sales@joecooper.travel?subject=Trip%20request%20(Christmas%20card)&amp;body=Hi%20Joe%2C%0A%0AFrom%3A%0ATo%3A%0ADates%3A%0ATravellers%3A%0ACabin%3A%0APhone%3A%0A">Ask Joe for a fare</a>
+      <a class="btn gold" id="cQuote" href="https://joecooper.travel/?quote=1&amp;utm_source=xmas_card&amp;utm_campaign=xm">Send me your 2027 trip</a>
       <a class="btn ghost" id="cCall" href="tel:+16305665249">Call (630) 566-5249</a>
     </div>
+    <p class="more"><a href="https://joecooper.travel/#promos" id="cDeals">See all my deals on joecooper.travel</a> &middot; <a href="mailto:joe@joecooper.travel?subject=My%202027%20trip%20(Christmas%20card)" id="cMail">Email me</a></p>
   </article>
   <p class="foot">Joe Cooper · <a href="https://joecooper.travel/" id="cSite">joecooper.travel</a> · (630) 566-5249</p>
 </main>
@@ -124,6 +142,8 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   if (qp.get('utm_source') === 'email') { track('visit_email'); track('camp_' + (qp.get('utm_campaign') || 'xm').toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 24)); }
   document.getElementById('cQuote').addEventListener('click', () => { track('xmas_quote'); flushEv(); });
   document.getElementById('cCall').addEventListener('click', () => { track('xmas_call'); flushEv(); });
+  document.getElementById('cDeals').addEventListener('click', () => { track('xmas_deals'); flushEv(); });
+  document.getElementById('cMail').addEventListener('click', () => { track('xmas_mail'); flushEv(); });
   document.getElementById('cSite').addEventListener('click', () => { track('xmas_site'); flushEv(); });
 </script>
 </body>
