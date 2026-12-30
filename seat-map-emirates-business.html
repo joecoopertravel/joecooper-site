@@ -291,6 +291,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         <a href="/#promos">Promos</a>
         <a href="/travel.html">Travel</a>
         <a href="/aircraft.html" aria-current="page">Seat maps</a>
+        <a href="/blog.html">Blog</a>
         <a href="/#reviews">Reviews</a>
         <a href="/#beat">Beat my price</a>
         <a href="/agents.html">Agent partners</a>
@@ -355,7 +356,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       <h3>What is the best Business seat for a couple?</h3><p>The two center seats, side by side. Most center pairs have a divider you can raise if you sit next to a stranger.</p>
       <h3>How do I fly Emirates Business from the US?</h3><p>Nonstop to Dubai, connections across India, Asia and Africa. Destinations: Dubai, India.</p>
     </div>
-    <p class="more">More seat maps: <a href="/seat-map-british-airways-club-suite.html">British Airways Club Suite</a> &middot; <a href="/seat-map-british-airways-club-world.html">British Airways Club World</a> &middot; <a href="/seat-map-virgin-atlantic-upper-class-suite.html">Virgin Atlantic Upper Class Suite</a> &middot; <a href="/seat-map-american-airlines-flagship-suite.html">American Airlines Flagship Suite</a> &middot; <a href="/seat-map-american-airlines-flagship-business.html">American Airlines Flagship Business</a> &middot; <a href="/seat-map-united-airlines-polaris.html">United Airlines Polaris</a> &middot; <a href="/seat-map-delta-air-lines-delta-one-suites.html">Delta Air Lines Delta One Suites</a> &middot; <a href="/seat-map-lufthansa-allegris-business.html">Lufthansa Allegris Business</a> &middot; <a href="/seat-map-air-france-business.html">Air France Business</a> &middot; <a href="/seat-map-klm-world-business-class.html">KLM World Business Class</a> &middot; <a href="/seat-map-qatar-airways-qsuite.html">Qatar Airways Qsuite</a> &middot; <a href="/seat-map-turkish-airlines-business.html">Turkish Airlines Business</a> &middot; <a href="/seat-map-qantas-business.html">Qantas Business</a> &middot; <a href="/seat-map-ana-the-room.html">ANA The Room</a> &middot; <a href="/seat-map-japan-airlines-business-suite.html">Japan Airlines Business Suite</a> &middot; <a href="/aircraft.html">All seat maps</a></p>
+    <p class="more">More seat maps: <a href="/seat-map-british-airways-club-suite.html">British Airways Club Suite</a> &middot; <a href="/seat-map-british-airways-club-world.html">British Airways Club World</a> &middot; <a href="/seat-map-virgin-atlantic-upper-class-suite.html">Virgin Atlantic Upper Class Suite</a> &middot; <a href="/seat-map-american-airlines-flagship-suite.html">American Airlines Flagship Suite</a> &middot; <a href="/seat-map-american-airlines-flagship-business.html">American Airlines Flagship Business</a> &middot; <a href="/seat-map-united-airlines-polaris.html">United Airlines Polaris</a> &middot; <a href="/seat-map-delta-air-lines-delta-one-suites.html">Delta Air Lines Delta One Suites</a> &middot; <a href="/seat-map-lufthansa-allegris-business.html">Lufthansa Allegris Business</a> &middot; <a href="/seat-map-air-france-business.html">Air France Business</a> &middot; <a href="/seat-map-klm-world-business-class.html">KLM World Business Class</a> &middot; <a href="/seat-map-qatar-airways-qsuite.html">Qatar Airways Qsuite</a> &middot; <a href="/seat-map-turkish-airlines-business.html">Turkish Airlines Business</a> &middot; <a href="/seat-map-qantas-business.html">Qantas Business</a> &middot; <a href="/seat-map-ana-the-room.html">ANA The Room</a> &middot; <a href="/seat-map-japan-airlines-business-suite.html">Japan Airlines Business Suite</a> &middot; <a href="/aircraft.html">All seat maps</a> &middot; <a href="/seat-map-tool.html">Seat map tool</a></p>
   </div>
 </section>
 
@@ -423,7 +424,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     card.querySelectorAll('.mtabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === id)));
     card.querySelector('.lay').innerHTML = visMap(card).dataset.lay;
     card.querySelectorAll('.st.on').forEach(x => x.classList.remove('on')); card.querySelector('.want').hidden = true;
-    const si = card.querySelector('.sinfo'); si.textContent = 'Tap a seat to see what itâ€™s like, then sit in it with the VR seat view.'; si.classList.remove('live');
+    const si = card.querySelector('.sinfo'); si.textContent = 'Tap a seat to see what it’s like, then sit in it with the VR seat view.'; si.classList.remove('live');
     if (who) setWho(who);
     if (!quiet) beacon(['aircraft_map', 'aircraft_map_' + id.replace(/[^a-z0-9]+/g, '_')]);
   }
@@ -445,7 +446,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         card.querySelectorAll('.st.on').forEach(x => x.classList.remove('on')); s.classList.add('on');
         info.textContent = (s.dataset.seat ? 'Seat ' + s.dataset.seat : 'Row ' + (+s.dataset.row + 1)) + ': ' + INFO[s.dataset.pos](card.dataset); info.classList.add('live'); beaconOnce('aircraft_seat');
         // Joe 2026-12-16 seat -> request: the tapped seat goes into the globe form and the lead (index.html ?seat=).
-        const want = card.querySelector('.want'); const vm = visMap(card); want.href = '/?quote=1&seat=' + encodeURIComponent(card.dataset.airline + ' ' + card.querySelector('h3').textContent + (vm ? ', ' + vm.dataset.name + ', seat ' + s.dataset.seat + ' (' + SEATNAME[s.dataset.pos] + ')' : ', ' + SEATNAME[s.dataset.pos])); want.textContent = s.dataset.seat ? 'I want seat ' + s.dataset.seat + ' â†’' : 'I want this seat â†’'; want.hidden = false;
+        const want = card.querySelector('.want'); const vm = visMap(card); want.href = '/?quote=1&seat=' + encodeURIComponent(card.dataset.airline + ' ' + card.querySelector('h3').textContent + (vm ? ', ' + vm.dataset.name + ', seat ' + s.dataset.seat + ' (' + SEATNAME[s.dataset.pos] + ')' : ', ' + SEATNAME[s.dataset.pos])); want.textContent = s.dataset.seat ? 'I want seat ' + s.dataset.seat + ' →' : 'I want this seat →'; want.hidden = false;
       };
       s.addEventListener('click', go);
       s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });

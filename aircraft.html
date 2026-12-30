@@ -292,6 +292,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         <a href="/#promos">Promos</a>
         <a href="/travel.html">Travel</a>
         <a href="/aircraft.html" aria-current="page">Seat maps</a>
+        <a href="/blog.html">Blog</a>
         <a href="/#reviews">Reviews</a>
         <a href="/#beat">Beat my price</a>
         <a href="/agents.html">Agent partners</a>
@@ -302,7 +303,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     <div class="thero">
     <p class="eyebrow">Seat maps</p>
     <h1>Which plane, <em>which seat?</em></h1>
-    <p class="sub">Business class from the US by airline, aircraft and destination: cabin photos, suites with doors, aisle access and the typical seat layout. Tap any seat to see what it is like, then sit in it with the 3D VR seat view. Airlines swap planes, so I always check the seat map of your exact flight before you book.</p>
+    <p class="sub">Business class from the US by airline, aircraft and destination: cabin photos, suites with doors, aisle access and the typical seat layout. Tap any seat to see what it is like, then sit in it with the 3D VR seat view. Airlines swap planes, so I always check the seat map of your exact flight before you book. <a href="/seat-map-tool.html" style="color:var(--gold-2)">Try the seat map tool &rarr;</a></p>
   </div>
 </div>
 
@@ -544,7 +545,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     card.querySelectorAll('.mtabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === id)));
     card.querySelector('.lay').innerHTML = visMap(card).dataset.lay;
     card.querySelectorAll('.st.on').forEach(x => x.classList.remove('on')); card.querySelector('.want').hidden = true;
-    const si = card.querySelector('.sinfo'); si.textContent = 'Tap a seat to see what itâ€™s like, then sit in it with the VR seat view.'; si.classList.remove('live');
+    const si = card.querySelector('.sinfo'); si.textContent = 'Tap a seat to see what it’s like, then sit in it with the VR seat view.'; si.classList.remove('live');
     if (who) setWho(who);
     if (!quiet) beacon(['aircraft_map', 'aircraft_map_' + id.replace(/[^a-z0-9]+/g, '_')]);
   }
@@ -566,7 +567,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         card.querySelectorAll('.st.on').forEach(x => x.classList.remove('on')); s.classList.add('on');
         info.textContent = (s.dataset.seat ? 'Seat ' + s.dataset.seat : 'Row ' + (+s.dataset.row + 1)) + ': ' + INFO[s.dataset.pos](card.dataset); info.classList.add('live'); beaconOnce('aircraft_seat');
         // Joe 2026-12-16 seat -> request: the tapped seat goes into the globe form and the lead (index.html ?seat=).
-        const want = card.querySelector('.want'); const vm = visMap(card); want.href = '/?quote=1&seat=' + encodeURIComponent(card.dataset.airline + ' ' + card.querySelector('h3').textContent + (vm ? ', ' + vm.dataset.name + ', seat ' + s.dataset.seat + ' (' + SEATNAME[s.dataset.pos] + ')' : ', ' + SEATNAME[s.dataset.pos])); want.textContent = s.dataset.seat ? 'I want seat ' + s.dataset.seat + ' â†’' : 'I want this seat â†’'; want.hidden = false;
+        const want = card.querySelector('.want'); const vm = visMap(card); want.href = '/?quote=1&seat=' + encodeURIComponent(card.dataset.airline + ' ' + card.querySelector('h3').textContent + (vm ? ', ' + vm.dataset.name + ', seat ' + s.dataset.seat + ' (' + SEATNAME[s.dataset.pos] + ')' : ', ' + SEATNAME[s.dataset.pos])); want.textContent = s.dataset.seat ? 'I want seat ' + s.dataset.seat + ' →' : 'I want this seat →'; want.hidden = false;
       };
       s.addEventListener('click', go);
       s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
