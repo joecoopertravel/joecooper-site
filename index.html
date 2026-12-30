@@ -562,6 +562,36 @@
   .faq-sec details p{color:#aeb9c6}
   .final{background:radial-gradient(ellipse at 50% 120%,rgba(212,168,83,.18),transparent 60%),var(--navy)}
 
+  /* Joe 2026-12-30: "the website must be more personalized to build trust": Joe's face + a real review in the hero, About back */
+  .joe-hi{display:inline-flex;align-items:center;gap:14px;margin:clamp(16px,3vh,26px) auto 0;padding:8px 20px 8px 8px;border-radius:999px;
+          background:rgba(11,23,38,.6);border:1px solid rgba(212,168,83,.4);color:#e9edf2;text-decoration:none;text-align:left;max-width:600px;
+          font-size:15px;line-height:1.45;text-shadow:none;transition:border-color .25s,background .25s}
+  .joe-hi:hover{border-color:#d4a853;background:rgba(11,23,38,.8)}
+  .joe-hi img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #d4a853;flex:none}
+  .joe-hi b{color:#ecc77a;font-weight:600}
+  .joe-hi u{color:#ecc77a;text-decoration:none;white-space:nowrap}
+  .rv-mini{display:inline-block;margin-top:12px;font-size:14px;color:#d5dbe3;text-decoration:none}
+  .rv-mini .rv-st{color:#d4a853;letter-spacing:2px;margin-right:6px}
+  .rv-mini i{color:#9fb0c4;font-style:normal}
+  .rv-mini:hover{color:#fff}
+  @media(max-width:600px){
+    .joe-hi{font-size:13.5px;border-radius:20px;padding:8px 14px 8px 8px;gap:11px}
+    .joe-hi img{width:48px;height:48px}
+    .joe-hi .jh-long{display:none}
+    .rv-mini{font-size:13px}
+  }
+  .ab-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .ab-stats div{border:1px solid rgba(212,168,83,.3);border-radius:10px;padding:14px 14px 12px;background:rgba(255,255,255,.03)}
+  .ab-stats b{display:block;font:600 30px Oswald,sans-serif;color:#ecc77a;line-height:1}
+  .ab-stats span{display:block;margin-top:6px;font-size:13px;color:#aeb9c6;line-height:1.35}
+  .ab-sign{font:italic 500 40px "Cormorant Garamond",Georgia,serif;color:#ecc77a;margin-top:22px;line-height:1}
+  .ab-sign small{display:block;font:500 12px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9fb0c4;margin-top:6px}
+  .ab-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:24px}
+  .ab-ctas .ghost{margin-top:0}
+  .ab-ctas .btn-gold{color:#0b1726}
+  @media(max-width:600px){.ab-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.ab-stats b{font-size:24px}.ab-stats span{font-size:12px}
+    .ab-ctas .btn,.ab-ctas .ghost{width:100%;justify-content:center}}
+
 
   /* flight-path transitions between sections: the line draws itself and a plane flies across */
   .sep{position:relative;height:120px;margin:-30px 0;pointer-events:none;z-index:2;opacity:1!important;transform:none!important;filter:none!important}
@@ -1093,7 +1123,11 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     <div class="eyebrow rise d1">Private travel service</div>
     <h1 class="rise d2"><span class="l1">Business &amp; first class</span><span class="l2">Joe Cooper Travel</span></h1>
     <div class="divider rise d3"></div>
-    <div class="rise d4" style="margin-top:clamp(22px,4vh,38px)"><button class="v-pill v-hero" type="button" data-voice><span class="v-orb" aria-hidden="true"></span><span class="v-t"><b>Talk to my AI assistant</b><span>Ask out loud, any time, day or night</span></span><small>Voice</small></button></div>
+    <a class="joe-hi rise d3" href="#about" data-hero-joe>
+      <img src="joecooper.jpg" alt="Joe Cooper" width="58" height="58" decoding="async">
+      <span><b>Hi, I'm Joe.</b> I find business and first class fares, often below the airline's own price<span class="jh-long">, and you deal only with me, from the first question until you're home</span>. <u>About me &darr;</u></span>
+    </a>
+    <div class="rise d4" style="margin-top:clamp(18px,3vh,30px)"><button class="v-pill v-hero" type="button" data-voice><span class="v-orb" aria-hidden="true"></span><span class="v-t"><b>Talk to my AI assistant</b><span>Ask out loud, any time, day or night</span></span><small>Voice</small></button></div>
     <div class="rise d5 hero-ctas">
       <button class="cta-big" type="button" data-open-quote>Request a quote
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -1102,7 +1136,8 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
       </button>
     </div>
-    <p class="note rise d5">Complimentary &amp; discreet · Prefer to talk? <a href="tel:+16305665249">Call (630) 566-5249</a></p>
+    <p class="note rise d5">Complimentary &amp; discreet · Prefer to talk? <a href="tel:+16305665249">Call me direct: (630) 566-5249</a></p>
+    <a class="rv-mini rise d5" href="#reviews"><span class="rv-st" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &ldquo;The discount is real.&rdquo; <i>Patty, flew to London</i></a>
   </div>
   <a class="scroll-hint" href="#how">Scroll</a>
 </section>
@@ -1249,7 +1284,8 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="sep-path" d="M-10 96 C 300 10, 900 10, 1210 96"/></svg>
   <span class="sep-plane"><svg viewBox="0 0 64 24"><path d="M62 12c0-1.6-2.4-2.6-5-2.6H41L27 1h-5l7 8.4H13L8 4H4l3 8-3 8h4l5-5.4h16L22 23h5l14-8.4h16c2.6 0 5-1 5-2.6z"/></svg></span>
 </div>
-<section id="about" class="about" hidden>
+<!-- 2026-12-30: About is back (Joe: "the website must be more personalized to build trust"). It was hidden 11-30 "for now". -->
+<section id="about" class="about">
   <div class="wrap about-grid">
     <figure class="photo-card reveal">
       <div class="ph"><img src="joecooper.jpg" alt="Joe Cooper, private business class travel advisor" width="512" height="512" loading="lazy" decoding="async"
@@ -1258,15 +1294,26 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
       <figcaption><strong>Joe Cooper</strong><span>Private travel advisor · 10+ years</span></figcaption>
     </figure>
     <div class="reveal">
-      <div class="eyebrow">About</div>
+      <div class="eyebrow">Your advisor</div>
       <h2>Hi, I'm <em>Joe</em></h2>
       <p class="lead">For more than ten years I've helped travelers fly business and first class to Europe, Asia, Australia, Africa and beyond. My clients come back because they deal with one person who knows their preferences and answers the phone.</p>
+      <div class="ab-stats">
+        <div><b>10+</b><span>years arranging premium flights</span></div>
+        <div><b>900+</b><span>past clients</span></div>
+        <div><b>2&ndash;3</b><span>real options, usually within hours</span></div>
+      </div>
       <ul>
-        <li>Personal service: you always talk to me, not a call center</li>
-        <li>Options across many airlines and routings, not just one</li>
-        <li>Fast replies by phone and email</li>
-        <li>Help with changes before and after you fly</li>
+        <li>You always talk to me, not a call center, from your first question until you're home</li>
+        <li>Options across many airlines and routings, including fares only agents can book</li>
+        <li>Every option shows the airline, flights and times, so you can check it before you decide</li>
+        <li>I help with your seats and meals, and with any change before or after you fly</li>
+        <li>Asking costs nothing: no payment details, and nothing is ever paid on this website</li>
       </ul>
+      <p class="ab-sign">Joe<small>Joe Cooper &middot; your private travel advisor</small></p>
+      <div class="ab-ctas">
+        <a class="btn btn-gold" href="tel:+16305665249">Call me: (630) 566-5249</a>
+        <button class="ghost" type="button" data-open-quote>Send me your trip &rarr;</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1661,7 +1708,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
     ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(t => addEventListener(t, engaged, { once: true, passive: true }));
     document.addEventListener('click', e => {
       if (e.target.closest('a[href^="tel:"]')) { track('call_click'); flushEv(); }
-      else if (e.target.closest('a[href^="mailto:"]')) track('email_click');
+      else if (e.target.closest('a[href^="mailto:"]')) track('email_click'); else if (e.target.closest('[data-hero-joe]')) track('hero_joe'); else if (e.target.closest('.rv-mini')) track('hero_review');
       else if (e.target.closest('.routes button')) track('route_click');
       else if (e.target.closest('.faq summary')) track('faq_open');
     });

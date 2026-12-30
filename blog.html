@@ -151,6 +151,12 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
   .callbox span{display:block;color:#c9d3df;font-size:16px}
   .callbox strong{display:inline-block;margin-top:10px;font:600 24px Oswald,sans-serif;letter-spacing:.06em;color:#fff;border-bottom:2px solid #d4a853}
   .callbox:hover strong{color:var(--gold-2)}
+  .callbox{display:flex;gap:18px;align-items:center}
+  .callbox img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #d4a853;flex:none}
+  .callbox .cbt{display:block;color:inherit;font-size:inherit}
+  @media(max-width:520px){.callbox{flex-direction:column;align-items:flex-start;gap:12px}}
+  .byline img{width:46px;height:46px;border-radius:50%;object-fit:cover;float:left;margin:2px 12px 4px 0;border:1px solid #d4a853}
+  .byline::after{content:"";display:block;clear:both}
   .related{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:30px 0}
   .related b{display:block;font:600 13px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin-bottom:8px}
   .related a{display:inline-block;margin:4px 14px 4px 0;color:#9a7424;font-weight:600}
